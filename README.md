@@ -7,8 +7,6 @@ updated: 2026-12-05
 tags: [ai, llm, mcp, actions, agents]
 ---
 
-<div align="center">
-
 # AI
 
 **Integrazioni LLM, MCP e automazioni assistite per Laravel**
@@ -19,8 +17,6 @@ tags: [ai, llm, mcp, actions, agents]
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
 <img src="https://raw.githubusercontent.com/laraxot/module_ai_fila5/dev/docs/manuals/assets/ai-dashboard.webp" alt="Dashboard del modulo AI" width="880">
-
-</div>
 
 Modulo Laravel per funzionalità di intelligenza artificiale: **thread e messaggi di chat**, **base di conoscenza**, **proposte di azione con log degli strumenti** e integrazione MCP con modelli di linguaggio.
 
