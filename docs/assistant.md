@@ -4,25 +4,13 @@ type: guide
 module: AI
 tags: [ai, assistant, knowledge-base, handoff, report]
 created: 2026-11-16
-updated: 2026-11-17
+updated: 2026-11-16
 qmd: "assistant knowledge base handoff report"
 issues: [25, 26]
 discussions: []
 related:
   - ./stories/assistant-knowledge-base.story.md
-<<<<<<< .merge_file_NoOTex
-<<<<<<< .merge_file_jxWI6Z
-  - ../ARCHITECTURE.md
-=======
   - ../architecture.md
->>>>>>> .merge_file_2smNQy
-=======
-<<<<<<< .merge_file_ZIDnFc
-  - ../ARCHITECTURE.md
-=======
-  - ../architecture.md
->>>>>>> .merge_file_iN6igb
->>>>>>> .merge_file_oUPB0Y
 ---
 
 # Assistente clienti
@@ -83,6 +71,8 @@ $report = app(BuildAssistantReportAction::class)->execute('my-project-faq', now(
 ### Parole sensibili (opzionale)
 
 Di default la lista è **vuota**: il modulo AI non decide cosa è sensibile per un progetto.
+Il progetto la imposta nella propria configurazione:
+
 Si possono passare per singola chiamata (`handoffKeywords`, es. diverse per ogni attività) oppure
 impostarle per tutto il progetto nella configurazione:
 
