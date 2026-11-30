@@ -11,7 +11,7 @@ tags: [ai, llm, mcp, actions, agents]
 
 **Integrazioni LLM, MCP e automazioni assistite per Laravel**
 
-[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4.svg)](https://php.net)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4.svg)](https://php.net)
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20.svg)](https://laravel.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
@@ -37,7 +37,7 @@ Modulo Laravel per funzionalità di intelligenza artificiale: **thread e messagg
 |---|---|
 | Mappa tecnica | [docs/index.md](docs/index.md) |
 | Panoramica del modulo | [docs/README.md](docs/README.md) |
-| Guida MCP | [docs/mcp.md](docs/mcp.md) |
+| Governance MCP | [docs/wiki/concepts/ai-mcp-governance.md](docs/wiki/concepts/ai-mcp-governance.md) |
 | Manuale utente | [docs/manuals/manuale-utente.md](docs/manuals/manuale-utente.md) |
 | Decisioni architetturali (ADR) | [docs/adr/](docs/adr/) |
 | Contratti | [docs/contracts/](docs/contracts/) |
