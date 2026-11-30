@@ -83,6 +83,7 @@ class FineTuning extends XotBasePage
     /**
      * Schema del form: etichette e aiuti dalle chiavi `ai::fine_tuning.*`.
      *
+     * @return array<int|string, \Filament\Schemas\Components\Component>
      * @see Modules/AI/docs/manuals/manuale-utente.md
      */
     protected function getFormSchema(): array
