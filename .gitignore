@@ -96,6 +96,7 @@ docs/project/visual-comparison/
 docs/visual-comparison/
 tests/coverage-*.*
 docs/screenshots/
+tests/graphify-out/
 # Indice vettoriale locale (non versionare)
 ruvector.db
 # Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
