@@ -48,7 +48,7 @@ final class MoveProspectStageAction
         $prospect->save();
 
         AiProspectActivity::query()->create([
-            'workspace' => $prospect->workspace,
+            'workspace_id' => $prospect->workspace_id,
             'ai_prospect_id' => $prospect->id,
             'occurred_at' => Carbon::now(),
             'channel' => ProspectChannelEnum::NOTE,

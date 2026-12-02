@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospecting;
 
 use Illuminate\Support\Carbon;
+use Modules\AI\Actions\SuppressProspectAction;
+use Modules\AI\Enums\AiSuppressionReasonEnum;
 use Modules\AI\Enums\ProspectActivityTypeEnum;
 use Modules\AI\Enums\ProspectChannelEnum;
 use Modules\AI\Enums\ProspectReplyIntentEnum;
@@ -34,7 +36,7 @@ final class RecordProspectReplyAction
         $intent = $this->classify->execute($text);
 
         $activity = AiProspectActivity::query()->create([
-            'workspace' => $workspace,
+            'workspace_id' => $workspace,
             'ai_prospect_id' => $prospect->id,
             'occurred_at' => $receivedAt ?? Carbon::now(),
             'channel' => $channel,
@@ -46,7 +48,7 @@ final class RecordProspectReplyAction
         ]);
 
         match ($intent) {
-            ProspectReplyIntentEnum::UNSUBSCRIBE => $this->suppress->execute($workspace, $prospect->id, 'Ha chiesto di non essere piu\' contattato'),
+            ProspectReplyIntentEnum::UNSUBSCRIBE => $this->suppress->execute($workspace, $prospect->public_id, AiSuppressionReasonEnum::UNSUBSCRIBED, 'Ha chiesto di non essere piu\' contattato'),
             ProspectReplyIntentEnum::NOT_INTERESTED => $this->move->execute($prospect, ProspectStageEnum::LOST, 'Ha risposto di no'),
             ProspectReplyIntentEnum::OUT_OF_OFFICE => null,
             default => $this->move->execute($prospect, ProspectStageEnum::REPLIED, automatic: true),

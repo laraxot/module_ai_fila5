@@ -6,8 +6,8 @@ use Illuminate\Database\Schema\Blueprint;
 use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 /*
- * Dati commerciali del prospect (Closer pipeline): valore del primo anno in centesimi, chiusura prevista,
- * data da cui riprovare, prossimo passo e motivo della perdita.
+ * Stesse colonne della pipeline commerciale aggiunte a create_ai_prospects_table: questa migrazione serve solo ai
+ * database dove ai_prospects esisteva gia' prima (ogni colonna e' protetta da hasColumn, quindi altrove non fa nulla).
  */
 return new class extends XotBaseMigration
 {

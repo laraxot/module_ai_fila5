@@ -11,13 +11,14 @@ use LogicException;
 use Modules\AI\Enums\ProspectActivityTypeEnum;
 use Modules\AI\Enums\ProspectChannelEnum;
 use Modules\AI\Enums\ProspectReplyIntentEnum;
+use Modules\Xot\Models\XotBaseModel;
 
 /**
  * Append-only timeline entry. A correction is a new note, never an edit: the log is the evidence of what was
  * approved and sent, so updates and deletes are refused at model level.
  *
  * @property int $id
- * @property string $workspace
+ * @property string $workspace_id
  * @property int $ai_prospect_id
  * @property Carbon $occurred_at
  * @property ProspectChannelEnum $channel
@@ -35,7 +36,7 @@ use Modules\AI\Enums\ProspectReplyIntentEnum;
  *
  * @method static Builder<static> query()
  */
-class AiProspectActivity extends BaseModel
+class AiProspectActivity extends XotBaseModel
 {
     public const string OUT = 'out';
 
@@ -45,7 +46,7 @@ class AiProspectActivity extends BaseModel
 
     /** @var list<string> */
     protected $fillable = [
-        'workspace', 'ai_prospect_id', 'occurred_at', 'channel', 'type', 'direction',
+        'workspace_id', 'ai_prospect_id', 'occurred_at', 'channel', 'type', 'direction',
         'subject', 'body', 'intent', 'approved_by', 'approved_at', 'meta',
     ];
 

@@ -7,6 +7,10 @@ namespace Modules\AI\Actions\Prospecting;
 use Modules\AI\Enums\ProspectReplyIntentEnum;
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\preg_match;
+use function Safe\preg_replace;
+use function Safe\preg_split;
+
 /**
  * Deterministic first pass on a received reply, Italian and English. Opt-out and legal escalation are decided here,
  * before and regardless of any model: when a host adds an LLM it may only refine UNKNOWN. Quoted text (our own
@@ -74,8 +78,8 @@ final class ClassifyProspectReplyAction
     private function withoutQuotedText(string $reply): string
     {
         $kept = [];
-        foreach (preg_split('/\R/u', $reply) ?: [] as $line) {
-            $trimmed = trim($line);
+        foreach (preg_split('/\R/u', $reply) as $line) {
+            $trimmed = is_string($line) ? trim($line) : '';
             if (preg_match('/^(?:on .+ wrote:|il giorno .+ ha scritto:|-----\s*(?:original|messaggio originale)|da:\s|from:\s)/iu', $trimmed) === 1) {
                 break;
             }
@@ -93,6 +97,6 @@ final class ClassifyProspectReplyAction
         $text = mb_strtolower($text);
         $text = strtr($text, ['à' => 'a', 'á' => 'a', 'è' => 'e', 'é' => 'e', 'ì' => 'i', 'í' => 'i', 'ò' => 'o', 'ó' => 'o', 'ù' => 'u', 'ú' => 'u', '’' => "'"]);
 
-        return trim((string) preg_replace('/\s+/u', ' ', $text));
+        return trim(preg_replace('/\s+/u', ' ', $text));
     }
 }

@@ -1,15 +1,16 @@
 ---
-title: "Contratti"
+title: "Contratti del modulo AI"
 type: index
-tags: [contracts, actions, interfaces]
+tags: [contracts, actions, ai]
 created: 2026-11-18
 updated: 2026-11-26
 ---
 
-# Contratti
+# Contratti del modulo AI
 
-Cosa promette la superficie pubblica di questo pacchetto: le Action che scrivono dati, chiamano servizi esterni o hanno
-effetti collaterali, e le interfacce (`app/Contracts`). Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
+Cosa promettono le Action del modulo AI che chiamano fornitori esterni o scrivono dati: la risposta dell'assistente, la
+conferma di una proposta dell'AI, la base di conoscenza. Ogni invariante ha un ID `AI-<OPERAZIONE>-INV-<N>`; con un group
+Pest si lancia `vendor/bin/pest Modules/AI/tests --group=<ID>`, `—` è debito dichiarato.
 
 ## Contratto di comportamento di un'Action
 
@@ -50,6 +51,11 @@ Le Action che scrivono dati o chiamano fornitori esterni, in ordine di rischio.
 - [SaveKnowledgeEntryAction](save-knowledge-entry-action.md) — crea o aggiorna una voce della base di conoscenza di una collection; 4 invarianti.
 - [GeneratePredictionsAction](generate-predictions-action.md) — genera una previsione via OpenAI; legacy di un altro progetto, senza chiamanti; 4 invarianti.
 
+Nota (non è un contratto di Action, ma vive in questa cartella): [website-signals.md](website-signals.md) — descrive i
+point di ingresso per i segnali del sito web (`DetectWebsiteSignalsAction` fail-closed finché non esiste un adapter
+SSRF-safe, `analyzeHtml`/`analyzeHtmlResult` per HTML fornito dall'host). Non ha il formato a sei sezioni e non è una
+promessa di un'Action del dominio.
+
 ## Stato di copertura (2026-11-26)
 
 | Misura | Valore |
@@ -88,3 +94,11 @@ Invarianti senza prova, in ordine di rischio:
 Difetti trovati leggendo il codice (non corretti: sono codice, non docs): dati personali nei log di `MakeAIRequestAction`, `gpt-4` a pagamento fisso
 usato da Classify e Suggest e come ultima spiaggia dell'assistente, nessun controllo di stato in Confirm e Cancel, `GeneratePredictionsAction` senza chiamanti
 e con possibile ricorsione. Dettaglio nei «Limiti noti» dei singoli contratti.
+
+## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+
+I contratti di **module_ai_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
+
+- [Standard Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md) · [runbook ECC/Second Brain](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md).
+- **BMAD**: prima di cambiare una promessa, fissa nella story owner scope, esclusioni, evidenza e approvazioni richieste.
+- **ECC**: i marker di merge rendono invalido l'indice; citare una suite non significa averla eseguita. Distingui `pass`, `fail`, `non eseguito` e registra il debito in [rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).

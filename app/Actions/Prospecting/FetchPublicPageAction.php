@@ -9,7 +9,13 @@ use Modules\AI\Contracts\HttpTransportContract;
 use Modules\AI\Datas\PublicPageData;
 use Modules\AI\Exceptions\UnsafeUrlException;
 use RuntimeException;
+use Safe\Exceptions\UrlException;
 use Spatie\QueueableAction\QueueableAction;
+
+use function Safe\inet_ntop;
+use function Safe\inet_pton;
+use function Safe\parse_url;
+use function Safe\preg_match;
 
 /**
  * Fetches ONE public HTML page with an SSRF-safe, fail-closed policy:
@@ -48,14 +54,14 @@ final class FetchPublicPageAction
 
     public function execute(string $url): PublicPageData
     {
-        if (config('ai.prospecting.fetch.enabled', false) !== true) {
-            throw new UnsafeUrlException('Recupero pagine disattivato: abilitare ai.prospecting.fetch.enabled per consentirlo.');
+        if (config('ai.prospecting.site_fetch_enabled', false) !== true) {
+            throw new UnsafeUrlException('Recupero pagine disattivato: abilitare ai.prospecting.site_fetch_enabled per consentirlo.');
         }
 
         $maxRedirects = $this->intConfig('max_redirects', 3, 0, 10);
-        $maxBytes = $this->intConfig('max_bytes', 2_097_152, 1, 20_971_520);
-        $timeout = $this->intConfig('timeout_seconds', 10, 1, 60);
-        $userAgent = config('ai.prospecting.fetch.user_agent', 'LaraxotProspectBot/1.0 (+one public page per site)');
+        $maxBytes = $this->intConfig('max_bytes', 524_288, 1, 20_971_520);
+        $timeout = $this->intConfig('site_timeout', 8, 1, 60);
+        $userAgent = config('ai.prospecting.user_agent', 'LaraxotProspecting/1.0');
         $userAgent = is_string($userAgent) && $userAgent !== '' ? $userAgent : 'LaraxotProspectBot/1.0 (+one public page per site)';
 
         $current = $url;
@@ -109,30 +115,37 @@ final class FetchPublicPageAction
             throw new UnsafeUrlException('URL non valido o troppo lungo.');
         }
 
-        $parts = parse_url($url);
-        if ($parts === false || ! isset($parts['scheme'], $parts['host'])) {
+        try {
+            $parts = parse_url($url);
+        } catch (UrlException) {
+            throw new UnsafeUrlException('URL non valido.');
+        }
+        $text = static fn (string $key): ?string => is_array($parts) && is_string($parts[$key] ?? null) ? $parts[$key] : null;
+        $rawScheme = $text('scheme');
+        $rawHost = $text('host');
+        if ($rawScheme === null || $rawHost === null) {
             throw new UnsafeUrlException('URL non valido.');
         }
 
-        $scheme = strtolower($parts['scheme']);
+        $scheme = strtolower($rawScheme);
         if (! in_array($scheme, ['http', 'https'], true)) {
             throw new UnsafeUrlException('Schema non ammesso: sono consentiti solo http e https.');
         }
-        if (isset($parts['user']) || isset($parts['pass'])) {
+        if ($text('user') !== null || $text('pass') !== null) {
             throw new UnsafeUrlException('Credenziali nell\'URL non ammesse.');
         }
 
-        $port = $parts['port'] ?? null;
+        $port = is_array($parts) && is_int($parts['port'] ?? null) ? $parts['port'] : null;
         if ($port !== null && $port !== 80 && $port !== 443) {
             throw new UnsafeUrlException('Porta non ammessa: sono consentite solo 80 e 443.');
         }
         $port ??= $scheme === 'https' ? 443 : 80;
 
-        $host = $this->normalizeHost($parts['host']);
+        $host = $this->normalizeHost($rawHost);
         $defaultPort = $scheme === 'https' ? 443 : 80;
-        $path = $parts['path'] ?? '';
+        $path = $text('path') ?? '';
         $path = $path === '' ? '/' : $path;
-        $query = isset($parts['query']) ? '?'.$parts['query'] : '';
+        $query = $text('query') !== null ? '?'.$text('query') : '';
 
         return [
             'url' => $scheme.'://'.$host.($port === $defaultPort ? '' : ':'.$port).$path.$query,
@@ -160,7 +173,7 @@ final class FetchPublicPageAction
             $host = rtrim(strtolower($ascii), '.');
         }
 
-        if (filter_var($host, FILTER_VALIDATE_IP) !== false || inet_pton($host) !== false) {
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
             throw new UnsafeUrlException('Host non ammesso: indirizzi IP non consentiti.');
         }
         if (strlen($host) > 253 || preg_match('/^[a-z0-9-]+(\.[a-z0-9-]+)+$/', $host) !== 1) {
@@ -197,15 +210,14 @@ final class FetchPublicPageAction
 
         $canonical = [];
         foreach ($ips as $ip) {
-            $packed = filter_var($ip, FILTER_VALIDATE_IP) === false ? false : inet_pton($ip);
-            if ($packed === false || ! $this->isPublic($packed)) {
+            if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+                throw new UnsafeUrlException('Host non ammesso: risolve verso un indirizzo non valido.');
+            }
+            $packed = inet_pton($ip);
+            if (! $this->isPublic($packed)) {
                 throw new UnsafeUrlException('Host non ammesso: risolve verso un indirizzo non pubblico.');
             }
-            $text = inet_ntop($packed);
-            if ($text === false) {
-                throw new UnsafeUrlException('Host non ammesso: indirizzo non valido.');
-            }
-            $canonical[] = $text;
+            $canonical[] = inet_ntop($packed);
         }
 
         return $canonical[0];
@@ -214,7 +226,7 @@ final class FetchPublicPageAction
     private function isPublic(string $packed): bool
     {
         $text = inet_ntop($packed);
-        if ($text === false || filter_var($text, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+        if (filter_var($text, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
             return false;
         }
 
@@ -249,7 +261,7 @@ final class FetchPublicPageAction
     {
         [$network, $bits] = explode('/', $cidr, 2);
         $net = inet_pton($network);
-        if ($net === false || strlen($net) !== strlen($packed)) {
+        if (strlen($net) !== strlen($packed)) {
             return false;
         }
 
@@ -295,7 +307,7 @@ final class FetchPublicPageAction
 
     private function intConfig(string $key, int $default, int $min, int $max): int
     {
-        $value = config('ai.prospecting.fetch.'.$key, $default);
+        $value = config('ai.prospecting.'.$key, $default);
         $value = is_int($value) || (is_string($value) && ctype_digit($value)) ? (int) $value : $default;
 
         return max($min, min($max, $value));

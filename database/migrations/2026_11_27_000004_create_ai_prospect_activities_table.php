@@ -17,7 +17,7 @@ return new class extends XotBaseMigration
     {
         $this->tableCreate(function (Blueprint $table): void {
             $table->id();
-            $table->string('workspace', 96);
+            $table->string('workspace_id');
             $table->unsignedBigInteger('ai_prospect_id');
             $table->timestamp('occurred_at');
             $table->string('channel', 16);
@@ -29,7 +29,7 @@ return new class extends XotBaseMigration
             $table->string('approved_by', 36)->nullable();
             $table->timestamp('approved_at')->nullable();
             $table->json('meta')->nullable();
-            $table->index(['workspace', 'ai_prospect_id', 'occurred_at'], 'ai_prospect_activity_timeline');
+            $table->index(['workspace_id', 'ai_prospect_id', 'occurred_at'], 'ai_prospect_activity_timeline');
             $this->updateTimestamps($table);
         });
     }

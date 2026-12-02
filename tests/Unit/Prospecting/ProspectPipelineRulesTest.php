@@ -31,8 +31,8 @@ uses(TestCase::class);
 function prospect(array $attributes = []): AiProspect
 {
     $prospect = new AiProspect([
-        'workspace' => 'demo',
-        'fingerprint' => str_repeat('a', 64),
+        'workspace_id' => 'demo',
+        'public_id' => str_repeat('a', 64),
         'name' => 'Studio Demo',
         'source_provider' => 'manual',
         'source_url' => 'https://example.org/',
@@ -46,7 +46,7 @@ function prospect(array $attributes = []): AiProspect
 function activity(string $date, ProspectActivityTypeEnum $type, ?string $direction = AiProspectActivity::OUT, ?ProspectReplyIntentEnum $intent = null): AiProspectActivity
 {
     return new AiProspectActivity([
-        'workspace' => 'demo',
+        'workspace_id' => 'demo',
         'ai_prospect_id' => 1,
         'occurred_at' => Carbon::parse($date),
         'channel' => ProspectChannelEnum::EMAIL,

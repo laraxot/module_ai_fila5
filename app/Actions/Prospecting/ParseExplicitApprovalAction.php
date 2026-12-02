@@ -6,6 +6,8 @@ namespace Modules\AI\Actions\Prospecting;
 
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\preg_split;
+
 /**
  * Reads a human answer to "send this one message?" and accepts only an unambiguous yes for that single message
  * (Closer rule: one yes per message, never "yes to all"). "ok", "va bene", "yes but tomorrow" are not approvals.
@@ -38,7 +40,7 @@ final class ParseExplicitApprovalAction
         }
 
         $words = preg_split('/[^\p{L}\']+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
-        if (! is_array($words) || $words === [] || ! in_array($words[0], self::YES, true)) {
+        if ($words === [] || ! in_array($words[0], self::YES, true)) {
             return false;
         }
 

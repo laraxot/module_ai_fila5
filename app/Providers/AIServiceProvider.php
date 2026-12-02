@@ -9,6 +9,8 @@ use Modules\AI\Adapters\AiActionHandlerRegistry;
 use Modules\AI\Adapters\AssistantHandoffHandler;
 use Modules\AI\Actions\Prospecting\Network\CurlHttpTransport;
 use Modules\AI\Actions\Prospecting\Network\DnsHostResolver;
+use Modules\AI\Console\Commands\AuditProspectHtmlCommand;
+use Modules\AI\Console\Commands\DiscoverProspectsCommand;
 use Modules\AI\Console\Commands\ImportProspectsCommand;
 use Modules\AI\Console\Commands\ProspectAgendaCommand;
 use Modules\AI\Console\Commands\ProspectForecastCommand;
@@ -33,6 +35,8 @@ class AIServiceProvider extends XotBaseServiceProvider
 
         $this->commands([
             ImportProspectsCommand::class,
+            AuditProspectHtmlCommand::class,
+            DiscoverProspectsCommand::class,
             ResearchProspectCommand::class,
             ProspectAgendaCommand::class,
             ProspectForecastCommand::class,
@@ -50,8 +54,8 @@ class AIServiceProvider extends XotBaseServiceProvider
         // sovrascrivere questi registrando lo stesso tipo).
         $this->app->singleton(
             AiActionHandlerRegistry::class,
-            static fn (): AiActionHandlerRegistry => (new AiActionHandlerRegistry)
-                ->register(new AssistantHandoffHandler),
+            static fn (): AiActionHandlerRegistry => (new AiActionHandlerRegistry())
+                ->register(new AssistantHandoffHandler()),
         );
     }
 }

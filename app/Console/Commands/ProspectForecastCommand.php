@@ -9,6 +9,8 @@ use Illuminate\Support\Carbon;
 use Modules\AI\Actions\Prospecting\ForecastProspectPipelineAction;
 use Modules\AI\Models\AiProspect;
 
+use function Safe\preg_match;
+
 final class ProspectForecastCommand extends Command
 {
     protected $signature = 'ai:prospects:forecast
@@ -31,7 +33,7 @@ final class ProspectForecastCommand extends Command
         }
 
         $prospects = AiProspect::query()
-            ->where('workspace', (string) $this->argument('workspace'))
+            ->where('workspace_id', (string) $this->argument('workspace'))
             ->with('activities')
             ->get();
         $result = $forecast->execute($prospects, $at);

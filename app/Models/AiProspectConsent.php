@@ -7,14 +7,15 @@ namespace Modules\AI\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Modules\AI\Enums\ProspectChannelEnum;
+use Modules\Xot\Models\XotBaseModel;
 
 /**
  * Documented legal basis to contact a prospect on one channel for one purpose. Revoking keeps the row (proof of
  * the revocation); a new grant is a new row.
  *
  * @property int $id
- * @property string $workspace
- * @property string $fingerprint
+ * @property string $workspace_id
+ * @property string $public_id
  * @property ProspectChannelEnum $channel
  * @property string $purpose
  * @property string $basis
@@ -29,13 +30,13 @@ use Modules\AI\Enums\ProspectChannelEnum;
  *
  * @method static Builder<static> query()
  */
-class AiProspectConsent extends BaseModel
+class AiProspectConsent extends XotBaseModel
 {
     protected $table = 'ai_prospect_consents';
 
     /** @var list<string> */
     protected $fillable = [
-        'workspace', 'fingerprint', 'channel', 'purpose', 'basis', 'evidence', 'recorded_by',
+        'workspace_id', 'public_id', 'channel', 'purpose', 'basis', 'evidence', 'recorded_by',
         'granted_at', 'expires_at', 'revoked_at', 'revoked_reason',
     ];
 

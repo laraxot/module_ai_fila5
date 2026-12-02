@@ -48,8 +48,8 @@ final class RecordProspectConsentAction
         }
 
         return AiProspectConsent::query()->create([
-            'workspace' => $workspace,
-            'fingerprint' => $prospect->fingerprint,
+            'workspace_id' => $workspace,
+            'public_id' => $prospect->public_id,
             'channel' => $channel,
             'purpose' => $purpose,
             'basis' => $basis,

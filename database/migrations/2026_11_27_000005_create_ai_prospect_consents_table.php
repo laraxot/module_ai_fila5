@@ -18,8 +18,8 @@ return new class extends XotBaseMigration
     {
         $this->tableCreate(function (Blueprint $table): void {
             $table->id();
-            $table->string('workspace', 96);
-            $table->char('fingerprint', 64);
+            $table->string('workspace_id');
+            $table->string('public_id', 64);
             $table->string('channel', 16);
             $table->string('purpose', 64)->default('marketing');
             $table->string('basis', 32);
@@ -29,7 +29,7 @@ return new class extends XotBaseMigration
             $table->timestamp('expires_at')->nullable();
             $table->timestamp('revoked_at')->nullable();
             $table->string('revoked_reason')->nullable();
-            $table->index(['workspace', 'fingerprint', 'channel'], 'ai_prospect_consent_lookup');
+            $table->index(['workspace_id', 'public_id', 'channel'], 'ai_prospect_consent_lookup');
             $this->updateTimestamps($table);
         });
     }

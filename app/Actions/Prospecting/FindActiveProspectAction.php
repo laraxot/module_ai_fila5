@@ -5,34 +5,31 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospecting;
 
 use Illuminate\Validation\ValidationException;
+use Modules\AI\Actions\SuppressProspectAction;
 use Modules\AI\Models\AiProspect;
-use Modules\AI\Models\AiProspectSuppression;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * The one gate every prospect operation goes through: the prospect must belong to the workspace and must not be
- * suppressed, whether by its own flag or by a tombstone left from an earlier import.
+ * The one gate every pipeline operation goes through: the prospect must belong to the workspace and must not be
+ * suppressed, by its own flag or by an AiSuppression tombstone that survives re-imports.
  */
 final class FindActiveProspectAction
 {
     use QueueableAction;
 
-    public function execute(string $workspace, int $id): AiProspect
+    public function execute(string $workspaceId, int $id): AiProspect
     {
-        $prospect = AiProspect::query()->where('workspace', $workspace)->whereKey($id)->first();
+        $prospect = AiProspect::query()->where('workspace_id', $workspaceId)->whereKey($id)->first();
 
-        if (! $prospect instanceof AiProspect || $prospect->is_suppressed || $this->isSuppressed($workspace, $prospect->fingerprint)) {
+        if (! $prospect instanceof AiProspect || $this->isSuppressed($prospect)) {
             throw ValidationException::withMessages(['id' => 'Prospect non disponibile in questo workspace.']);
         }
 
         return $prospect;
     }
 
-    public function isSuppressed(string $workspace, string $fingerprint): bool
+    public function isSuppressed(AiProspect $prospect): bool
     {
-        return AiProspectSuppression::query()
-            ->where('workspace', $workspace)
-            ->where('fingerprint', $fingerprint)
-            ->exists();
+        return $prospect->is_suppressed || SuppressProspectAction::isSuppressed($prospect->workspace_id, $prospect->public_id);
     }
 }

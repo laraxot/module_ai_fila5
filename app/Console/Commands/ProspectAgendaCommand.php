@@ -25,7 +25,7 @@ final class ProspectAgendaCommand extends Command
     {
         $rows = [];
         AiProspect::query()
-            ->where('workspace', (string) $this->argument('workspace'))
+            ->where('workspace_id', (string) $this->argument('workspace'))
             ->where('is_suppressed', false)
             ->with('activities')
             ->orderBy('id')
@@ -33,13 +33,13 @@ final class ProspectAgendaCommand extends Command
                 foreach ($prospects as $prospect) {
                     $state = $followUp->execute($prospect, $prospect->activities);
                     if (in_array($state->state, [ProspectFollowUpStateEnum::YOUR_TURN, ProspectFollowUpStateEnum::DUE], true)) {
-                        $rows[] = [$prospect->id, $prospect->name, $state->state->getLabel(), $state->reason];
+                        $rows[] = [$prospect->id, $prospect->name ?? $prospect->domain, $state->state->getLabel(), $state->reason];
 
                         continue;
                     }
                     $back = $winBack->execute($prospect, $prospect->activities);
                     if ($back->state === ProspectWinBackStateEnum::READY) {
-                        $rows[] = [$prospect->id, $prospect->name, $back->state->getLabel(), $back->reason];
+                        $rows[] = [$prospect->id, $prospect->name ?? $prospect->domain, $back->state->getLabel(), $back->reason];
                     }
                 }
             });

@@ -73,11 +73,11 @@ function ssrfResponse(int $status, array $headers = ['content-type' => 'text/htm
 }
 
 beforeEach(function (): void {
-    config(['ai.prospecting.fetch' => ['enabled' => true, 'max_redirects' => 3]]);
+    config(['ai.prospecting.site_fetch_enabled' => true, 'ai.prospecting.max_redirects' => 3]);
 });
 
 test('is disabled by default and never touches the network', function (): void {
-    config(['ai.prospecting.fetch' => []]);
+    config(['ai.prospecting.site_fetch_enabled' => false]);
     $resolver = ssrfFakeResolver(['example.com' => ['93.184.216.34']]);
     $transport = ssrfFakeTransport([ssrfResponse(200)]);
 
@@ -113,8 +113,9 @@ test('rejects unsafe url syntax before resolving or connecting', function (strin
     'too long' => 'https://example.com/'.str_repeat('a', 2050),
 ])->group('AI-PROSPECTING-SSRF');
 
+/** @param list<string> $ips */
 test('rejects hosts that resolve to non public addresses', function (array $ips): void {
-    $resolver = ssrfFakeResolver(['shop.example.com' => $ips]);
+    $resolver = ssrfFakeResolver(['shop.example.com' => array_values(array_filter($ips, is_string(...)))]);
     $transport = ssrfFakeTransport([ssrfResponse(200)]);
 
     expect(fn () => (new FetchPublicPageAction($resolver, $transport))->execute('https://shop.example.com/'))
@@ -177,7 +178,7 @@ test('rejects a redirect to a host that resolves privately', function (): void {
 })->group('AI-PROSPECTING-SSRF');
 
 test('rejects redirect chains longer than the configured maximum', function (): void {
-    config(['ai.prospecting.fetch.max_redirects' => 2]);
+    config(['ai.prospecting.max_redirects' => 2]);
     $resolver = ssrfFakeResolver(['example.com' => ['93.184.216.34']]);
     $transport = ssrfFakeTransport([
         ssrfResponse(302, ['location' => '/a']),

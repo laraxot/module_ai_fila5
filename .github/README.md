@@ -5,7 +5,7 @@
   <a href="https://github.com/laraxot/module_ai_fila5"><code>laraxot/module_ai_fila5</code></a>
 </p>
 
-[![PHP](https://img.shields.io/badge/PHP-%3E%3D8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)<br>
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)<br>
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)<br>
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)<br>
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/laraxot/module_ai_fila5/pulls)
@@ -28,7 +28,7 @@ AI è un pacchetto indipendente e riusabile: non contiene assunzioni su un singo
 
 - [Epic prospecting #32](https://github.com/laraxot/module_ai_fila5/issues/32) con story prioritarie [#33](https://github.com/laraxot/module_ai_fila5/issues/33)–[#41](https://github.com/laraxot/module_ai_fila5/issues/41).
 - [Mappa operativa di tutte le superfici GitHub](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/github-ops/00-index.md): Issue Views, Projects, Milestones, Labels, PR, Agents, Discussions, Actions, Wiki, Security, Insights, Settings.
-- [PRD](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/prd.md) · [Roadmap](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/roadmap/README.md) · [Studio Closer/Sellbird](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/prompts/clients.md) · [Second Brain](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/wiki/concepts/second-brain-local-discipline.md).
+- [PRD](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/prd.json) · [Roadmap](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/roadmap/README.md) · [Second Brain](https://github.com/laraxot/module_ai_fila5/blob/dev/docs/wiki/concepts/second-brain-local-discipline.md).
 - Profili GitHub Copilot custom (richiedono selezione manuale): [BMAD Architect](agents/prospect-bmad-architect.agent.md), [ECC Reviewer](agents/prospect-ecc-reviewer.agent.md), [Second Brain Curator](agents/prospect-second-brain.agent.md). La presenza del file non garantisce che l'account abbia attivato gli agenti.
 
 **Guardrail:** il modulo AI non invia email di marketing, non accede a dati privati per prospecting e non decide regole del CRM del progetto host. Prima di una release: P0 privacy/security e test PHPStan/Pest sul progetto ospitante.

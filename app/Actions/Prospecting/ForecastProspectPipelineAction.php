@@ -62,7 +62,7 @@ final class ForecastProspectPipelineAction
 
             $issue = $this->issue($prospect, $today);
             if ($issue !== null) {
-                $health[] = ['id' => $prospect->id, 'name' => $prospect->name, 'issue' => $issue];
+                $health[] = ['id' => $prospect->id, 'name' => $this->label($prospect), 'issue' => $issue];
             }
             if (! $inMonth) {
                 continue;
@@ -76,12 +76,17 @@ final class ForecastProspectPipelineAction
             $best += $value;
             $likely += $weighted;
             $commit += $prospect->stage === ProspectStageEnum::CONTRACT_SENT ? $value : 0;
-            $rows[] = ['id' => $prospect->id, 'name' => $prospect->name, 'stage' => $prospect->stage->value, 'value' => $value, 'chance' => round($chance, 2), 'weighted' => $weighted];
+            $rows[] = ['id' => $prospect->id, 'name' => $this->label($prospect), 'stage' => $prospect->stage->value, 'value' => $value, 'chance' => round($chance, 2), 'weighted' => $weighted];
         }
 
         usort($rows, static fn (array $a, array $b): int => $b['weighted'] <=> $a['weighted']);
 
         return new ProspectForecastData($commit, $likely, $best, $wonInMonth, $closed, $winRate, $scale !== null, $rows, $health);
+    }
+
+    private function label(AiProspect $prospect): string
+    {
+        return $prospect->name ?? $prospect->domain ?? '#'.$prospect->id;
     }
 
     private function issue(AiProspect $prospect, Carbon $today): ?string

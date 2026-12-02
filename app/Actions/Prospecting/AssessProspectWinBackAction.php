@@ -15,6 +15,8 @@ use Modules\AI\Models\AiProspect;
 use Modules\AI\Models\AiProspectActivity;
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\preg_match;
+
 /**
  * One reactivation attempt, at the right moment (Closer win-back): 60 days after a loss, 180 if they chose someone
  * else, from the revisit date when one was agreed, or after 30 quiet days once the follow-ups are over. Never after
@@ -92,7 +94,7 @@ final class AssessProspectWinBackAction
         } else {
             $wait = $kind === 'competitor' ? $this->configInt('win_back.competitor_wait_days', 180) : $this->configInt('win_back.lost_wait_days', 60);
             $lostAt = $this->last($activities, static fn (AiProspectActivity $a): bool => $a->type === ProspectActivityTypeEnum::STAGE
-                && ($a->meta['to'] ?? null) === ProspectStageEnum::LOST->value)?->occurred_at
+                && ($a->meta['to'] ?? null) === ProspectStageEnum::LOST->value)->occurred_at
                 ?? $prospect->stage_changed_at ?? $this->lastTouch($activities) ?? $today;
             $ready = $lostAt->copy()->startOfDay()->addDays($wait);
         }

@@ -5,33 +5,42 @@ declare(strict_types=1);
 namespace Modules\AI\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modules\AI\Actions\Prospecting\ImportOsmCandidatesAction;
-use Modules\AI\Actions\Prospecting\ImportProspectCandidatesAction;
-use Modules\AI\Actions\Prospecting\NormalizeProspectCandidateAction;
+use Modules\AI\Actions\ImportProspectsAction;
 use Throwable;
+
+use function Safe\fclose;
+use function Safe\fgetcsv;
+use function Safe\fopen;
 
 /**
  * Reviewed file import only. No crawling, sending, paid API or automatic job.
+ *
+ * @see docs/adr/0004-phpstan-zero-errori.md — I/O file via `Safe\fopen`/`fgetcsv`/`fclose`
+ *      e `filesize`/`file_get_contents` Safe: mai `false` silenzioso
+ * @see https://phpstan.org/error-identifiers/theCodingMachineSafe.function
  */
 final class ImportProspectsCommand extends Command
 {
     protected $signature = 'ai:prospects:import
         {workspace : Authorized workspace identifier}
         {file : Local CSV or Overpass JSON file}
-        {--osm : Read an exported Overpass JSON file instead of CSV}
         {--apply : Save validated businesses (default is dry-run)}
         {--allow-production : Explicitly allow writes in a production environment}';
 
     protected $description = 'Validate and optionally import public business prospects for one workspace';
 
     public function handle(
-        NormalizeProspectCandidateAction $normalize,
-        ImportProspectCandidatesAction $import,
-        ImportOsmCandidatesAction $osm,
+        ImportProspectsAction $import,
     ): int {
-        $workspace = (string) $this->argument('workspace');
-        $path = (string) $this->argument('file');
+        $workspace = $this->argument('workspace');
+        $path = $this->argument('file');
         $apply = $this->option('apply') === true;
+
+        if (! is_string($workspace) || ! is_string($path)) {
+            $this->error('Workspace and file arguments must be strings.');
+
+            return self::FAILURE;
+        }
 
         if ($apply && ! config('ai.prospecting.enabled', false)) {
             $this->error('Prospecting disabled: set AI_PROSPECTING_ENABLED=true after authorization.');
@@ -50,24 +59,23 @@ final class ImportProspectsCommand extends Command
         }
 
         try {
-            $rows = $this->option('osm') === true ? $this->readOsm($path, $osm) : $this->readCsv($path);
+            $rows = $this->readCsv($path);
             $created = 0;
             $updated = 0;
             $suppressed = 0;
             $validated = 0;
             // Reject an invalid file before writing any of its batches.
             foreach ($rows as $row) {
-                $normalize->execute($workspace, $row);
+                if (! is_string($row['domain'] ?? null) || trim($row['domain']) === '') {
+                    throw new \InvalidArgumentException('Each row requires a domain.');
+                }
                 $validated++;
             }
             foreach (array_chunk($rows, 250) as $chunk) {
                 if (! $apply) {
                     continue;
                 }
-                $result = $import->execute($workspace, $chunk);
-                $created += $result['created'];
-                $updated += $result['updated'];
-                $suppressed += $result['suppressed'];
+                $created += $import->execute($chunk, $workspace, 'csv');
             }
             $this->info($apply
                 ? "Import complete: {$created} created, {$updated} existing, {$suppressed} suppressed."
@@ -91,8 +99,12 @@ final class ImportProspectsCommand extends Command
 
         try {
             $headers = fgetcsv($handle);
-            if (! is_array($headers) || ! in_array('name', $headers, true) || ! in_array('source_url', $headers, true)) {
-                throw new \InvalidArgumentException('CSV requires name and source_url headers.');
+            if ($headers === false) {
+                throw new \InvalidArgumentException('CSV requires a header row.');
+            }
+            $headers = array_map(static fn (mixed $header): string => is_string($header) ? $header : '', $headers);
+            if (! in_array('name', $headers, true) || ! in_array('domain', $headers, true)) {
+                throw new \InvalidArgumentException('CSV requires name and domain headers.');
             }
 
             $rows = [];
@@ -100,10 +112,7 @@ final class ImportProspectsCommand extends Command
                 if (count($values) !== count($headers)) {
                     throw new \InvalidArgumentException('CSV column count differs from the header.');
                 }
-                $row = array_combine($headers, $values);
-                if (! is_array($row)) {
-                    continue;
-                }
+                $row = array_combine($headers, array_map(static fn (mixed $value): string => is_scalar($value) ? (string) $value : '', $values));
                 $rows[] = $row;
                 if (count($rows) > 10000) {
                     throw new \InvalidArgumentException('Maximum 10,000 companies per import.');
@@ -114,20 +123,5 @@ final class ImportProspectsCommand extends Command
         } finally {
             fclose($handle);
         }
-    }
-
-    /** @return list<array<string, mixed>> */
-    private function readOsm(string $path, ImportOsmCandidatesAction $osm): array
-    {
-        $json = file_get_contents($path);
-        if ($json === false || strlen($json) > 10485760) {
-            throw new \InvalidArgumentException('OSM file invalid or larger than 10 MiB.');
-        }
-        $decoded = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
-        if (! is_array($decoded)) {
-            throw new \InvalidArgumentException('Overpass JSON must be an object.');
-        }
-
-        return $osm->execute($decoded, 10000);
     }
 }

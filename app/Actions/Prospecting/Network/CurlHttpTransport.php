@@ -7,6 +7,12 @@ namespace Modules\AI\Actions\Prospecting\Network;
 use CurlHandle;
 use Modules\AI\Contracts\HttpTransportContract;
 use RuntimeException;
+use Safe\Exceptions\CurlException;
+
+use function Safe\curl_exec;
+use function Safe\curl_getinfo;
+use function Safe\curl_init;
+use function Safe\curl_setopt;
 
 /**
  * One GET, connection pinned with CURLOPT_RESOLVE to the IP validated by the caller,
@@ -25,8 +31,12 @@ final class CurlHttpTransport implements HttpTransportContract
             throw new RuntimeException('Recupero pagina non disponibile: estensione curl mancante.');
         }
 
-        $handle = curl_init();
-        if ($handle === false) {
+        if ($url === '') {
+            throw new RuntimeException('Recupero pagina non riuscito: URL vuoto.');
+        }
+        try {
+            $handle = curl_init();
+        } catch (CurlException) {
             throw new RuntimeException('Recupero pagina non riuscito: impossibile inizializzare curl.');
         }
 
@@ -36,17 +46,18 @@ final class CurlHttpTransport implements HttpTransportContract
         $body = '';
         $tooLarge = false;
 
-        curl_setopt_array($handle, [
+        // Niente proxy d'ambiente: il collegamento deve andare all'IP verificato. Gzip ammesso, byte contati decompressi.
+        $options = [
+            CURLOPT_PROXY => '',
+            CURLOPT_ENCODING => '',
             CURLOPT_URL => $url,
             CURLOPT_RESOLVE => [$host.':'.$port.':'.$pinnedIp],
-            CURLOPT_PROXY => '',
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_HTTPGET => true,
             CURLOPT_CONNECTTIMEOUT => min(self::CONNECT_TIMEOUT, $timeout),
             CURLOPT_TIMEOUT => $timeout,
-            CURLOPT_ENCODING => '',
             CURLOPT_USERAGENT => $userAgent,
             CURLOPT_HTTPHEADER => ['Accept: text/html, application/xhtml+xml;q=0.9'],
             CURLOPT_SSL_VERIFYPEER => true,
@@ -81,14 +92,21 @@ final class CurlHttpTransport implements HttpTransportContract
 
                 return strlen($chunk);
             },
-        ]);
+        ];
+        // Safe\curl_setopt: un'opzione rifiutata e' un'eccezione, non un false ignorato.
+        foreach ($options as $option => $value) {
+            curl_setopt($handle, $option, $value);
+        }
 
-        $ok = curl_exec($handle);
+        try {
+            curl_exec($handle);
+        } catch (CurlException) {
+            throw new RuntimeException($tooLarge
+                ? 'Pagina troppo grande: superato il limite di byte consentito.'
+                : 'Recupero pagina non riuscito (errore di rete curl '.curl_errno($handle).').');
+        }
         if ($tooLarge) {
             throw new RuntimeException('Pagina troppo grande: superato il limite di byte consentito.');
-        }
-        if ($ok === false) {
-            throw new RuntimeException('Recupero pagina non riuscito (errore di rete curl '.curl_errno($handle).').');
         }
 
         $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);

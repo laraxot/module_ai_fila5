@@ -32,20 +32,20 @@ final class CheckProspectOutreachPermissionAction
         if (config('ai.prospecting.enabled', false) !== true) {
             return OutreachPermissionData::deny('Prospecting disattivato per questo progetto.');
         }
-        if ($prospect->is_suppressed || $this->find->isSuppressed($prospect->workspace, $prospect->fingerprint)) {
+        if ($this->find->isSuppressed($prospect)) {
             return OutreachPermissionData::deny('Azienda nella lista da non contattare.');
         }
         if (! $channel->contactsPerson()) {
             return OutreachPermissionData::allow('Il canale non raggiunge nessuno.');
         }
         // The cap limits cold first contacts; answering someone who wrote to us is not one.
-        if (! $this->hasReplied($prospect) && $this->dailyCapReached($prospect->workspace, $at)) {
+        if (! $this->hasReplied($prospect) && $this->dailyCapReached($prospect->workspace_id, $at)) {
             return OutreachPermissionData::deny('Raggiunto il limite giornaliero di primi contatti del workspace.');
         }
 
         $consent = AiProspectConsent::query()
-            ->where('workspace', $prospect->workspace)
-            ->where('fingerprint', $prospect->fingerprint)
+            ->where('workspace_id', $prospect->workspace_id)
+            ->where('public_id', $prospect->public_id)
             ->where('channel', $channel->value)
             ->where('purpose', $purpose)
             ->whereNull('revoked_at')
@@ -81,13 +81,13 @@ final class CheckProspectOutreachPermissionAction
     private function hasReplied(AiProspect $prospect): bool
     {
         return AiProspectActivity::query()
-            ->where('workspace', $prospect->workspace)
+            ->where('workspace_id', $prospect->workspace_id)
             ->where('ai_prospect_id', $prospect->id)
             ->where('direction', AiProspectActivity::IN)
             ->exists();
     }
 
-    private function dailyCapReached(string $workspace, Carbon $at): bool
+    private function dailyCapReached(string $workspaceId, Carbon $at): bool
     {
         $cap = config('ai.prospecting.outreach.daily_cap', 50);
         if (! is_int($cap) || $cap <= 0) {
@@ -95,7 +95,7 @@ final class CheckProspectOutreachPermissionAction
         }
 
         return AiProspectActivity::query()
-            ->where('workspace', $workspace)
+            ->where('workspace_id', $workspaceId)
             ->where('type', ProspectActivityTypeEnum::OPENING->value)
             ->where('direction', AiProspectActivity::OUT)
             ->whereBetween('occurred_at', [$at->copy()->startOfDay(), $at->copy()->endOfDay()])

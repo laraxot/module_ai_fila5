@@ -13,6 +13,8 @@ use Modules\AI\Models\AiProspect;
 use Modules\AI\Models\AiProspectActivity;
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\preg_match;
+
 /**
  * Logs a message the host has really sent (or a call that happened). The module never sends: this records that a
  * person approved one message ("yes" to that message only), that the legal gate allowed the channel, and moves the
@@ -65,7 +67,7 @@ final class RecordProspectActivityAction
         }
 
         $activity = AiProspectActivity::query()->create([
-            'workspace' => $workspace,
+            'workspace_id' => $workspace,
             'ai_prospect_id' => $prospect->id,
             'occurred_at' => $occurredAt ?? Carbon::now(),
             'channel' => $channel,
