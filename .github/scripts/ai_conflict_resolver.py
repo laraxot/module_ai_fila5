@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -324,16 +325,22 @@ def validate(path: str, text: str) -> str | None:
     if MARKER.search(text):
         return "marcatori ancora presenti"
     suffix = os.path.splitext(path)[1].lower()
+    # Un blob "antenato" con le newline perse (es. d24d597f8b) passa php -l e il test di
+    # sottosequenza, ma e' illeggibile: lo si scarta, non lo si scrive.
+    if suffix in (".php", ".md", ".sh", ".yml", ".yaml") and len(text) > 300 and text.count("\n") < 2:
+        return "file su una sola riga (newline perse): ricostruzione sospetta"
     if suffix == ".json":
         try:
             json.loads(text)
         except ValueError as e:
             return f"JSON non valido: {e}"
-    if suffix == ".php" and subprocess.run(["which", "php"], capture_output=True).returncode == 0:
+    if suffix == ".php" and shutil.which("php"):
         with tempfile.NamedTemporaryFile("w", suffix=".php", delete=False) as f:
             f.write(text)
-        r = subprocess.run(["php", "-l", f.name], capture_output=True, text=True)
-        os.unlink(f.name)
+        try:
+            r = subprocess.run(["php", "-l", f.name], capture_output=True, text=True)
+        finally:
+            os.unlink(f.name)
         if r.returncode != 0:
             return "php -l: " + (r.stdout + r.stderr).strip().splitlines()[0][:200]
     return None
