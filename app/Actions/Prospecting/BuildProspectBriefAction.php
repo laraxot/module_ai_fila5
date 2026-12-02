@@ -4,66 +4,71 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prospecting;
 
-use Illuminate\Validation\ValidationException;
-use Modules\AI\Models\AiProspect;
-use Modules\AI\Models\AiProspectSuppression;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * Evidence-first research brief. All observations are explicitly labelled as hints.
+ * One-page brief before a call (Closer researcher): only what the public source and the examined page show, each
+ * signal with its source, and questions to ask instead of claims. Markdown, safe to paste in notes.
  */
 final class BuildProspectBriefAction
 {
     use QueueableAction;
 
+    private const array QUESTIONS = [
+        'manual_booking_only' => 'Come gestite oggi le prenotazioni fuori orario?',
+        'manual_order_only' => 'Quanti ordini arrivano per telefono nei momenti di punta?',
+        'no_viewport' => 'Quanta parte dei vostri visitatori arriva dal telefono?',
+        'no_structured_data' => 'Come vi trovano oggi i nuovi clienti su Google?',
+        'no_analytics_tag' => 'Misurate da dove arrivano le richieste dal sito?',
+    ];
+
+    public function __construct(private readonly FindActiveProspectAction $find) {}
+
     public function execute(string $workspace, int $id): string
     {
-        $prospect = AiProspect::query()->where('workspace', $workspace)->whereKey($id)->first();
-        if (! $prospect instanceof AiProspect || $prospect->is_suppressed
-            || AiProspectSuppression::query()->where('workspace', $workspace)->where('fingerprint', $prospect->fingerprint)->exists()) {
-            throw ValidationException::withMessages(['id' => 'Prospect non trovato nel workspace.']);
-        }
+        $prospect = $this->find->execute($workspace, $id);
 
         $lines = [
             '# Scheda azienda — '.$this->plain($prospect->name),
             '',
             '- Settore: '.$this->plain($prospect->category ?? 'non noto'),
             '- Località: '.$this->plain($prospect->city ?? 'non nota'),
-            '- Sito: '.($prospect->website ?? 'non disponibile'),
-            '- Fonte originale: '.$prospect->source_url,
-            '- Punteggio indicativo: '.$prospect->score.'/100 (non probabilità di acquisto)',
-            '- Stato: '.$prospect->stage,
+            '- Sito: '.$this->plain($prospect->website ?? 'non disponibile'),
+            '- Fonte originale: '.$this->plain($prospect->source_url),
+            '- Punteggio indicativo: '.$prospect->score.'/100 (non è una probabilità di acquisto)',
+            '- Fase: '.$prospect->stage->getLabel(),
             '',
-            '## Segnali osservati, da verificare',
+            '## Cosa abbiamo visto (indizi, da verificare)',
         ];
 
+        $questions = [];
         $signals = $prospect->signals ?? [];
         if ($signals === []) {
-            $lines[] = '- Nessun segnale verificato: non inferire che una funzione manchi.';
+            $lines[] = '- Nessun segnale registrato: non dedurre che manchi qualcosa.';
         }
         foreach ($signals as $signal) {
-            if (! is_array($signal)) {
-                continue;
+            $code = is_string($signal['code'] ?? null) ? $signal['code'] : 'sconosciuto';
+            $evidence = is_string($signal['evidence'] ?? null) ? $signal['evidence'] : '';
+            $url = is_string($signal['source_url'] ?? null) ? $signal['source_url'] : $prospect->source_url;
+            $lines[] = '- **'.$this->plain($code).'**: '.$this->plain($evidence).' — fonte: '.$this->plain($url);
+            if (isset(self::QUESTIONS[$code])) {
+                $questions[] = self::QUESTIONS[$code];
             }
-            $code = $this->plain((string) ($signal['code'] ?? 'sconosciuto'));
-            $evidence = $this->plain((string) ($signal['evidence'] ?? ''));
-            $url = $this->plain((string) ($signal['source_url'] ?? $prospect->source_url));
-            $lines[] = '- **'.$code.'**: '.$evidence.' — fonte: '.$url;
         }
 
         $lines[] = '';
         $lines[] = '## Domande per il colloquio';
-        $lines[] = '- Come gestite oggi richieste, prenotazioni o ordini fuori orario?';
-        $lines[] = '- Qual è il principale collo di bottiglia nella vostra operatività?';
-        $lines[] = '- Quali strumenti avete già adottato?';
+        foreach ([...array_unique($questions), 'Qual è oggi il principale collo di bottiglia?', 'Quali strumenti usate già e cosa vorreste che facessero meglio?'] as $question) {
+            $lines[] = '- '.$question;
+        }
         $lines[] = '';
-        $lines[] = '> Fonte pubblica, non prova di bisogno o consenso al marketing. Verificare a mano prima di ogni uso.';
+        $lines[] = '> Fonte pubblica: non prova un bisogno né dà consenso a messaggi promozionali. Verifica a mano prima di usarla.';
 
         return implode("\n", $lines)."\n";
     }
 
     private function plain(string $value): string
     {
-        return trim(str_replace(["\r", "\n", '|', '<', '>'], ' ', mb_substr($value, 0, 500)));
+        return trim(str_replace(["\r", "\n", '|', '<', '>', '*', '`', '[', ']'], ' ', mb_substr($value, 0, 500)));
     }
 }

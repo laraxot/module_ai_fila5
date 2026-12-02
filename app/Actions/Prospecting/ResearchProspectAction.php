@@ -4,31 +4,33 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prospecting;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
+use Modules\AI\Enums\ProspectStageEnum;
 use Modules\AI\Models\AiProspect;
-use Modules\AI\Models\AiProspectSuppression;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * Ingests one supplied HTML page whose host matches the prospect's website.
- * Fetching is the responsibility of a reviewed, SSRF-safe adapter in the host.
+ * Ingests one public HTML page whose host matches the prospect's website: signals, score, stage "researched".
+ * The page comes from FetchPublicPageAction (ResearchProspectWebsiteAction) or from a file a person saved.
  */
 final class ResearchProspectAction
 {
     use QueueableAction;
 
     public function __construct(
+        private readonly FindActiveProspectAction $find,
         private readonly NormalizeProspectCandidateAction $normalize,
         private readonly ExtractProspectSignalsAction $extract,
         private readonly ScoreProspectAction $score,
+        private readonly MoveProspectStageAction $move,
     ) {}
 
     public function execute(string $workspace, int $id, string $html, string $sourceUrl): AiProspect
     {
-        $prospect = AiProspect::query()->where('workspace', $workspace)->whereKey($id)->first();
-        if (! $prospect instanceof AiProspect || $prospect->is_suppressed || $prospect->domain === null
-            || AiProspectSuppression::query()->where('workspace', $workspace)->where('fingerprint', $prospect->fingerprint)->exists()) {
-            throw ValidationException::withMessages(['id' => 'Prospect non ricercabile in questo workspace.']);
+        $prospect = $this->find->execute($workspace, $id);
+        if ($prospect->domain === null) {
+            throw ValidationException::withMessages(['id' => 'Il prospect non ha un sito da analizzare.']);
         }
 
         $source = $this->normalize->execute($workspace, [
@@ -45,12 +47,11 @@ final class ResearchProspectAction
         $prospect->fill([
             'signals' => $signals,
             'score' => $ranking['score'],
-            // A fresh audit cannot reset a stage already selected by a human.
-            'stage' => in_array($prospect->stage, ['discovered', 'researched'], true) ? 'researched' : $prospect->stage,
-            'researched_at' => now(),
+            'researched_at' => Carbon::now(),
         ]);
         $prospect->save();
 
-        return $prospect;
+        // A fresh audit never resets a stage chosen by a person: the move is automatic, so forward only.
+        return $this->move->execute($prospect, ProspectStageEnum::RESEARCHED, automatic: true);
     }
 }

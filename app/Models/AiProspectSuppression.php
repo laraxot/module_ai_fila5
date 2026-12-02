@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\AI\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Xot\Models\XotBaseModel;
 
 /**
  * Durable do-not-contact tombstone. Re-import must never re-enable a suppressed prospect.
@@ -16,7 +15,7 @@ use Modules\Xot\Models\XotBaseModel;
  * @property string $reason
  * @method static Builder<static> query()
  */
-class AiProspectSuppression extends XotBaseModel
+class AiProspectSuppression extends BaseModel
 {
     protected $table = 'ai_prospect_suppressions';
 

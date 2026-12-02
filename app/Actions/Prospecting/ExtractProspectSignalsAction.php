@@ -9,7 +9,9 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Offline analysis of supplied public HTML. No HTTP requests and no LLM guesses.
- * A missing widget is UNKNOWN, not a proven absence.
+ * Two kinds of signal: `observed_hint` (something stated or linked on the page) and `absent_on_page` (a technical
+ * marker not found on THIS page). An absence is a question to ask, never a claim: online booking is deliberately
+ * not detected by absence, it is wrong too often (Sellbird measured about half).
  */
 final class ExtractProspectSignalsAction
 {
@@ -60,6 +62,23 @@ final class ExtractProspectSignalsAction
                 'evidence' => 'Link con etichetta pertinente osservato nella pagina; verifica manuale necessaria.',
                 'source_url' => $sourceUrl,
                 'confidence' => 0.65,
+            ];
+        }
+
+        foreach ([
+            'no_viewport' => ['/<meta[^>]+name=["\']viewport["\']/i', 'Nessun meta viewport: la pagina potrebbe non adattarsi al telefono.'],
+            'no_structured_data' => ['/"@type"\s*:\s*"(?:Organization|LocalBusiness|ProfessionalService|Restaurant|Store|MedicalBusiness|Dentist|[A-Za-z]+Business)"|schema\.org\/(?:Organization|LocalBusiness)/i', 'Nessun dato strutturato Organization/LocalBusiness: Google legge meno informazioni sull\'azienda.'],
+            'no_analytics_tag' => ['/gtag\(|googletagmanager\.com|google-analytics\.com|GTM-[A-Z0-9]+|fbq\(|plausible\.io|matomo/i', 'Nessun tag di misurazione comune sulla pagina.'],
+        ] as $code => [$pattern, $evidence]) {
+            if (preg_match($pattern, $html) === 1) {
+                continue;
+            }
+            $signals[] = [
+                'code' => $code,
+                'status' => 'absent_on_page',
+                'evidence' => $evidence.' Da verificare: e\' solo la pagina esaminata.',
+                'source_url' => $sourceUrl,
+                'confidence' => 0.6,
             ];
         }
 

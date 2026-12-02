@@ -7,7 +7,14 @@ namespace Modules\AI\Providers;
 // ---- bases --
 use Modules\AI\Adapters\AiActionHandlerRegistry;
 use Modules\AI\Adapters\AssistantHandoffHandler;
+use Modules\AI\Actions\Prospecting\Network\CurlHttpTransport;
+use Modules\AI\Actions\Prospecting\Network\DnsHostResolver;
 use Modules\AI\Console\Commands\ImportProspectsCommand;
+use Modules\AI\Console\Commands\ProspectAgendaCommand;
+use Modules\AI\Console\Commands\ProspectForecastCommand;
+use Modules\AI\Console\Commands\ResearchProspectCommand;
+use Modules\AI\Contracts\HostResolverContract;
+use Modules\AI\Contracts\HttpTransportContract;
 use Modules\AI\Models\AiAgentMessage;
 use Modules\AI\Models\AiAgentRun;
 use Modules\Xot\Providers\XotBaseServiceProvider;
@@ -24,7 +31,15 @@ class AIServiceProvider extends XotBaseServiceProvider
     {
         parent::register();
 
-        $this->commands([ImportProspectsCommand::class]);
+        $this->commands([
+            ImportProspectsCommand::class,
+            ResearchProspectCommand::class,
+            ProspectAgendaCommand::class,
+            ProspectForecastCommand::class,
+        ]);
+        // Rete del prospecting: DNS e trasporto separati dalla policy, cosi' i test girano senza rete.
+        $this->app->bind(HostResolverContract::class, DnsHostResolver::class);
+        $this->app->bind(HttpTransportContract::class, CurlHttpTransport::class);
 
         // Agenti neuron-ai: conversazioni e run in pausa nel database del modulo, cosi' un'approvazione
         // riprende il run in una richiesta successiva (XotBaseAgent).

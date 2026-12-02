@@ -54,13 +54,16 @@ test('does not invent missing booking or contact evidence', function (): void {
     $signals = $extract->execute('<html><body>Benvenuti, siamo aperti dal martedi alla domenica.</body></html>', 'https://example.org');
     $score = app(ScoreProspectAction::class)->execute('https://example.org', $signals);
 
-    Assert::assertSame([], $signals);
-    Assert::assertSame(10, $score['score']);
-    Assert::assertCount(1, $score['reasons']);
+    // Only technical markers can be "absent"; booking or contacts are never deduced from silence.
+    Assert::assertSame(['absent_on_page'], array_values(array_unique(array_column($signals, 'status'))));
+    Assert::assertNotContains('manual_booking_only', array_column($signals, 'code'));
+    Assert::assertSame(10 + 15 + 10 + 5, $score['score']);
+    Assert::assertCount(4, $score['reasons']);
 })->group('AI-PROSPECTING-INV-3');
 
 test('ranks only observed hints and never double counts a signal', function (): void {
-    $html = '<p>Prenotazioni solo per telefono.</p><a href="/menu">Menu</a>';
+    $html = '<head><meta name="viewport" content="width=device-width"><script>gtag("config","G-1")</script>'
+        .'<script type="application/ld+json">{"@type":"Restaurant"}</script></head><p>Prenotazioni solo per telefono.</p><a href="/menu">Menu</a>';
     $signals = app(ExtractProspectSignalsAction::class)->execute($html, 'https://example.org');
     $score = app(ScoreProspectAction::class)->execute('https://example.org', [...$signals, ...$signals]);
 
@@ -86,3 +89,18 @@ test('translates an OSM export to companies without collecting email or phone', 
     Assert::assertArrayNotHasKey('email', $result[0]);
     Assert::assertArrayNotHasKey('phone', $result[0]);
 })->group('AI-PROSPECTING-INV-5');
+
+test('page markers not found are recorded as absences to verify, never as claims', function (): void {
+    $bare = app(ExtractProspectSignalsAction::class)->execute('<html><body><h1>Studio</h1></body></html>', 'https://example.org/');
+    $codes = array_column(array_filter($bare, static fn (array $s): bool => $s['status'] === 'absent_on_page'), 'code');
+    Assert::assertSame(['no_viewport', 'no_structured_data', 'no_analytics_tag'], $codes);
+
+    $complete = app(ExtractProspectSignalsAction::class)->execute(
+        '<html><head><meta name="viewport" content="width=device-width"><script type="application/ld+json">{"@type":"LocalBusiness"}</script><script>gtag("config","G-1")</script></head></html>',
+        'https://example.org/',
+    );
+    Assert::assertSame([], $complete);
+
+    $score = app(ScoreProspectAction::class)->execute('https://example.org/', $bare);
+    Assert::assertSame(10 + 15 + 10 + 5, $score['score']);
+})->group('AI-PROSPECTING-SIGNALS');
