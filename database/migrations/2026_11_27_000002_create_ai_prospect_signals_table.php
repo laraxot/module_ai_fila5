@@ -7,8 +7,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_prospect_signals';
-
     /**
      * Prove e segnali per una prospect.
      *

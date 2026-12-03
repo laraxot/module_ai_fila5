@@ -7,8 +7,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_prospects';
-
     /**
      * Schema unito del merge prospect-pipeline: ogni colonna qui ha un `@property`
      * tipizzato speculare in `app/Models/AiProspect.php` (e un cast in `casts()`).

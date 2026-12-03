@@ -10,6 +10,7 @@ use Modules\AI\Actions\Prospecting\ComputeProspectFollowUpAction;
 use Modules\AI\Enums\ProspectFollowUpStateEnum;
 use Modules\AI\Enums\ProspectWinBackStateEnum;
 use Modules\AI\Models\AiProspect;
+use Webmozart\Assert\Assert;
 
 /**
  * The day's list for a person: who answered, which follow-ups are due, which lost deals are ready for one win-back.
@@ -23,9 +24,13 @@ final class ProspectAgendaCommand extends Command
 
     public function handle(ComputeProspectFollowUpAction $followUp, AssessProspectWinBackAction $winBack): int
     {
+        // `argument()` restituisce `mixed`: si verifica invece di forzare con un cast, che su
+        // un array o un null darebbe un valore senza senso al posto di un errore chiaro.
+        Assert::string($workspace = $this->argument('workspace'));
+
         $rows = [];
         AiProspect::query()
-            ->where('workspace_id', (string) $this->argument('workspace'))
+            ->where('workspace_id', $workspace)
             ->where('is_suppressed', false)
             ->with('activities')
             ->orderBy('id')

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Schema\Blueprint;
+use Modules\AI\Models\AiProspect;
 use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 /*
@@ -11,7 +12,16 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  */
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_prospects';
+    /**
+     * `$model_class` e non `$table_name`: quest'ultima non esiste in `XotBaseMigration`, che
+     * conosce solo `$model_class` (riga 33). Dichiararla non da' errore — PHP accetta una
+     * proprieta' qualunque — ma nessuno la legge, quindi la migrazione continuava a ricavare il
+     * modello dal nome della classe. Per una classe anonima quel nome e' il nome del file, e la
+     * derivazione automatica copre solo `create_*_table`: il risultato era
+     * «Expected an existing class name. Got: "\Modules\AI\Models\20261127000003AddPipeline..."»
+     * e la migrazione non si applicava (#305).
+     */
+    protected ?string $model_class = AiProspect::class;
 
     public function up(): void
     {

@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Modules\AI\Actions\Prospecting\ForecastProspectPipelineAction;
 use Modules\AI\Models\AiProspect;
+use Webmozart\Assert\Assert;
 
 use function Safe\preg_match;
 
@@ -21,6 +22,10 @@ final class ProspectForecastCommand extends Command
 
     public function handle(ForecastProspectPipelineAction $forecast): int
     {
+        // `argument()` restituisce `mixed`: si verifica invece di forzare con un cast, che su
+        // un array o un null darebbe un valore senza senso al posto di un errore chiaro.
+        Assert::string($workspace = $this->argument('workspace'));
+
         $month = $this->option('month');
         if (is_string($month) && preg_match('/^\d{4}-(?:0[1-9]|1[0-2])$/', $month) !== 1) {
             $this->error('Usa --month=AAAA-MM.');
@@ -33,7 +38,7 @@ final class ProspectForecastCommand extends Command
         }
 
         $prospects = AiProspect::query()
-            ->where('workspace_id', (string) $this->argument('workspace'))
+            ->where('workspace_id', $workspace)
             ->with('activities')
             ->get();
         $result = $forecast->execute($prospects, $at);

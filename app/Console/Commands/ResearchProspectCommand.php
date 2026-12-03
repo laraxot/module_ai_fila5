@@ -7,6 +7,7 @@ namespace Modules\AI\Console\Commands;
 use Illuminate\Console\Command;
 use Modules\AI\Actions\Prospecting\ResearchProspectWebsiteAction;
 use Throwable;
+use Webmozart\Assert\Assert;
 
 /**
  * Reads the prospect's website through the SSRF-safe fetcher, which stays off until
@@ -22,8 +23,13 @@ final class ResearchProspectCommand extends Command
 
     public function handle(ResearchProspectWebsiteAction $research): int
     {
+        // `argument()` restituisce `mixed`: si verifica invece di forzare con un cast, che su
+        // un array o un null darebbe un valore senza senso al posto di un errore chiaro.
+        Assert::string($workspace = $this->argument('workspace'));
+        Assert::numeric($id = $this->argument('id'));
+
         try {
-            $prospect = $research->execute((string) $this->argument('workspace'), (int) $this->argument('id'));
+            $prospect = $research->execute($workspace, (int) $id);
         } catch (Throwable $exception) {
             $this->error('Analisi rifiutata: '.$exception->getMessage());
 

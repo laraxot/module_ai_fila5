@@ -12,8 +12,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  */
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_prospect_consents';
-
     public function up(): void
     {
         $this->tableCreate(function (Blueprint $table): void {
