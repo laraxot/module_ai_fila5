@@ -88,3 +88,14 @@ Invarianti senza prova, in ordine di rischio:
 Difetti trovati leggendo il codice (non corretti: sono codice, non docs): dati personali nei log di `MakeAIRequestAction`, `gpt-4` a pagamento fisso
 usato da Classify e Suggest e come ultima spiaggia dell'assistente, nessun controllo di stato in Confirm e Cancel, `GeneratePredictionsAction` senza chiamanti
 e con possibile ricorsione. Dettaglio nei «Limiti noti» dei singoli contratti.
+
+<!-- harness:owner-map:v1 -->
+## Harness — behavioral contracts e prove
+
+Owner: **Modules/AI** (repository Git potenzialmente indipendente). [Decisione root](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [Xot ADR harness 0018](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot governance 0012](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [#95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [Indice gemello](../adr/README.md).
+
+Per Action che persistono, chiamano servizi o producono side effect: `docs/contracts/<action>.md` con sei sezioni Input/Output/Invarianti/Effetti collaterali/Errori/Non fa, docblock `@see` + `@contract`, ID invarianti stabili e `->group('<ID>')` in Pest. Per un tema presentation-only usare solo contratti UI fondati sul codice; non creare Action fittizie.
+
+I contratti AI esistenti documentano Action con provider esterni, dati personali e invarianti ancora non dimostrate; non inferire che la prospezione clienti sia implementata solo perché la documentazione esiste.
+
+**Task contract:** Story BMAD dell'owner, con `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi. **Verifica documentale:** `php .harness/bin/verify` dal repository base; **prova funzionale:** test Pest dell'owner e browser E2E, indipendenti. Assenza di gruppo Pest oppure suite non eseguita = **NON DIMOSTRATO**, mai PASS presunto.

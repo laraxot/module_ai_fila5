@@ -1,80 +1,12 @@
----
-title: "Architecture Decision Records"
-type: index
-tags: [adr, decisioni]
-created: 2026-11-18
-updated: 2026-11-26
-qmd: "AI ADR governance PHPStan gate"
-issues:
-  - "https://github.com/laraxot/module_ai_fila5/issues/32"
-discussions:
-  - "https://github.com/laraxot/module_ai_fila5/discussions/24"
----
+# ADR — modulo AI
 
-# Architecture Decision Records
+<!-- harness:owner-map:v1 -->
+## Harness — decisioni owner-local e prove
 
-Il **perche'** delle scelte di questo pacchetto: una decisione per file, con le alternative scartate.
-Il nome del file e' `NNNN-argomento.md` (numero di decisione, niente date: la data sta nella frontmatter).
+Owner: **Modules/AI** (repository Git potenzialmente indipendente). [Decisione root](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [Xot ADR harness 0018](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot governance 0012](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [#95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [Indice gemello](../contracts/README.md).
 
-## Formato
+Elencare scelte difficili da invertire in ADR MADR con Contesto, Driver, Alternative, Decisione, Conseguenze, Conferma. Non sostituire le ADR esistenti.
 
-```markdown
----
-title: "ADR — <decisione in una riga>"
-type: decision
-status: accepted | proposed | rejected | deprecated | superseded   # se superseded: superseded_by
-created: AAAA-MM-GG
-updated: AAAA-MM-GG
-module: AI
-decision-makers: <chi decide>
-issues: []
----
+I contratti AI esistenti documentano Action con provider esterni, dati personali e invarianti ancora non dimostrate; non inferire che la prospezione clienti sia implementata solo perché la documentazione esiste.
 
-# ADR: <decisione>
-
-## Contesto
-Fatti e vincoli che hanno reso necessaria la scelta (2-3 frasi) e la domanda a cui risponde.
-
-## Driver della decisione
-Le forze che pesano: norme, misure, vincoli tecnici, incidenti.
-
-## Alternative scartate
-Ogni alternativa seria, con il motivo per cui non e' stata scelta.
-
-## Decisione
-Cosa si fa, in concreto, e dove sta nel codice.
-
-## Conseguenze
-Pro, contro, debito che resta, cosa misurare. Chi cambia la decisione scrive un nuovo ADR e segna questo `superseded`.
-
-## Conferma
-Come si controlla che il codice rispetti la decisione: un test (percorso), un comando eseguibile da `laravel/` o una regola
-di review. Se oggi non esiste nulla di automatico: «Nessuna conferma automatica oggi; proposta: ...».
-```
-
-Se il codice di oggi contraddice la decisione, si aggiunge `## Stato attuale` con cio' che fa davvero (file e riga). Il test
-`Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php` impone le intestazioni in italiano.
-
-## Gate PHPStan
-
-Per il modulo AI vale anche [0005 — Gate PHPStan immutabile e obbligatorio](0005-phpstan-gate-immutabile.md): al livello configurato
-il report deve avere zero errori prima di chiudere il lavoro. L'agente non modifica baseline, ignore o `phpstan.neon` per ottenere un
-report verde; corregge invece le cause nel codice oppure lascia il lavoro aperto.
-
-## Decisioni
-
-- [0001 — L'AI propone, una persona conferma, un handler del dominio esegue](0001-ai-proposes-human-confirms.md) — `accepted`: l'AI crea una `AiActionProposal`, la esegue solo `ConfirmAiActionProposalAction` tramite il registry di handler del dominio.
-- [0002 — L'assistente chiede la risposta a piu' fornitori in cascata, solo modelli gratuiti](0002-assistant-provider-cascade.md) — `accepted`: Groq, poi OpenRouter, poi OpenAI; l'ultimo tentativo ignora `free_models_only` (`## Stato attuale`).
-- [0003 — Gli id utente nelle tabelle AI sono stringhe da 36 caratteri](0003-user-ids-are-strings.md) — `accepted`: cinque colonne `string(36)` al posto di interi, per non troncare gli UUID a 0.
-- [0005 — Gate PHPStan immutabile e obbligatorio](0005-phpstan-gate-immutabile.md) — `accepted`: zero errori al livello configurato, nessuna soppressione o modifica della configurazione per eludere il gate.
-
-## Stato di copertura (2026-11-26)
-
-- 3 decisioni, tutte con le sei sezioni in italiano, `decision-makers` e `Conferma`; 0001 e 0002 hanno anche `## Stato attuale`.
-- Conferma con un test indicato: 0001 (group `AI-CONFIRM-INV-3`/`INV-4`, registry), 0002 (`RequestAssistantCompletionActionTest`, 4 test, solo
-  per l'ordine e i passaggi di mano), 0003 (`UserIdColumnsAcceptUuidTest`, schema). Non rieseguiti in questa revisione.
-- Senza conferma automatica: lo stato di partenza `pending` (0001), `free_models_only` per modelli a pagamento (0002), `(int)` sugli
-  id utente nelle Action (0003).
-- Il codice contraddice due volte la lettera degli ADR: nessun controllo di stato nelle Action di conferma/annullamento (0001) e
-  l'ultimo tentativo OpenAI a pagamento (0002). Decisioni umane aperte, vedi gli ADR.
-- Il documento `docs/deferred-operator-assistant-agent.md`, citato da 0001, e' stato cancellato dal commit `2471438` del repository del modulo.
+**Task contract:** Story BMAD dell'owner, con `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi. **Verifica documentale:** `php .harness/bin/verify` dal repository base; **prova funzionale:** test Pest dell'owner e browser E2E, indipendenti. Assenza di gruppo Pest oppure suite non eseguita = **NON DIMOSTRATO**, mai PASS presunto.
