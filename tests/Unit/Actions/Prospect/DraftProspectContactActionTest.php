@@ -44,7 +44,8 @@ describe('DraftProspectContactAction', function (): void {
         $action = new DraftProspectContactAction;
         $draft = $action->execute($prospect);
 
-        Assert::assertInstanceOf(AiProspectDraft::class, $draft);
+        // Il tipo di ritorno e' gia' AiProspectDraft: quello che l'Action promette e' che la bozza sia salvata.
+        Assert::assertTrue($draft->exists, 'Draft must be persisted');
         Assert::assertSame(AiProspectDraftStatusEnum::DRAFT, $draft->status);
         Assert::assertNull($draft->sent_at, 'Draft must never be auto-sent');
         Assert::assertNotNull($draft->lawful_basis);

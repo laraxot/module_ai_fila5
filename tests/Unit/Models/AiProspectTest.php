@@ -39,9 +39,9 @@ describe('AiProspect Model', function (): void {
 
     test('has signals relationship', function (): void {
         $prospect = new AiProspect;
+        // signals() e' dichiarato HasMany<AiProspectSignal>: il tipo e' garantito dalla firma, resta da provare la chiave.
         $relation = $prospect->signals();
 
-        Assert::assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
         Assert::assertEquals('ai_prospect_id', $relation->getForeignKeyName());
     });
 

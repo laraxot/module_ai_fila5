@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Modules\AI\Actions\Prospect\DetectWebsiteSignalsAction;
 use Modules\AI\Actions\Prospect\WebsiteSignalCatalog;
+use Modules\AI\Data\Prospect\WebsiteSignalData;
 use Modules\AI\Tests\TestCase;
 
 uses(TestCase::class);
@@ -11,7 +12,7 @@ uses(TestCase::class);
 test('minimal html raises core seo and mobile gaps', function (): void {
     $html = '<html><head></head><body><p>Hello</p></body></html>';
     $signals = app(DetectWebsiteSignalsAction::class)->analyzeHtml($html, 0.4, 'business');
-    $keys = array_map(static fn ($s) => $s->key, $signals);
+    $keys = array_map(static fn (WebsiteSignalData $s): string => $s->key, $signals);
 
     expect($keys)->toContain('not-mobile')
         ->and($keys)->toContain('no-schema')
@@ -23,7 +24,7 @@ test('minimal html raises core seo and mobile gaps', function (): void {
 test('viewport requires device-width', function (): void {
     $html = '<html lang="en"><head><meta name="viewport" content="width=1024"><title>X</title></head><body><h1>X</h1></body></html>';
     $keys = array_map(
-        static fn ($s) => $s->key,
+        static fn (WebsiteSignalData $s): string => $s->key,
         app(DetectWebsiteSignalsAction::class)->analyzeHtml($html)
     );
 
@@ -76,7 +77,7 @@ test('json-ld @graph Organization counts as schema', function (): void {
         .'</head><body><h1>G</h1></body></html>';
 
     $keys = array_map(
-        static fn ($s) => $s->key,
+        static fn (WebsiteSignalData $s): string => $s->key,
         app(DetectWebsiteSignalsAction::class)->analyzeHtml($html)
     );
 
@@ -89,7 +90,7 @@ test('hospitality type adds menu hours order gaps', function (): void {
         .'<body><h1>Trattoria</h1><p>Benvenuti</p></body></html>';
 
     $keys = array_map(
-        static fn ($s) => $s->key,
+        static fn (WebsiteSignalData $s): string => $s->key,
         app(DetectWebsiteSignalsAction::class)->analyzeHtml($html, 0.1, 'restaurant')
     );
 

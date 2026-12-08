@@ -9,8 +9,9 @@ use Modules\AI\Actions\Prospecting\ExtractProspectSignalsAction;
 use Modules\AI\Actions\Prospecting\NormalizeProspectCandidateAction;
 use Modules\AI\Actions\Prospecting\ScoreProspectAction;
 use Throwable;
-use function Safe\filesize;
+
 use function Safe\file_get_contents;
+use function Safe\filesize;
 
 /**
  * Inspect an already-obtained HTML page without HTTP, LLM, database or outreach.
@@ -34,9 +35,15 @@ final class AuditProspectHtmlCommand extends Command
         ExtractProspectSignalsAction $extract,
         ScoreProspectAction $score,
     ): int {
-        $sourceUrl = (string) $this->argument('source_url');
-        $file = (string) $this->argument('file');
+        $sourceUrl = $this->argument('source_url');
+        $file = $this->argument('file');
         $website = $this->option('website');
+
+        if (! is_string($sourceUrl) || ! is_string($file)) {
+            $this->error('Source URL and file arguments must be strings.');
+
+            return self::FAILURE;
+        }
 
         if (! is_file($file) || ! is_readable($file)) {
             $this->error('HTML file missing or unreadable.');
@@ -59,7 +66,7 @@ final class AuditProspectHtmlCommand extends Command
             ]);
             $html = file_get_contents($file);
             $signals = $extract->execute($html, $normalized['source_url']);
-            /** @see \Modules\AI\Actions\Prospecting\ScoreProspectAction::execute() accepts only its reduced signal shape. */
+            /** @see ScoreProspectAction::execute() accepts only its reduced signal shape. */
             $ranking = $score->execute($normalized['website'], array_map(
                 static fn (array $signal): array => [
                     'code' => $signal['code'],

@@ -7,6 +7,7 @@ namespace Modules\AI\Console\Commands;
 use Illuminate\Console\Command;
 use Modules\AI\Actions\ImportProspectsAction;
 use Throwable;
+
 use function Safe\fclose;
 use function Safe\fgetcsv;
 use function Safe\fopen;
@@ -31,9 +32,15 @@ final class ImportProspectsCommand extends Command
     public function handle(
         ImportProspectsAction $import,
     ): int {
-        $workspace = (string) $this->argument('workspace');
-        $path = (string) $this->argument('file');
+        $workspace = $this->argument('workspace');
+        $path = $this->argument('file');
         $apply = $this->option('apply') === true;
+
+        if (! is_string($workspace) || ! is_string($path)) {
+            $this->error('Workspace and file arguments must be strings.');
+
+            return self::FAILURE;
+        }
 
         if ($apply && ! config('ai.prospecting.enabled', false)) {
             $this->error('Prospecting disabled: set AI_PROSPECTING_ENABLED=true after authorization.');
@@ -95,7 +102,7 @@ final class ImportProspectsCommand extends Command
             if ($headers === false) {
                 throw new \InvalidArgumentException('CSV requires a header row.');
             }
-            $headers = array_map(static fn (string|null $header): string => $header ?? '', $headers);
+            $headers = array_map(static fn (mixed $header): string => is_string($header) ? $header : '', $headers);
             if (! in_array('name', $headers, true) || ! in_array('domain', $headers, true)) {
                 throw new \InvalidArgumentException('CSV requires name and domain headers.');
             }
@@ -105,7 +112,7 @@ final class ImportProspectsCommand extends Command
                 if (count($values) !== count($headers)) {
                     throw new \InvalidArgumentException('CSV column count differs from the header.');
                 }
-                $row = array_combine($headers, array_map(static fn (mixed $value): string => (string) $value, $values));
+                $row = array_combine($headers, array_map(static fn (mixed $value): string => is_scalar($value) ? (string) $value : '', $values));
                 $rows[] = $row;
                 if (count($rows) > 10000) {
                     throw new \InvalidArgumentException('Maximum 10,000 companies per import.');
@@ -117,5 +124,4 @@ final class ImportProspectsCommand extends Command
             fclose($handle);
         }
     }
-
 }

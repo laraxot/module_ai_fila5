@@ -30,7 +30,8 @@ describe('SuppressProspectAction', function (): void {
 
         $prospect->refresh();
 
-        Assert::assertInstanceOf(AiSuppression::class, $suppression);
+        // Il tipo di ritorno e' gia' AiSuppression: quello che l'Action promette e' che la soppressione sia salvata.
+        Assert::assertTrue($suppression->exists, 'Suppression must be persisted');
         Assert::assertSame(AiProspectStatusEnum::COLD_LOST, $prospect->status);
     });
 
