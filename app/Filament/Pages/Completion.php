@@ -24,8 +24,6 @@ use Webmozart\Assert\Assert;
  */
 class Completion extends XotBasePage implements HasForms
 {
-    // protected string $view = 'ai::filament.pages.completion';
-
     /**
      * @var array<string, mixed>|null
      */
