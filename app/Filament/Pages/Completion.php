@@ -31,7 +31,6 @@ class Completion extends XotBasePage implements HasForms
 
     public function mount(): void
     {
-        // $this->view = 'ai::filament.pages.completion';
         $this->completionForm->fill();
     }
 
