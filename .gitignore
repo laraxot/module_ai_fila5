@@ -21,15 +21,14 @@ Homestead.json
 *.lock
 
 /vendor
+/node_modules/
 *.phar
 *.cache
 *.log
 .php-cs-fixer.cache
 package-lock.json
 .git-rewrite/
-*.git-blame-ignore-revs
 .git-blame-ignore-revs
-node_modules
 vendor/
 build/
 docs/cache/
@@ -64,9 +63,6 @@ audit-coverage/
 .devcontainer/
 .env.*
 !.env.example
-# Laraxot — IDE folders forbidden at module/theme root (see module-theme-root-hygiene)
-# Laraxot — quality tool configs forbidden in module/theme root (use laravel/phpinsights.php, laravel/rector.php)
-node_modules/
 npm-debug.log
 *.orig
 # Pest + audit-coverage bridge (claude-audit — path /tests/ nel matcher)
@@ -78,7 +74,6 @@ rector.php
 tests/AuditCoverage/
 # Lock degli agenti (bashscripts/lock): !tests/** li riammetterebbe
 tests/**/*.lock
-/vendor/
 venv/
 .vscode/
 .windsurf/
@@ -101,5 +96,8 @@ docs/project/visual-comparison/
 docs/visual-comparison/
 tests/coverage-*.*
 docs/screenshots/
+tests/graphify-out/
 # Indice vettoriale locale (non versionare)
 ruvector.db
+# Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
+node_modules/

@@ -37,8 +37,6 @@ class FineTuning extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog';
 
-    protected string $view = 'ai::filament.pages.fine-tuning';
-
     /**
      * Avvia il processo di fine-tuning.
      *
@@ -83,6 +81,7 @@ class FineTuning extends XotBasePage
     /**
      * Schema del form: etichette e aiuti dalle chiavi `ai::fine_tuning.*`.
      *
+     * @return array<int|string, \Filament\Schemas\Components\Component>
      * @see Modules/AI/docs/manuals/manuale-utente.md
      */
     protected function getFormSchema(): array

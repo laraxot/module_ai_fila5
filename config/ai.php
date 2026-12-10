@@ -100,14 +100,32 @@ return [
         // Independent provider authorization, never implied by offline import.
         'public_discovery_enabled' => config()->boolean('services.ai.prospecting_public_discovery_enabled', false),
         'production_imports_enabled' => config()->boolean('services.ai.prospecting_production_imports_enabled', false),
-        // Reserved compatibility flag; direct website fetch remains entirely disabled
-        // until an IP-pinned, byte-limited transport passes security review (#33).
+        // Lettura di UNA pagina pubblica per sito con FetchPublicPageAction (IP verificati e fissati,
+        // redirect ricontrollati, limite di byte). Spenta finche' l'host non la abilita (#33).
         'site_fetch_enabled' => config()->boolean('services.ai.prospecting_site_fetch_enabled', false),
         'signal_weights' => [
             'manual_booking_only' => 35,
             'manual_order_only' => 30,
             'catalogue_link' => 10,
         ],
+        // Fetch anti-SSRF (FetchPublicPageAction): usa site_fetch_enabled, site_timeout, max_bytes e user_agent.
+        'max_redirects' => 3,
+        // Gate legale (CheckProspectOutreachPermissionAction): senza consenso registrato i canali verso una
+        // persona restano chiusi. Aprire un canale per paese ('IT' o '*') SOLO dopo verifica legale.
+        'outreach' => [
+            'open_channels' => [],
+            'daily_cap' => 50,
+        ],
+        // Identita' stampata in fondo a ogni bozza.
+        'sender' => [
+            'company' => config('services.ai.prospecting_sender_company'),
+            'name' => config('services.ai.prospecting_sender_name'),
+            'address' => config('services.ai.prospecting_sender_address'),
+        ],
+        // Cadenze Closer: solleciti, riattivazione, previsione.
+        'follow_up' => ['gaps' => [2, 2, 4], 'silence_days' => 30],
+        'win_back' => ['lost_wait_days' => 60, 'competitor_wait_days' => 180, 'cooldown_days' => 90, 'quiet_days' => 30],
+        'forecast' => ['min_history' => 10, 'quiet_days' => 14],
         // Lettura sicura dei siti e ricerca su OpenStreetMap (docs/prospecting.md, #33).
         'user_agent' => config('services.ai.prospecting_user_agent', 'LaraxotProspecting/1.0'),
         'nominatim_url' => config('services.ai.prospecting_nominatim_url', 'https://nominatim.openstreetmap.org'),

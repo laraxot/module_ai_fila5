@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospecting;
 
 use Modules\AI\Actions\Prospect\DetectWebsiteSignalsAction;
+use Modules\AI\Data\Prospect\WebsiteSignalData;
 use Spatie\QueueableAction\QueueableAction;
 
 /** Compatibility adapter over the canonical website-audit DTO.
@@ -21,7 +22,7 @@ final class ExtractProspectSignalsAction
     /** @return list<array{code: string, status: string, evidence: string, source_url: string, confidence: float}> */
     public function execute(string $html, string $sourceUrl): array
     {
-        return array_map(static fn ($signal): array => [
+        return array_map(static fn (WebsiteSignalData $signal): array => [
             'code' => $signal->key,
             'status' => $signal->polarity === 'gap' ? 'observed_hint' : $signal->polarity,
             'evidence' => $signal->evidence ?? $signal->why,

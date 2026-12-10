@@ -7,6 +7,7 @@ namespace Modules\AI\Console\Commands;
 use Illuminate\Console\Command;
 use Modules\AI\Actions\ImportProspectsAction;
 use Throwable;
+
 use function Safe\fclose;
 use function Safe\fgetcsv;
 use function Safe\fopen;
@@ -31,9 +32,15 @@ final class ImportProspectsCommand extends Command
     public function handle(
         ImportProspectsAction $import,
     ): int {
-        $workspace = (string) $this->argument('workspace');
-        $path = (string) $this->argument('file');
+        $workspace = $this->argument('workspace');
+        $path = $this->argument('file');
         $apply = $this->option('apply') === true;
+
+        if (! is_string($workspace) || ! is_string($path)) {
+            $this->error('Workspace and file arguments must be strings.');
+
+            return self::FAILURE;
+        }
 
         if ($apply && ! config('ai.prospecting.enabled', false)) {
             $this->error('Prospecting disabled: set AI_PROSPECTING_ENABLED=true after authorization.');
@@ -117,5 +124,4 @@ final class ImportProspectsCommand extends Command
             fclose($handle);
         }
     }
-
 }
