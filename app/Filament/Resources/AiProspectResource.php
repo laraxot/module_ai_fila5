@@ -9,7 +9,11 @@ use Modules\AI\Filament\Resources\AiProspectResource\Pages;
 use Modules\AI\Models\AiProspect;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
-/** Read-only prospect queue; outreach remains an explicit human-approved draft. */
+/**
+ * Read-only prospect queue; outreach remains an explicit human-approved draft.
+ *
+ * @see Modules/AI/docs/prospecting.md
+ */
 class AiProspectResource extends XotBaseResource
 {
     protected static ?string $model = AiProspect::class;

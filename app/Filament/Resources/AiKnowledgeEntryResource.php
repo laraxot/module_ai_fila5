@@ -11,6 +11,8 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
  * Base di conoscenza dell'assistente: qui si scrivono e si correggono le risposte ufficiali.
+ *
+ * @see Modules/AI/docs/contracts/save-knowledge-entry-action.md
  */
 class AiKnowledgeEntryResource extends XotBaseResource
 {

@@ -24,6 +24,7 @@ return [
     'action_label' => 'Avvia Fine-Tuning',
     'navigation' => [
         'group' => 'Assistente AI',
+        'icon' => 'heroicon-o-cog',
     ],
     'actions' => [
         'profile' => [
