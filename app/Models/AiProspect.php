@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\AI\Enums\AiProspectStatusEnum;
+use Modules\AI\Enums\ProspectStageEnum;
 use Modules\Xot\Models\XotBaseModel;
 
 /**
@@ -48,7 +49,14 @@ use Modules\Xot\Models\XotBaseModel;
  * @property string|null $summary
  * @property AiProspectStatusEnum $status
  * @property int $score
- * @property string $stage
+ * @property ProspectStageEnum $stage fase commerciale (Closer); `status` resta la qualificazione
+ * @property int|null $deal_value valore del primo anno in centesimi
+ * @property string $currency
+ * @property Carbon|null $expected_close_on
+ * @property Carbon|null $revisit_on
+ * @property string|null $next_step
+ * @property string|null $lost_reason
+ * @property Carbon|null $stage_changed_at
  * @property bool $is_suppressed
  * @property Carbon|null $source_at
  * @property Carbon|null $discovered_at
@@ -57,6 +65,8 @@ use Modules\Xot\Models\XotBaseModel;
  * @property Carbon|null $last_contact_attempt_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ *
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, AiProspectActivity> $activities
  *
  * @method static Builder<static> newModelQuery()
  * @method static Builder<static> newQuery()
@@ -72,6 +82,13 @@ class AiProspect extends XotBaseModel
         'city', 'region', 'country_code', 'country', 'industry', 'phone', 'source_provider', 'source',
         'source_url', 'source_at', 'raw_data', 'signals', 'score', 'stage', 'is_suppressed', 'discovered_at',
         'researched_at', 'summary', 'status', 'last_reviewed_at', 'last_contact_attempt_at',
+        'deal_value', 'currency', 'expected_close_on', 'revisit_on', 'next_step', 'lost_reason', 'stage_changed_at',
+    ];
+
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'stage' => 'discovered',
+        'currency' => 'EUR',
     ];
 
     /**
@@ -102,7 +119,11 @@ class AiProspect extends XotBaseModel
             'raw_data' => 'array',
             'signals' => 'array',
             'score' => 'integer',
-            'stage' => 'string',
+            'stage' => ProspectStageEnum::class,
+            'deal_value' => 'integer',
+            'expected_close_on' => 'date',
+            'revisit_on' => 'date',
+            'stage_changed_at' => 'datetime',
             'is_suppressed' => 'boolean',
             'discovered_at' => 'datetime',
             'researched_at' => 'datetime',
@@ -144,5 +165,15 @@ class AiProspect extends XotBaseModel
     public function signals(): HasMany
     {
         return $this->hasMany(AiProspectSignal::class, 'ai_prospect_id');
+    }
+
+    /**
+     * Registro append-only di messaggi, risposte, chiamate e cambi di fase.
+     *
+     * @return HasMany<AiProspectActivity, $this>
+     */
+    public function activities(): HasMany
+    {
+        return $this->hasMany(AiProspectActivity::class, 'ai_prospect_id')->orderBy('occurred_at')->orderBy('id');
     }
 }

@@ -7,8 +7,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_prospects';
-
     /**
      * Schema unito del merge prospect-pipeline: ogni colonna qui ha un `@property`
      * tipizzato speculare in `app/Models/AiProspect.php` (e un cast in `casts()`).
@@ -53,6 +51,14 @@ return new class extends XotBaseMigration
             $table->timestamp('researched_at')->nullable();
             $table->timestamp('last_reviewed_at')->nullable();
             $table->timestamp('last_contact_attempt_at')->nullable();
+            // Pipeline commerciale (Closer): valore del primo anno in centesimi, chiusura, prossimo passo.
+            $table->unsignedBigInteger('deal_value')->nullable();
+            $table->char('currency', 3)->default('EUR');
+            $table->date('expected_close_on')->nullable();
+            $table->date('revisit_on')->nullable();
+            $table->string('next_step')->nullable();
+            $table->string('lost_reason')->nullable();
+            $table->timestamp('stage_changed_at')->nullable();
             $table->unique(['workspace_id', 'public_id']);
             $table->unique(['workspace', 'fingerprint'], 'ai_prospect_workspace_fingerprint_unique');
             $table->index(['workspace', 'stage', 'score'], 'ai_prospect_workspace_stage_score');

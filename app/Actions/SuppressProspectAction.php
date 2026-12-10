@@ -6,7 +6,9 @@ namespace Modules\AI\Actions;
 
 use Modules\AI\Enums\AiProspectStatusEnum;
 use Modules\AI\Enums\AiSuppressionReasonEnum;
+use Modules\AI\Enums\ProspectStageEnum;
 use Modules\AI\Models\AiProspect;
+use Modules\AI\Models\AiProspectConsent;
 use Modules\AI\Models\AiSuppression;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
@@ -49,11 +51,21 @@ class SuppressProspectAction
         ]);
         $suppression->save();
 
-        // Aggiorna anche lo stato della prospect esistente, se presente
+        // Aggiorna anche la prospect esistente, se presente: fuori dalla pipeline e mai piu' contattabile.
         AiProspect::query()
             ->where('public_id', $publicId)
             ->where('workspace_id', $workspaceId)
-            ->update(['status' => AiProspectStatusEnum::COLD_LOST->value]);
+            ->update([
+                'status' => AiProspectStatusEnum::COLD_LOST->value,
+                'stage' => ProspectStageEnum::REJECTED->value,
+                'is_suppressed' => true,
+            ]);
+        // Ogni base giuridica registrata decade: la revoca resta come prova.
+        AiProspectConsent::query()
+            ->where('public_id', $publicId)
+            ->where('workspace_id', $workspaceId)
+            ->whereNull('revoked_at')
+            ->update(['revoked_at' => now(), 'revoked_reason' => $reason->value]);
 
         return $suppression;
     }

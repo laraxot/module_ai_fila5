@@ -7,8 +7,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_agent_runs';
-
     /**
      * Run degli agenti in pausa (EloquentPersistence di neuron-ai): un'azione che chiede approvazione
      * ferma il run, la decisione lo riprende in una richiesta successiva.
