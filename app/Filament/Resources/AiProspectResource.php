@@ -14,7 +14,6 @@ class AiProspectResource extends XotBaseResource
 {
     protected static ?string $model = AiProspect::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
 
     /** @return array<class-string<Widget>> */
     public static function getHeaderWidgets(): array

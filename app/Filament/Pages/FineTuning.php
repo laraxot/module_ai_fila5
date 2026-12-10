@@ -35,7 +35,6 @@ class FineTuning extends XotBasePage
 
     public ?TemporaryUploadedFile $datasetFile = null;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog';
 
     /**
      * Avvia il processo di fine-tuning.

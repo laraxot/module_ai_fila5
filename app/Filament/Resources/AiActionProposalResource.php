@@ -13,7 +13,6 @@ class AiActionProposalResource extends XotBaseResource
 {
     protected static ?string $model = AiActionProposal::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-sparkles';
 
     /**
      * @return array<class-string<Widget>>

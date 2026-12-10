@@ -16,7 +16,6 @@ class AiKnowledgeEntryResource extends XotBaseResource
 {
     protected static ?string $model = AiKnowledgeEntry::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
 
     /**
      * @return array<class-string<Widget>>
