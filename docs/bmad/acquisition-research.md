@@ -35,7 +35,7 @@ related:
 > sul lavoro già pianificato (issue #32–#43 su `laraxot/module_ai_fila5`) e sui
 > riferimenti clonati in `/tmp/closer-skill` (MIT) e `/tmp/sellbird` (AGPL — pattern only,
 > mai vendored). Studio approfondito parallelo:
-> `docs/sources/2026-11-27-closer-sellbird-study.md`.
+> `docs/sources/closer-sellbird-study.md`.
 
 ## 1. Landscape
 
@@ -276,4 +276,4 @@ Pest su `.env.testing` SQLite, niente `RefreshDatabase`, cast in `casts()`,
   `docs/inbound-leads.md`, `docs/social.md`, `docs/agent-app.md`
 - Issue `laraxot/module_ai_fila5` #32–#43 (milestone P0/M1/M2/M3)
 - `docs/prospecting.md`, `docs/bmad/prospecting-story.md` (slice shipped)
-- Studio parallelo: `docs/sources/2026-11-27-closer-sellbird-study.md`
+- Studio parallelo: `docs/sources/closer-sellbird-study.md`
