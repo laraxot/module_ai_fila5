@@ -9,11 +9,15 @@ use Modules\AI\Filament\Resources\AiActionProposalResource\Pages;
 use Modules\AI\Models\AiActionProposal;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
+/**
+ * Resource for human review of proposed AI actions before execution.
+ *
+ * @see Modules/AI/docs/contracts/confirm-ai-action-proposal-action.md
+ */
 class AiActionProposalResource extends XotBaseResource
 {
     protected static ?string $model = AiActionProposal::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-sparkles';
 
     /**
      * @return array<class-string<Widget>>
