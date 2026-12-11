@@ -16,7 +16,7 @@ use Spatie\QueueableAction\QueueableAction;
  * (AIConfigData::assistant_providers, di default Groq poi OpenRouter). Tutti compatibili con
  * `/chat/completions` di OpenAI, quindi OpenAILike di neuron. Stessi modelli dell'assistente.
  */
-final class ResolveAgentProviderAction
+final class GetAgentProviderAction
 {
     use QueueableAction;
 

@@ -107,7 +107,7 @@ class ExtractStructuredDataFromImagesAction
      */
     private function request(AiProviderEnum $provider, AIConfigData $config, array $content, string $schemaName, array $schema): array
     {
-        $models = app(ResolveModelsAction::class)->execute($provider, $config->vision_models[$provider->value] ?? null, $config->free_models_only);
+        $models = app(GetModelsAction::class)->execute($provider, $config->vision_models[$provider->value] ?? null, $config->free_models_only);
         if ($models === []) {
             throw new AiRequestException($provider->value.': nessun modello utilizzabile in ai.vision_models (solo gratuiti: '.($config->free_models_only ? 'si' : 'no').').');
         }

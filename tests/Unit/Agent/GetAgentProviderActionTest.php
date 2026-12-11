@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Tests\Unit\Agent;
 
-use Modules\AI\Actions\Agent\ResolveAgentProviderAction;
+use Modules\AI\Actions\Agent\GetAgentProviderAction;
 use Modules\AI\Exceptions\AiRequestException;
 use Modules\AI\Tests\Support\FakeTenantAiConfig;
 use Modules\AI\Tests\TestCase;
@@ -26,7 +26,7 @@ beforeEach(function (): void {
 function providerBaseUri(AIProviderInterface $provider): string
 {
     if (! $provider instanceof OpenAILike) {
-        throw new UnexpectedValueException('ResolveAgentProviderAction deve restituire OpenAILike.');
+        throw new UnexpectedValueException('GetAgentProviderAction deve restituire OpenAILike.');
     }
 
     $baseUri = (new ReflectionProperty(OpenAILike::class, 'baseUri'))->getValue($provider);
@@ -40,7 +40,7 @@ function providerBaseUri(AIProviderInterface $provider): string
 it('sceglie Groq quando ha la chiave', function (): void {
     config(['services.groq.key' => 'gsk-test', 'services.openrouter.key' => 'sk-or-test']);
 
-    $provider = app(ResolveAgentProviderAction::class)->execute();
+    $provider = app(GetAgentProviderAction::class)->execute();
 
     expect($provider)->toBeInstanceOf(OpenAILike::class)
         ->and(providerBaseUri($provider))->toContain('groq.com');
@@ -49,12 +49,12 @@ it('sceglie Groq quando ha la chiave', function (): void {
 it('passa a OpenRouter se manca la chiave Groq', function (): void {
     config(['services.openrouter.key' => 'sk-or-test']);
 
-    $provider = app(ResolveAgentProviderAction::class)->execute();
+    $provider = app(GetAgentProviderAction::class)->execute();
 
     expect($provider)->toBeInstanceOf(OpenAILike::class)
         ->and(providerBaseUri($provider))->toContain('openrouter.ai');
 });
 
 it('senza chiavi segnala la configurazione mancante', function (): void {
-    app(ResolveAgentProviderAction::class)->execute();
+    app(GetAgentProviderAction::class)->execute();
 })->throws(AiRequestException::class, 'GROQ_API_KEY');

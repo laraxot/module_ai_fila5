@@ -17,7 +17,7 @@ server MCP. Il modulo AI è condiviso fra i progetti: qui va solo la parte agnos
 
 - [x] `neuron-core/neuron-ai ^4.1` e `laravel/mcp ^1.1` nelle dipendenze del modulo.
 - [x] `XotBaseAgent`: fornitore dalla cascata dell'assistente, memoria e persistenza nel database.
-- [x] `ResolveAgentProviderAction`: Groq, poi OpenRouter; errore chiaro senza chiavi.
+- [x] `GetAgentProviderAction`: Groq, poi OpenRouter; errore chiaro senza chiavi.
 - [x] `StreamAgentRunAction`: RunAgentInput validato, thread legato all'utente, resume, SSE.
 - [x] `McpToolAdapter`: tool MCP riusati come tool dell'agente, errori come risultato del tool.
 - [x] Tabelle `ai_agent_messages` e `ai_agent_runs` con i modelli.

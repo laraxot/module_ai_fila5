@@ -11,7 +11,7 @@ use Spatie\QueueableAction\QueueableAction;
  * Normalizza i modelli configurati per un fornitore (stringa o lista) e, con "solo gratuiti",
  * toglie quelli a pagamento prima di qualunque chiamata.
  */
-class ResolveModelsAction
+class GetModelsAction
 {
     use QueueableAction;
 
