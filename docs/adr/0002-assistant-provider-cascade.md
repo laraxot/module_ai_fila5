@@ -9,7 +9,7 @@ created: 2026-11-24
 updated: 2026-11-26
 related:
   - ../contracts/request-assistant-completion-action.md
-  - ../stories/assistant-provider-cascade.story.md
+  - ../stories/0007-assistant-provider-cascade.story.md
 ---
 
 # ADR: l'assistente chiede la risposta a più fornitori in cascata

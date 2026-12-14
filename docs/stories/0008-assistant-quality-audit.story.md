@@ -10,8 +10,8 @@ updated: 2026-11-17
 issues: [26]
 discussions: []
 related:
-  - ./assistant-knowledge-base.story.md
-  - ./assistant-anonymous-and-per-call-keywords.story.md
+  - ./0005-assistant-knowledge-base.story.md
+  - ./0006-assistant-anonymous-and-per-call-keywords.story.md
   - ../assistant.md
 ---
 

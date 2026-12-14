@@ -126,4 +126,4 @@ Perimetro: i 5 Services di AI (`AIService`, `AIChatCompletionClient`, `AIService
 
 Il modulo era gia' in regola due volte: il 2026-07-16 i Services erano stati ritirati (vedi
 [ai-services-support-to-actions](../wiki/concepts/ai-services-support-to-actions.md)) e il 2026-10-06/07 le `const` di stato erano
-diventate enum (commit `9c9bfdc`, [story](./phpstan-cleanup-ai.story.md)). Nel working tree tro
+diventate enum (commit `9c9bfdc`, [story](./0003-phpstan-cleanup-ai.story.md)). Nel working tree tro

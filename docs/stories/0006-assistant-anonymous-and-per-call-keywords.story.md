@@ -11,7 +11,7 @@ requested_by: "Passaparola story 1.2 (laraxot/module_passaparola_fila5)"
 issues: []
 discussions: []
 related:
-  - ./assistant-knowledge-base.story.md
+  - ./0005-assistant-knowledge-base.story.md
   - ../assistant.md
 ---
 

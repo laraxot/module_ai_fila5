@@ -8,7 +8,7 @@ tags: [adr, ai, uuid, migrazioni]
 created: 2026-11-24
 updated: 2026-11-26
 related:
-  - ../stories/user-ids-as-strings.story.md
+  - ../stories/0010-user-ids-as-strings.story.md
 ---
 
 # ADR: gli id utente nelle tabelle AI sono stringhe

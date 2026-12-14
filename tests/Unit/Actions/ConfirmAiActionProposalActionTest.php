@@ -6,7 +6,6 @@ namespace Modules\AI\Tests\Unit\Actions;
 
 use Modules\AI\Actions\ConfirmAiActionProposalAction;
 use Modules\AI\Adapters\AiActionHandlerRegistry;
-use Modules\AI\Contracts\AiActionHandlerContract;
 use Modules\AI\Enums\AiActionProposalStatusEnum;
 use Modules\AI\Models\AiActionProposal;
 use Modules\AI\Tests\TestCase;
@@ -30,33 +29,6 @@ function confirmableProposal(string $type): AiActionProposal
     $proposal->forceFill(['type' => $type, 'payload' => ['x' => 1], 'status' => AiActionProposalStatusEnum::PENDING]);
 
     return $proposal;
-}
-
-/**
- * @see \Modules\AI\Contracts\AiActionHandlerContract — il doppio conserva il contratto del registry
- * @see \Modules\AI\Actions\ConfirmAiActionProposalAction::execute() — il contatore verifica il rifiuto del replay
- */
-final class ConfirmTestHandler implements AiActionHandlerContract
-{
-    public int $calls = 0;
-
-    public function __construct(private readonly string $type, private readonly ?\Throwable $failure) {}
-
-    public function type(): string
-    {
-        return $this->type;
-    }
-
-    public function handle(AiActionProposal $proposal): array
-    {
-        ++$this->calls;
-
-        if ($this->failure !== null) {
-            throw $this->failure;
-        }
-
-        return ['done' => true];
-    }
 }
 
 function confirmHandler(string $type, ?\Throwable $failure = null): ConfirmTestHandler
