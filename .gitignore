@@ -1,8 +1,3 @@
-/vendor/
-node_modules/
-venv/
-npm-debug.log
-yarn-error.log
 
 # Laravel 4 specific
 bootstrap/compiled.php
@@ -26,18 +21,14 @@ Homestead.json
 *.lock
 
 /vendor
+/node_modules/
 *.phar
 *.cache
 *.log
-*.lock
 .php-cs-fixer.cache
 package-lock.json
 .git-rewrite/
-.php-cs-fixer.cache
-*.git-blame-ignore-revs
 .git-blame-ignore-revs
-node_modules
-node_modules
 vendor/
 build/
 docs/cache/
@@ -54,36 +45,59 @@ docs/phpstan/
 *.backup.*
 lang/lang/
 _docs/
-_docs/
 
 # Second brain: no-docs-archive (wiki) — non tracciare albero legacy docs/archive/
 docs/archive/
+docs/legacy/
+
 # Copie residue da merge/rebase o editor (mai committare — es. `.agent~HEAD`, `*.md~head`)
 *~HEAD
 *~BASE
+*~head
 *~LOCAL
 *~REMOTE
-*.orig
-*.rej
-*~head
-
 agentdb.rvf
-
-# Pest + audit-coverage bridge (claude-audit — path /tests/ nel matcher)
-!tests/
-!tests/**
-
-# Laraxot — claude-audit bridge + tests/AuditCoverage forbidden (never commit)
 audit-coverage/
-tests/AuditCoverage/
-
-# Laraxot — IDE folders forbidden at module/theme root (see module-theme-root-hygiene)
+.claude-audit/
 .cursor/
 .devcontainer/
-.vscode/
-.windsurf/
-
-# Laraxot — quality tool configs forbidden in module/theme root (use laravel/phpinsights.php, laravel/rector.php)
+.env.*
+!.env.example
+npm-debug.log
+*.orig
+# Pest + audit-coverage bridge (claude-audit — path /tests/ nel matcher)
 phpinsights.php
 rector.php
-.claude-audit/
+*.rej
+!tests/
+!tests/**
+tests/AuditCoverage/
+# Lock degli agenti (bashscripts/lock): !tests/** li riammetterebbe
+tests/**/*.lock
+venv/
+.vscode/
+.windsurf/
+yarn-error.log
+# graphify-out: generated AST/knowledge graph — never commit (no git-lfs; rebuild with graphify update)
+graphify-out/
+.claude/
+test-results/
+ai.code-workspace
+
+# Laraxot — directory agenti/IDE e tool locali alla root del modulo (module-theme-root-hygiene)
+.agents/
+.codex/
+.opencode/
+.qwen/
+.php-cs-fixer.php
+.php-cs-fixer.dist.php
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+tests/coverage-*.*
+docs/screenshots/
+tests/graphify-out/
+# Indice vettoriale locale (non versionare)
+ruvector.db
+# Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
+node_modules/

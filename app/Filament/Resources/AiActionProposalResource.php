@@ -6,25 +6,18 @@ namespace Modules\AI\Filament\Resources;
 
 use Filament\Widgets\Widget;
 use Modules\AI\Filament\Resources\AiActionProposalResource\Pages;
-use Modules\AI\Filament\Resources\AiActionProposalResource\Schemas\AiActionProposalForm;
 use Modules\AI\Models\AiActionProposal;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
+/**
+ * Resource for human review of proposed AI actions before execution.
+ *
+ * @see Modules/AI/docs/contracts/confirm-ai-action-proposal-action.md
+ */
 class AiActionProposalResource extends XotBaseResource
 {
     protected static ?string $model = AiActionProposal::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-sparkles';
-
-    /**
-     * Schema legacy del form: la sorgente di verità è AiActionProposalForm::getFormSchema().
-     *
-     * @return array<string, \Filament\Schemas\Components\Component>
-     */
-    public static function getFormSchemaOld(): array
-    {
-        return AiActionProposalForm::getFormSchema();
-    }
 
     /**
      * @return array<class-string<Widget>>

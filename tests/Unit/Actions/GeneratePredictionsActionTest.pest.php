@@ -9,19 +9,10 @@ use Illuminate\Support\Facades\Http;
 use Modules\AI\Actions\GeneratePredictionsAction;
 use Modules\AI\Datas\PredictionData;
 use Modules\AI\Tests\Support\OpenAiHttpFake;
+use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
-uses(\Modules\AI\Tests\TestCase::class);
-// Laraxot — see module docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
-// Laraxot module file — see docs/wiki for domain contract.
+uses(TestCase::class);
 
 describe('Generate Predictions Action', function (): void {
     test('generates a single prediction with AI', function (): void {

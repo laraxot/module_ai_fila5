@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-// AI translations — LangServiceProvider SSoT (never ->label() in Filament PHP).
-// Canon: Modules/AI/docs/wiki — domain i18n only.
-// File: lang/en/post.php
 return [
     'navigation' => [
         'name' => 'Posts',
@@ -29,7 +26,7 @@ return [
             ],
         ],
         'export' => [
-            'filename_prefix' => 'Areas al',
+            'filename_prefix' => 'Areas to',
             'columns' => [
                 'name' => 'Area name',
                 'parent_name' => 'Top level area name',

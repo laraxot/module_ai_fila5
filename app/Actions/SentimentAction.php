@@ -14,12 +14,14 @@ use function Safe\error_log;
 
 /**
  * Sentiment analysis using transformers when available, otherwise basic pattern matching.
+ *
+ * @see Modules/AI/docs/sentiment-analysis.md
  */
 class SentimentAction
 {
     use QueueableAction;
 
-   public function execute(string $prompt): SentimentData
+    public function execute(string $prompt): SentimentData
     {
         $analyzer = class_exists('Codewithkyrian\Transformers\Transformers')
             ? app(AnalyzeTransformersSentimentAction::class)

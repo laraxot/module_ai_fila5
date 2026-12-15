@@ -6,7 +6,8 @@ namespace Modules\AI\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
+use Modules\AI\Enums\AiToolLogStatusEnum;
+use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Models\XotBaseModel;
 
 /**
@@ -14,32 +15,18 @@ use Modules\Xot\Models\XotBaseModel;
  *
  * Audit trail of tool calls performed by the AI assistant.
  *
- * @property int $id
- * @property int $ai_thread_id
- * @property int|null $ai_action_proposal_id
- * @property int|null $user_id
- * @property string $tool_name
- * @property array<string, mixed>|null $arguments
- * @property array<string, mixed>|null $response
- * @property string $status
- * @property string|null $error
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property-read AiThread $thread
+ * @property AiToolLogStatusEnum $status
+ * @property-read ProfileContract|null $creator
  * @property-read AiActionProposal|null $proposal
+ * @property-read AiThread|null $thread
+ * @property-read ProfileContract|null $updater
  *
- * @method static Builder<static>|AiToolLog newModelQuery()
- * @method static Builder<static>|AiToolLog newQuery()
- * @method static Builder<static>|AiToolLog query()
- *
- * @mixin \Eloquent
+ * @method static Builder<static> newModelQuery()
+ * @method static Builder<static> newQuery()
+ * @method static Builder<static> query()
  */
 class AiToolLog extends XotBaseModel
 {
-    public const STATUS_OK = 'ok';
-
-    public const STATUS_ERROR = 'error';
-
     /**
      * @var list<string>
      */
@@ -62,6 +49,7 @@ class AiToolLog extends XotBaseModel
         return [
             'arguments' => 'array',
             'response' => 'array',
+            'status' => AiToolLogStatusEnum::class,
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];
