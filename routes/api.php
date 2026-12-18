@@ -7,7 +7,7 @@ declare(strict_types=1);
  * queste rotte non devono registrare niente finche' non esiste.
  *
  * Decisione module_quaeris_fila5#157 (ADR Quaeris
- * docs/adr/api-un-solo-meccanismo-di-autenticazione.md): Sanctum NON si
+ * docs/adr/0264-api-un-solo-meccanismo-di-autenticazione.md): Sanctum NON si
  * adotta. Non e' installato, il guard non esiste, e una seconda famiglia di
  * token accanto a Passport e' esattamente il difetto da cui nasce #157.
  * Alla riattivazione: Passport, come tutto il resto.
