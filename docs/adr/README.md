@@ -68,11 +68,11 @@ report verde; corregge invece le cause nel codice oppure lascia il lavoro aperto
 - [0003 — Gli id utente nelle tabelle AI sono stringhe da 36 caratteri](0003-user-ids-are-strings.md) — `accepted`: cinque colonne `string(36)` al posto di interi, per non troncare gli UUID a 0.
 - [0004 — PHPStan a zero errori: mai saltare le segnalazioni](0004-phpstan-zero-errori.md) — `accepted`: le segnalazioni PHPStan non si saltano né si zittiscono con ignore, baseline o `@var` aggiunti solo per il report.
 - [0005 — Gate PHPStan immutabile e obbligatorio](0005-phpstan-gate-immutabile.md) — `accepted`: zero errori al livello configurato, nessuna soppressione o modifica della configurazione per eludere il gate.
-- [Scope modulo AI](0001-module-scope.md) — `accepted` (2026-11-27): solo Action di dominio AI; nessun effetto sul prezzo degli ordini del ristorante senza un contratto di Restaurant.
+- [Scope modulo AI](0006-module-scope.md) — `accepted` (2026-11-27): solo Action di dominio AI; nessun effetto sul prezzo degli ordini del ristorante senza un contratto di Restaurant.
 
 ## Stato di copertura (2026-11-26)
 
-- 3 decisioni (0001, 0002, 0003; il conteggio non include 0004, 0005 e `0001-module-scope.md`), tutte con le sei sezioni in italiano, `decision-makers` e `Conferma`; 0001 e 0002 hanno anche `## Stato attuale`.
+- 3 decisioni (0001, 0002, 0003; il conteggio non include 0004, 0005 e `0006-module-scope.md`), tutte con le sei sezioni in italiano, `decision-makers` e `Conferma`; 0001 e 0002 hanno anche `## Stato attuale`.
 - Conferma con un test indicato: 0001 (group `AI-CONFIRM-INV-3`/`INV-4`, registry), 0002 (`RequestAssistantCompletionActionTest`, 4 test, solo
   per l'ordine e i passaggi di mano), 0003 (`UserIdColumnsAcceptUuidTest`, schema). Non rieseguiti in questa revisione.
 - Senza conferma automatica: lo stato di partenza `pending` (0001), `free_models_only` per modelli a pagamento (0002), `(int)` sugli
@@ -93,3 +93,9 @@ Riferimenti: [decisione harness del progetto](https://github.com/festionali/base
 - **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
 - **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
 - **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR.
+
+## Altri ADR della cartella
+
+Voci aggiunte il 2026-12-18 perché l'indice non le citava (gate `PackagesHaveContractsAndAdrTest`). Le copie `superseded` rimandano al file numerato.
+
+- [Architecture Decision Records — AI](index.md) — active
