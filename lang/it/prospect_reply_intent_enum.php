@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'values' => [
         'unsubscribe' => [
-            'label' => 'Non contattare piu\'',
+            'label' => 'Non contattare più',
             'color' => 'danger',
             'icon' => 'heroicon-o-no-symbol',
-            'description' => 'Chiede di non essere piu\' contattato',
+            'description' => 'Chiede di non essere più contattato',
         ],
         'escalate' => [
             'label' => 'Serve una persona',

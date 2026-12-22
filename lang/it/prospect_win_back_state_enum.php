@@ -8,7 +8,7 @@ return [
             'label' => 'Da riattivare',
             'color' => 'warning',
             'icon' => 'heroicon-o-arrow-uturn-left',
-            'description' => 'E\' il momento del tentativo',
+            'description' => 'È il momento del tentativo',
         ],
         'later' => [
             'label' => 'Piu\' avanti',
@@ -26,7 +26,7 @@ return [
             'label' => 'Non pertinente',
             'color' => 'gray',
             'icon' => 'heroicon-o-minus-circle',
-            'description' => 'Non e\' un caso di riattivazione',
+            'description' => 'Non è un caso di riattivazione',
         ],
     ],
 ];

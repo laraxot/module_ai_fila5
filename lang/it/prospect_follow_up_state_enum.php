@@ -8,7 +8,7 @@ return [
             'label' => 'Sollecito da fare',
             'color' => 'warning',
             'icon' => 'heroicon-o-bell-alert',
-            'description' => 'Il sollecito e\' in scadenza',
+            'description' => 'Il sollecito è in scadenza',
         ],
         'your_turn' => [
             'label' => 'Tocca a noi',

@@ -28,7 +28,7 @@ return [
             'label' => 'Settore',
         ],
         'city' => [
-            'label' => 'Citta\'',
+            'label' => 'Città',
         ],
         'region' => [
             'label' => 'Regione',
