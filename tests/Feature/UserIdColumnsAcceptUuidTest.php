@@ -2,11 +2,7 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Schema;
-<<<<<<< .merge_file_vXZftB
 use Modules\AI\Models\AiThread;
-=======
->>>>>>> .merge_file_5zMMTF
 use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -28,6 +24,7 @@ uses(TestCase::class);
  * (come le lascia XotBaseMigration su MySQL e MariaDB, che hanno un tipo uuid nativo).
  */
 it('stores user ids as strings, not integers', function (): void {
+    $schema = (new AiThread)->getConnection()->getSchemaBuilder();
     $columns = [
         ['ai_threads', 'created_by_user_id'],
         ['ai_action_proposals', 'proposed_by_user_id'],
@@ -44,11 +41,7 @@ it('stores user ids as strings, not integers', function (): void {
             "La colonna {$table}.{$column} non esiste",
         );
 
-<<<<<<< .merge_file_vXZftB
         if (! in_array($schema->getColumnType($table, $column), $stringTypes, true)) {
-=======
-        if (! in_array(Schema::getColumnType($table, $column), $stringTypes, true)) {
->>>>>>> .merge_file_5zMMTF
             $numeric[] = $table.'.'.$column;
         }
     }

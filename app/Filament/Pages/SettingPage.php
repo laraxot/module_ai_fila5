@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\AI\Filament\Pages;
 
-<<<<<<< .merge_file_zZ1clT
-use Filament\Forms\Components\Field;
-use Filament\Forms\Components\KeyValue;
-use Filament\Forms\Components\TagsInput;
-=======
->>>>>>> .merge_file_wsOare
 use Filament\Forms\Components\TextInput;
 use Modules\AI\Datas\AIConfigData;
 use Modules\Xot\Filament\Pages\BaseSettingPage;
@@ -26,11 +20,7 @@ use Modules\Xot\Filament\Pages\BaseSettingPage;
 class SettingPage extends BaseSettingPage
 {
     /**
-<<<<<<< .merge_file_zZ1clT
-     * @return array<string, Field>
-=======
      * @return array<string, TextInput>
->>>>>>> .merge_file_wsOare
      */
     protected function getFormSchema(): array
     {

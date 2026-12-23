@@ -30,7 +30,6 @@ class ConfirmAiActionProposalAction
     public function execute(AiActionProposal $proposal, int|string $confirmedByUserId): AiActionProposal
     {
         $now = Carbon::now();
-<<<<<<< .merge_file_tiaqcQ
         $confirmation = [
             'status' => AiActionProposalStatusEnum::CONFIRMED->value,
             'confirmed_by_user_id' => (string) $confirmedByUserId,
@@ -50,20 +49,6 @@ class ConfirmAiActionProposalAction
                 throw new \RuntimeException('Cannot confirm proposal: only PENDING is allowed.');
             }
             $proposal->forceFill($confirmation)->save();
-=======
-        $claimed = AiActionProposal::query()
-            ->whereKey($proposal->getKey())
-            ->where('status', AiActionProposalStatusEnum::PENDING->value)
-            ->update([
-                'status' => AiActionProposalStatusEnum::CONFIRMED->value,
-                'confirmed_by_user_id' => (string) $confirmedByUserId,
-                'confirmed_at' => $now,
-                'updated_at' => $now,
-            ]);
-        $proposal->refresh();
-        if ($claimed === 0) {
-            return $proposal;
->>>>>>> .merge_file_o5UJq9
         }
 
         $handler = $this->registry->get($proposal->type);

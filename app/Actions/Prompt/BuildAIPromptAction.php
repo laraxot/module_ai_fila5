@@ -34,20 +34,8 @@ final class BuildAIPromptAction
         Assert::string($category, 'Category must be a string');
 
         return match ($type) {
-<<<<<<< .merge_file_cLdGiT
             'classification' => app(BuildTicketClassificationPromptAction::class)->execute($title, $description),
             'solutions' => app(BuildTicketSolutionsPromptAction::class)->execute($title, $description, $category),
-=======
-            'classification' => TicketPromptTemplates::classification(
-                $title,
-                $description,
-            ),
-            'solutions' => TicketPromptTemplates::solutions(
-                $title,
-                $description,
-                $category,
-            ),
->>>>>>> .merge_file_VdXsGv
             default => throw new \InvalidArgumentException("Unsupported AI prompt type: {$type}"),
         };
     }
