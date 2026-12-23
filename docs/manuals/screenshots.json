@@ -1,0 +1,130 @@
+{
+  "shots": [
+    {
+      "name": "ai-login",
+      "path": "/ai/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:24:33.166Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "ai-dashboard",
+      "path": "/ai/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:24:39.167Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin",
+        "bytes": 16826,
+        "sha256": "8657a7fc2fe1ed5aee3a6f0a67a8fe9444f53d1a40adb138eb20af32615cb22c"
+      }
+    },
+    {
+      "name": "ai-knowledge-list",
+      "path": "/ai/admin/ai-knowledge-entries",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:24:43.107Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/ai-knowledge-entries",
+        "bytes": 26372,
+        "sha256": "29adaf1165f7239357430bc5f7eb568804cad8e80d7995034b43c1f8782ee15a"
+      }
+    },
+    {
+      "name": "ai-knowledge-create",
+      "path": "/ai/admin/ai-knowledge-entries/create",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:24:47.643Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/ai-knowledge-entries/create",
+        "bytes": 27632,
+        "sha256": "9eaae52e2c44ef89b821c01548a9e35e15806f641384050f746a653d7ad0d897"
+      }
+    },
+    {
+      "name": "ai-proposals-list",
+      "path": "/ai/admin/ai-action-proposals",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:24:51.833Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/ai-action-proposals",
+        "bytes": 25732,
+        "sha256": "55779718339762266d7a38bc1d3b548033e874442d9f7677912fa360010694d2"
+      }
+    },
+    {
+      "name": "ai-proposals-create",
+      "path": "/ai/admin/ai-action-proposals/create",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:24:56.393Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/ai-action-proposals/create",
+        "bytes": 24542,
+        "sha256": "465191116e73217269c6fab79b3e500e9f8f616e1b134eca0d068e6cec53cd5e"
+      }
+    },
+    {
+      "name": "ai-setting",
+      "path": "/ai/admin/setting",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:00.984Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/setting",
+        "bytes": 102998,
+        "sha256": "19a80053e2ef50d6cd858372d022493bc2f8af02cd61230f725a283ebdaafda2"
+      }
+    },
+    {
+      "name": "ai-completion",
+      "path": "/ai/admin/completion",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:05.535Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/completion",
+        "bytes": 18656,
+        "sha256": "6c0e0ec4fa03c99c6a478a629e71b45dc9db20cafe980d05d5e848b1ee70e63a"
+      }
+    },
+    {
+      "name": "ai-fine-tuning",
+      "path": "/ai/admin/fine-tuning",
+      "auth": true,
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:10.216Z",
+        "status": 200,
+        "url": "http://trade.local/ai/admin/fine-tuning",
+        "bytes": 31938,
+        "sha256": "8cf4d9ce3e95d793c0c2b6e8bde4d60a79e1494d6b804902851edac38e1100da"
+      }
+    }
+  ]
+}

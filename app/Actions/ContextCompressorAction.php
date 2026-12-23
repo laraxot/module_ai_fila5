@@ -40,7 +40,10 @@ class ContextCompressorAction
     private static function tryOpenAiCompression(string $text, int $targetChars): ?string
     {
         try {
-            $apiKey = getenv('OPENAI_API_KEY');
+            // Mai getenv() fuori da config: con config:cache il .env non e'
+            // caricato e la chiave risultava assente (#410). Stessa lettura
+            // di MakeAIRequestAction.
+            $apiKey = config('ai.openai_api_key') ?: config('services.openai.api_key', '');
             if (! class_exists(\OpenAI::class) || ! is_string($apiKey) || $apiKey === '') {
                 return null;
             }

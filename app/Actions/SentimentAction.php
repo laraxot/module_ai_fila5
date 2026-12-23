@@ -13,6 +13,8 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Sentiment analysis using transformers when available, otherwise basic pattern matching.
+ *
+ * @see Modules/AI/docs/sentiment-analysis.md
  */
 class SentimentAction
 {

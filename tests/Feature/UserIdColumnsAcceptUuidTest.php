@@ -3,8 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
+<<<<<<< .merge_file_QQQb6S
 use Modules\AI\Models\AiThread;
 use Modules\AI\Tests\TestCase;
+=======
+use Modules\AI\Tests\TestCase;
+use PHPUnit\Framework\Assert;
+>>>>>>> .merge_file_BUY6Px
 
 uses(TestCase::class);
 
@@ -19,6 +24,9 @@ uses(TestCase::class);
  * Le colonne stanno in un unico test e non in un dataset: ogni riga di dataset
  * fa ripartire l'applicazione, e su una suite intera si pagano minuti per una
  * verifica che costa millisecondi.
+ *
+ * Tipi accettati: `varchar`/`text` (come create dalle migrazioni del modulo) e `char`/`uuid`
+ * (come le lascia XotBaseMigration su MySQL e MariaDB, che hanno un tipo uuid nativo).
  */
 it('stores user ids as strings, not integers', function (): void {
     $columns = [
@@ -28,17 +36,27 @@ it('stores user ids as strings, not integers', function (): void {
         ['ai_messages', 'user_id'],
         ['ai_tool_logs', 'user_id'],
     ];
+    $stringTypes = ['string', 'varchar', 'char', 'uuid', 'text'];
 
     // le tabelle AI stanno sulla connessione dei modelli del modulo, non per forza quella predefinita
     $schema = Schema::connection((new AiThread)->getConnectionName());
     $numeric = [];
     foreach ($columns as [$table, $column]) {
+<<<<<<< .merge_file_QQQb6S
         expect($schema->hasColumn($table, $column))->toBeTrue("La colonna {$table}.{$column} non esiste");
 
         if (! in_array($schema->getColumnType($table, $column), ['string', 'varchar', 'text'], true)) {
+=======
+        Assert::assertTrue(
+            Schema::hasColumn($table, $column),
+            "La colonna {$table}.{$column} non esiste",
+        );
+
+        if (! in_array(Schema::getColumnType($table, $column), $stringTypes, true)) {
+>>>>>>> .merge_file_BUY6Px
             $numeric[] = $table.'.'.$column;
         }
     }
 
-    expect($numeric)->toBe([], 'Colonne numeriche: un id UUID viene troncato');
+    Assert::assertSame([], $numeric, 'Colonne numeriche: un id UUID viene troncato');
 });

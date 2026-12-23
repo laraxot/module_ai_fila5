@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\AI\Filament\Resources\AiActionProposalResource\Pages;
 
+<<<<<<< .merge_file_rCJK52
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Modules\AI\Filament\Actions\AiActionProposalActions;
+=======
+>>>>>>> .merge_file_qejvsi
 use Modules\AI\Filament\Resources\AiActionProposalResource;
 use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
 
@@ -17,6 +20,7 @@ use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
 class ViewAiActionProposal extends XotBaseViewRecord
 {
     protected static string $resource = AiActionProposalResource::class;
+<<<<<<< .merge_file_rCJK52
 
     /**
      * @return array<string, Action|ActionGroup>
@@ -29,4 +33,6 @@ class ViewAiActionProposal extends XotBaseViewRecord
             ...parent::getHeaderActions(),
         ];
     }
+=======
+>>>>>>> .merge_file_qejvsi
 }

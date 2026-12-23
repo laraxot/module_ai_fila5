@@ -8,6 +8,12 @@ use Exception;
 use Illuminate\Support\Facades\Log;
 use Spatie\QueueableAction\QueueableAction;
 
+<<<<<<< .merge_file_mZ36AF
+=======
+use function Safe\error_log;
+
+/** @see Modules/AI/docs/sentiment-analysis.md */
+>>>>>>> .merge_file_Rxh62j
 final class AnalyzeTransformersSentimentAction
 {
     use QueueableAction;
@@ -17,7 +23,7 @@ final class AnalyzeTransformersSentimentAction
     ) {}
 
     /**
-     * @return array<string, mixed>
+     * @return array{label: string, score: int|float, warning: string}
      */
     public function execute(string $text): array
     {

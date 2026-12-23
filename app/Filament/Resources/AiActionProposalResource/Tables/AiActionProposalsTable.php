@@ -27,12 +27,40 @@ class AiActionProposalsTable extends XotBaseResourceTable
      */
     public function getTableActions(): array
     {
+<<<<<<< .merge_file_V7ImaQ
         return [
             'view' => ViewAction::make()->iconButton(),
             'confirm' => AiActionProposalActions::confirm(),
             'cancel' => AiActionProposalActions::reject(),
         ];
     }
+=======
+        $actions = parent::getTableActions();
+
+        $actions['confirm'] = Action::make('confirm')
+            ->label(\trans_string('ai::action_proposal.actions.confirm'))
+            ->icon('heroicon-o-check-circle')
+            ->color('success')
+            ->requiresConfirmation()
+            ->visible(
+                static fn (AiActionProposal $record): bool => $record->status->canBeConfirmed()
+            )
+            ->action(function (AiActionProposal $record): void {
+                app(ConfirmAiActionProposalAction::class)->execute($record, (string) Auth::id());
+            });
+
+        $actions['cancel'] = Action::make('cancel')
+            ->label(\trans_string('ai::action_proposal.actions.cancel'))
+            ->icon('heroicon-o-x-circle')
+            ->color('danger')
+            ->requiresConfirmation()
+            ->visible(
+                static fn (AiActionProposal $record): bool => $record->status->canBeCancelled()
+            )
+            ->action(function (AiActionProposal $record): void {
+                app(CancelAiActionProposalAction::class)->execute($record);
+            });
+>>>>>>> .merge_file_ttIplB
 
     /**
      * @return array<int|string, BulkAction>

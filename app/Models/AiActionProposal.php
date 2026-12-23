@@ -22,8 +22,13 @@ use Modules\Xot\Models\XotBaseModel;
  *
  * @property int $id
  * @property string $public_id
+<<<<<<< .merge_file_Zm5Xu6
  * @property int|null $ai_thread_id null = proposta di sistema
  * @property string|null $proposed_by_user_id id numerico o UUID; null = sistema
+=======
+ * @property int $ai_thread_id
+ * @property string|null $proposed_by_user_id
+>>>>>>> .merge_file_Gx3prY
  * @property string $type
  * @property array<string, mixed> $payload
  * @property string|null $preview
@@ -39,9 +44,15 @@ use Modules\Xot\Models\XotBaseModel;
  * @property-read AiThread|null $thread
  * @property-read ProfileContract|null $updater
  *
+<<<<<<< .merge_file_Zm5Xu6
  * @method static Builder<static>|AiActionProposal newModelQuery()
  * @method static Builder<static>|AiActionProposal newQuery()
  * @method static Builder<static>|AiActionProposal query()
+=======
+ * @method static Builder<static> newModelQuery()
+ * @method static Builder<static> newQuery()
+ * @method static Builder<static> query()
+>>>>>>> .merge_file_Gx3prY
  */
 class AiActionProposal extends XotBaseModel
 {

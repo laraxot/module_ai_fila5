@@ -33,6 +33,10 @@
     },
     "require": {
         "openai-php/laravel": "*",
+<<<<<<< .merge_file_UIVRuN
+=======
+        "neuron-core/neuron-ai": "^4.1",
+>>>>>>> .merge_file_SvwcnT
         "laravel/mcp": "^1.1"
     },
     "require-dev_comment": {

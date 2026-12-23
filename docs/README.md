@@ -1,89 +1,66 @@
 ---
-qmd: "README"
-issues: []
-discussions: []
-title: "AI Module Documentation"
-type: documentation
-tags: [module, documentation]
-created: 2026-06-05
-updated: 2026-10-14
-status: active
+title: "AI Module — documentation index"
+type: index
 module: AI
+status: active
+created: 2026-06-05
+updated: 2026-11-27
+qmd: "AI module documentation index Laraxot MCP LLM agent assistant prospecting BMAD ECC Second Brain"
+tags: [documentation, ai, index, mcp, bmad, ecc]
+issues:
+  - "https://github.com/laraxot/module_ai_fila5/issues/28"
+  - "https://github.com/laraxot/module_ai_fila5/issues/32"
+related:
+  - ../README.md
+  - ./wiki/index.md
+  - ./github-ops/00-index.md
 ---
 
-# AI Module
+# AI Module — Documentazione canonica
 
-Ingresso della documentazione del modulo. Ogni affermazione e' stata confrontata con il codice il 2026-10-14. Le versioni precedenti di questo README presentavano il modulo come "Integrazione MCP": nel codice del modulo non c'e' nulla di MCP (vedi i limiti).
+Il modulo AI fornisce **integrazioni LLM, agenti, base di conoscenza e proposte controllate** condivisibili tra applicazioni Laravel/Laraxot. Il dominio host definisce proprie regole, ruoli, clienti e azioni operative. La documentazione è owner-local e deve contenere riferimenti verificabili al branch `dev`.
 
-## Identita' e ownership
+## Indice verificato nel repository
 
-- Namespace `Modules\AI`, alias `ai`, repository git separato.
-- Provider in `module.json`: `AIServiceProvider`, `Providers\Filament\AdminPanelProvider`; il primo e' anche in `laravel/config/app.php`. `AI: true` in `laravel/modules_statuses.json` e nello stato del tenant Fixcity.
-- Le Actions di dominio AI vivono in `app/Actions/` di questo modulo. Regola: [wiki/concepts/ollama-actions-ownership.md](wiki/concepts/ollama-actions-ownership.md). Stato reale: copie quasi identiche di `ChatOllamaAction` e `GenerateOllamaAction` esistono ancora in `Modules/Xot/app/Actions/AI/Ollama/` (ultimo commit 2026-10-09), quindi [ollama-actions-moved-from-xot.md](./ollama-actions-moved-from-xot.md) descrive una copia, non uno spostamento.
+| Scopo | Documento |
+|---|---|
+| Visione e requisiti | [PRD agnostico](prd.md) |
+| Fasi, priorità e release gate | [Roadmap](roadmap/README.md) |
+| Contratti Actions / invarianti | [Contracts](contracts/INDEX.md) |
+| Decisioni architetturali | [ADR index](adr/index.md) |
+| Agenti, protocollo e permessi tool | [AG-UI/Neuron agents](agents.md) |
+| MCP | [MCP](mcp.md) |
+| Assistente e base di conoscenza | [Assistant](assistant.md) |
+| Spatie Queueable Actions | [Queueable Actions](queueable-actions.md) |
+| Ricerca clienti e fonti | [Closer/Sellbird study](prompts/clients.md) |
+| Motore prospetti implementativo | [Prospecting](prospecting.md) |
+| BMAD story e DoD | [Prospecting epic](bmad/prospecting-story.md) |
+| GitHub issues/views/projects/etc | [GitHub operations](github-ops/00-index.md) |
+| Second Brain e QMD | [Wiki index](wiki/index.md) · [local discipline](wiki/concepts/second-brain-local-discipline.md) |
+| Manuale con catture reali archiviate | [Manuale utente](manuals/manuale-utente.md) |
+| Debito operativo | [Next steps](NEXT-STEPS.md) · [Stories](stories/) |
 
-## Cosa contiene davvero
+## Confini e convenzioni
 
-| Area | Contenuto verificato | Percorso |
-|---|---|---|
-| Client LLM | Ollama (`ChatOllamaAction`, `GenerateOllamaAction`), DS4 (`ChatDs4Action`, `GenerateDs4Action`), OpenAI (`CompletionAction`, `ContextCompressorAction`), `MakeAIRequestAction` | `app/Actions/` |
-| Dominio ticket | `ClassifyTicketAction`, `SuggestSolutionsAction`, prompt `BuildTicketClassificationPromptAction` e `BuildTicketSolutionsPromptAction`, `SentimentAction` (driver base o Transformers) | `app/Actions/` |
-| Dominio previsioni | `GeneratePredictionsAction`, `Predict/GeneratePredictionDraftsAction`, template di ripiego, `OpenAiPredictionMapper`: dominio di un altro progetto (il modulo `Predict` non esiste qui) | `app/Actions/`, `app/Datas/` |
-| Proposte di azione | `CreateAiActionProposalAction`, `ConfirmAiActionProposalAction`, `CancelAiActionProposalAction`, registro `Adapters\AiActionHandlerRegistry`, contratto `AiActionHandlerContract` | `app/Actions/`, `app/Adapters/`, `app/Contracts/` |
-| Dati | modelli `AiThread`, `AiMessage`, `AiActionProposal`, `AiToolLog` e 4 migrazioni del 2026-07-24 | `app/Models/`, `database/migrations/` |
-| Filament | `AiActionProposalResource`, pagine `Completion`, `FineTuning`, `Dashboard` | `app/Filament/` |
-| Fine tuning | script Python `bin/fine_tuning.py` e `bin/test_fine_tuning.py` | `bin/` |
-| Configurazione | `config/ai.php` (modello, temperatura, token, limiti: legge `services.openai.*`); gli endpoint `services.ollama.url` e `services.ds4.url` hanno default `localhost:11434` e `127.0.0.1:8000` e non sono definiti in `laravel/config/` | `config/` |
-| Test | 11 file, 77 chiamate `it()`/`test()` | `tests/` |
+- `Actions` del dominio AI in `app/Actions/`, mai in `Modules/Xot/app/Actions/AI/`. `execute()` è il contratto pubblico, con QueueableAction quando richiesta.
+- Modelli/migrazioni rispettano le basi Xot; Filament segue la struttura Laraxot. Nessuna dipendenza AI verso dominio Restaurant, Village, TechPlanner o Ticket.
+- Per side effects: [ADR-0001](adr/0001-ai-proposes-human-confirms.md) impone approvazione umana + handler host; il debito attuale su replay/race è [#42](https://github.com/laraxot/module_ai_fila5/issues/42).
+- Per nuovi prospect: [#32](https://github.com/laraxot/module_ai_fila5/issues/32); sicurezza [#33](https://github.com/laraxot/module_ai_fila5/issues/33), privacy [#36](https://github.com/laraxot/module_ai_fila5/issues/36). Nessun automatic cold outreach.
+- Per sorgenti documentali: frontmatter `title,type,module,updated,qmd,issues,related` quando appropriato; fonti e osservazioni separate da inferenze.
 
-## Chi lo usa davvero in questo repository
-
-Nessuno. Un grep di `Modules\AI\` su `Modules/*/app`, `config` e `routes` degli altri moduli e su `Themes/*/resources` non trova alcun consumatore: `Fixcity` non chiama `ClassifyTicketAction` ne' `SuggestSolutionsAction`. Il modulo e' attivo ma non ancora agganciato a nessun flusso.
-
-## Limiti
-
-1. Nessun codice MCP: `grep -ri mcp` su `app/`, `config/`, `routes/` e `composer.json` del modulo non trova nulla. Il progetto ha il pacchetto `laravel/mcp` e `laravel/config/mcp.php`, ma `laravel/routes/ai.php` ha i server MCP solo come commento: nessun server MCP e' definito. Le guide in [mcp/](./mcp/) sono documentazione di riferimento, non descrizione del modulo.
-2. Rotte: `routes/web.php` e `routes/api.php` sono vuoti; le 11 rotte del modulo (`php artisan route:list --json`) sono del pannello Filament `ai/admin`. Non esiste un'interfaccia di chat: ci sono i modelli `AiThread` e `AiMessage` e le Actions Ollama/DS4, ma nessuna pagina di chat.
-3. Quasi tutta la cartella docs e' pianificazione (PRD, strategia, roadmap, sprint, lancio): vedi la sezione "Piani" di [00-INDEX.md](./00-index.md).
-4. Suite Pest: il 2026-10-14 su DB usa-e-getta si ferma con `Cannot redeclare class OpenAI` (un test dichiara la classe `OpenAI`, che collide con il client `openai-php`).
-
-## Quick start
-
-Da `laravel/`:
+## Verifiche in progetto host
 
 ```bash
-# rotte del modulo (verificato il 2026-10-14: 11, tutte del pannello Filament ai/admin)
-php artisan route:list --name=ai
-# test su database usa-e-getta (la variabile vuota evita `unbound variable` dello script)
-DB_DATABASE_LIMESURVEY= bash ../bashscripts/tools/pest-scratch-db.sh Modules/AI/tests
+cd laravel
+php artisan module:list
+php -l Modules/AI/app/Actions/Prospecting/ImportProspectCandidatesAction.php
+vendor/bin/pint --test Modules/AI
+vendor/bin/phpstan analyse Modules/AI --no-progress
+vendor/bin/pest Modules/AI/tests
 ```
 
-## Mappa della documentazione
+Questi sono **comandi da eseguire**, non test dichiarati superati. Il workflow [Prospecting PHP syntax #5](https://github.com/laraxot/module_ai_fila5/actions/runs/45969852134) risulta positivo per `php -l` sul commit `5f3a72e`; non sostituisce migrazioni, test end-to-end e PHPStan nell'applicazione host.
 
-Indice operativo: [00-INDEX.md](./00-index.md). Indice per argomento: [index.md](./index.md). Guide MCP: [mcp/](./mcp/). Decisioni: [decision-log.md](./decision-log.md). Registro: [wiki/log.md](./wiki/log.md). Story: [stories/](./stories/).
+## Igiene e consolidamento
 
-## AI Workflows
-- [AI Methodologies](./ai-methodologies.md)
-- [OpenViking Integration Guide](../../../../docs/openviking-integration.md)
-
-## LLM Wiki Workflow
-
-- Local compiled wiki: [./wiki/README.md](./wiki/README.md)
-- Local compiled index: [./wiki/index.md](./wiki/index.md)
-- Project wiki layer: [../../../../docs/wiki/README.md](../../../../docs/wiki/README.md)
-- Project compiled index: [../../../../docs/wiki/index.md](../../../../docs/wiki/index.md)
-- Adoption notes and QMD: [../../../../docs/project/karpathy-llm-wiki-adoption.md](../../../../docs/project/karpathy-llm-wiki-adoption.md), [../../../../docs/project/qmd-local-docs-search.md](../../../../docs/project/qmd-local-docs-search.md)
-- [AI LLM Wiki](./llm-wiki.md)
-
-
-## Standard Rules & Workflow
-
-- [[BMAD Method](../../../../docs/wiki/concepts/bmad-method.md)]
-- [[Context Engineering](../../../../docs/wiki/concepts/context-engineering.md)]
-- [[LLM Wiki Governance](../../../../docs/wiki/concepts/llm-wiki-governance.md)]
-
-## Documentation
-
-- [On-Demand Pattern](on-demand-pattern.md): Pattern per caricamento efficiente
-- [QMD Setup](qmd-setup.md): Configurazione ricerca locale
-- [Performance](performance-optimization.md): Metriche e best practice
-- [Project Structure](project-structure.md): Directory layout
+Nel repository erano presenti link nell'indice a cartelle/documenti non esistenti (es. `docs/mcp/01-installazione-2.md`, `docs/tutorials/`): sono stati rimossi **solo dall'indice**, senza cancellare dati o cambiare pagine legacy. L'iniziativa [#28](https://github.com/laraxot/module_ai_fila5/issues/28) richiede di mantenere la documentazione compatta: aggiornare pagine canoniche prima di creare duplicati. Nessuna percentuale di maturità viene presentata senza criteri osservati e prove riproducibili.
