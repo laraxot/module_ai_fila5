@@ -22,13 +22,13 @@ use Modules\Xot\Models\XotBaseModel;
  *
  * @property int $id
  * @property string $public_id
- * @property int $ai_thread_id
- * @property int $proposed_by_user_id
+ * @property int|null $ai_thread_id null = proposta di sistema
+ * @property string|null $proposed_by_user_id id numerico o UUID; null = sistema
  * @property string $type
  * @property array<string, mixed> $payload
  * @property string|null $preview
  * @property AiActionProposalStatusEnum $status
- * @property int|null $confirmed_by_user_id
+ * @property string|null $confirmed_by_user_id
  * @property Carbon|null $confirmed_at
  * @property Carbon|null $executed_at
  * @property array<string, mixed>|null $result
@@ -42,7 +42,6 @@ use Modules\Xot\Models\XotBaseModel;
  * @method static Builder<static>|AiActionProposal newModelQuery()
  * @method static Builder<static>|AiActionProposal newQuery()
  * @method static Builder<static>|AiActionProposal query()
- *
  */
 class AiActionProposal extends XotBaseModel
 {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prompt;
 
+use Modules\AI\Prompts\TicketPromptTemplates;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
@@ -34,11 +35,11 @@ final class BuildAIPromptAction
         Assert::string($category, 'Category must be a string');
 
         return match ($type) {
-            'classification' => AIPromptTemplates::classification(
+            'classification' => TicketPromptTemplates::classification(
                 $title,
                 $description,
             ),
-            'solutions' => AIPromptTemplates::solutions(
+            'solutions' => TicketPromptTemplates::solutions(
                 $title,
                 $description,
                 $category,

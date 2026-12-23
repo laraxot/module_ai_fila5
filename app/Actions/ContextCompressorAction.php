@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions;
 
+use Modules\AI\Datas\AIConfigData;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\preg_split;
@@ -46,7 +47,7 @@ class ContextCompressorAction
 
             $prompt = "Compress the following text preserving key facts and meaning. Target characters: {$targetChars}\n\n".$text;
             $response = \OpenAI::client($apiKey)->responses()->create([
-                'model' => 'gpt-4o-mini',
+                'model' => AIConfigData::make()->chat_model,
                 'input' => $prompt,
                 'max_output_tokens' => 3200,
             ]);

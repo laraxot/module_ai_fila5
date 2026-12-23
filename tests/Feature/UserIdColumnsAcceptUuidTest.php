@@ -3,6 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
+use Modules\AI\Models\AiThread;
+use Modules\AI\Tests\TestCase;
+
+uses(TestCase::class);
 
 /*
  * In questa base l'id utente e' un UUID di 36 caratteri. Una colonna intera lo
@@ -25,11 +29,13 @@ it('stores user ids as strings, not integers', function (): void {
         ['ai_tool_logs', 'user_id'],
     ];
 
+    // le tabelle AI stanno sulla connessione dei modelli del modulo, non per forza quella predefinita
+    $schema = Schema::connection((new AiThread)->getConnectionName());
     $numeric = [];
     foreach ($columns as [$table, $column]) {
-        expect(Schema::hasColumn($table, $column))->toBeTrue("La colonna {$table}.{$column} non esiste");
+        expect($schema->hasColumn($table, $column))->toBeTrue("La colonna {$table}.{$column} non esiste");
 
-        if (! in_array(Schema::getColumnType($table, $column), ['string', 'varchar', 'text'], true)) {
+        if (! in_array($schema->getColumnType($table, $column), ['string', 'varchar', 'text'], true)) {
             $numeric[] = $table.'.'.$column;
         }
     }

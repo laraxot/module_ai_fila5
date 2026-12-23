@@ -16,9 +16,7 @@
                 "Modules\\AI\\Providers\\AIServiceProvider",
                 "Modules\\AI\\Providers\\Filament\\AdminPanelProvider"
             ],
-            "aliases": {
-
-            }
+            "aliases": {}
         }
     },
     "autoload": {
@@ -34,7 +32,8 @@
         }
     },
     "require": {
-        "openai-php/laravel": "*"
+        "openai-php/laravel": "*",
+        "laravel/mcp": "^1.1"
     },
     "require-dev_comment": {
         "codewithkyrian/transformers": "^0.5.2",

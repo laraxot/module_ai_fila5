@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Services;
 
 use Illuminate\Support\Facades\Cache;
+use Modules\AI\Datas\AIConfigData;
 use Webmozart\Assert\Assert;
 
 use function Safe\json_encode;
@@ -35,7 +36,9 @@ class AIService
         Assert::integer($timeout, 'Timeout must be an integer');
         Assert::integer($retryAttempts, 'Retry attempts must be an integer');
 
-        $this->client = new AIChatCompletionClient($apiKey, $baseUrl, $timeout, $retryAttempts);
+        // modello e temperatura dalle impostazioni del tenant (pannello AI → Impostazioni), non scritti nel codice
+        $settings = AIConfigData::make();
+        $this->client = new AIChatCompletionClient($apiKey, $baseUrl, $timeout, $retryAttempts, $settings->chat_model, $settings->chat_temperature);
     }
 
     /**

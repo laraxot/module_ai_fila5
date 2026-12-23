@@ -25,7 +25,7 @@ status: draft
 - ✅ Rimossa proprietà `navigationIcon` da Dashboard.php
 - ✅ Conformità XotBasePage pattern
 
-Dettagli: [phpstan-fixes-2025-10-01.md](./phpstan-fixes-session-user.md)
+Dettagli: [phpstan-fixes-storico.md](./phpstan-fixes-session-user.md)
 
 ---
 

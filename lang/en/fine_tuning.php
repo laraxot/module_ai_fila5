@@ -15,4 +15,5 @@ return [
     'error_title' => 'Error!',
     'error_body' => 'An error occurred while starting the fine-tuning process.',
     'action_label' => 'Start Fine-Tuning',
+    'navigation' => ['group' => 'AI tools'],
 ];

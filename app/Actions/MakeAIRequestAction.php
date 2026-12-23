@@ -31,6 +31,8 @@ final class MakeAIRequestAction
         $baseUrl = $settings->openai_base_url;
         $timeout = $settings->timeout;
         $retryAttempts = $settings->retry_attempts;
+        $model = $settings->chat_model;
+        $temperature = $settings->chat_temperature;
 
         Assert::string($apiKey, 'API key must be a string');
         Assert::string($baseUrl, 'Base URL must be a string');
@@ -47,7 +49,7 @@ final class MakeAIRequestAction
                         'Content-Type' => 'application/json',
                     ])
                     ->post($baseUrl.'/chat/completions', [
-                        'model' => 'gpt-4',
+                        'model' => $model,
                         'messages' => [
                             [
                                 'role' => 'system',
@@ -58,7 +60,7 @@ final class MakeAIRequestAction
                                 'content' => $prompt,
                             ],
                         ],
-                        'temperature' => 0.3,
+                        'temperature' => $temperature,
                         'max_tokens' => 2000,
                     ]);
 

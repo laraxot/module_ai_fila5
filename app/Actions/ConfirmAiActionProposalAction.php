@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\AI\Actions;
 
 use Illuminate\Support\Carbon;
+use Modules\AI\Adapters\AiActionHandlerRegistry;
 use Modules\AI\Enums\AiActionProposalStatusEnum;
 use Modules\AI\Models\AiActionProposal;
-use Modules\AI\Adapters\AiActionHandlerRegistry;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -16,6 +16,10 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * On success the proposal is marked `executed`, on failure `failed` with the
  * error message stored for audit/debugging.
+ *
+ * Only a `pending` proposal is executed, and the pending → confirmed step is a single
+ * conditional UPDATE: two admins pressing "Confirm" together (or a double click) execute it
+ * once. A proposal that is no longer pending is returned unchanged.
  */
 class ConfirmAiActionProposalAction
 {
@@ -23,13 +27,22 @@ class ConfirmAiActionProposalAction
 
     public function __construct(private readonly AiActionHandlerRegistry $registry) {}
 
-    public function execute(AiActionProposal $proposal, int $confirmedByUserId): AiActionProposal
+    public function execute(AiActionProposal $proposal, int|string $confirmedByUserId): AiActionProposal
     {
-        $proposal->forceFill([
-            'status' => AiActionProposalStatusEnum::CONFIRMED,
-            'confirmed_by_user_id' => $confirmedByUserId,
-            'confirmed_at' => Carbon::now(),
-        ])->save();
+        $now = Carbon::now();
+        $claimed = AiActionProposal::query()
+            ->whereKey($proposal->getKey())
+            ->where('status', AiActionProposalStatusEnum::PENDING->value)
+            ->update([
+                'status' => AiActionProposalStatusEnum::CONFIRMED->value,
+                'confirmed_by_user_id' => (string) $confirmedByUserId,
+                'confirmed_at' => $now,
+                'updated_at' => $now,
+            ]);
+        $proposal->refresh();
+        if ($claimed === 0) {
+            return $proposal;
+        }
 
         $handler = $this->registry->get($proposal->type);
 

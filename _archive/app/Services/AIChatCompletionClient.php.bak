@@ -16,6 +16,8 @@ class AIChatCompletionClient
         private readonly string $baseUrl,
         private readonly int $timeout,
         private readonly int $retryAttempts,
+        private readonly string $model,
+        private readonly float $temperature,
     ) {}
 
     public function request(string $prompt, string $type): string
@@ -56,7 +58,7 @@ class AIChatCompletionClient
                 'Content-Type' => 'application/json',
             ])
             ->post($this->baseUrl.'/chat/completions', [
-                'model' => 'gpt-4',
+                'model' => $this->model,
                 'messages' => [
                     [
                         'role' => 'system',
@@ -67,7 +69,7 @@ class AIChatCompletionClient
                         'content' => $prompt,
                     ],
                 ],
-                'temperature' => 0.3,
+                'temperature' => $this->temperature,
                 'max_tokens' => 2000,
             ]);
 

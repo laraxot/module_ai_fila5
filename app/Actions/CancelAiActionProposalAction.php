@@ -9,7 +9,8 @@ use Modules\AI\Models\AiActionProposal;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * Cancels a pending `AiActionProposal` without executing it.
+ * Rejects (cancels) a pending `AiActionProposal` without executing it. A proposal that is
+ * no longer pending (already executed, failed or rejected) is left unchanged.
  */
 class CancelAiActionProposalAction
 {
@@ -17,9 +18,11 @@ class CancelAiActionProposalAction
 
     public function execute(AiActionProposal $proposal): AiActionProposal
     {
-        $proposal->forceFill([
-            'status' => AiActionProposalStatusEnum::CANCELLED,
-        ])->save();
+        AiActionProposal::query()
+            ->whereKey($proposal->getKey())
+            ->where('status', AiActionProposalStatusEnum::PENDING->value)
+            ->update(['status' => AiActionProposalStatusEnum::CANCELLED->value, 'updated_at' => now()]);
+        $proposal->refresh();
 
         return $proposal;
     }

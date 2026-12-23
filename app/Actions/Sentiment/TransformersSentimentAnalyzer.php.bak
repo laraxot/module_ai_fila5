@@ -5,25 +5,24 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Sentiment;
 
 use Exception;
-use Spatie\QueueableAction\QueueableAction;
+use Modules\AI\Contracts\SentimentAnalyzer;
 
 use function Safe\error_log;
 
-final class AnalyzeTransformersSentimentAction
+class TransformersSentimentAnalyzer implements SentimentAnalyzer
 {
-    use QueueableAction;
-
-
     /**
+     * {@inheritDoc}
+     *
      * @return array<string, mixed>
      */
-    public function execute(string $text): array
+    public function analyze(string $text): array
     {
         if ($this->canUseTransformersPipeline()) {
             error_log('Transformers sentiment pipeline disabled; using basic fallback.');
         }
 
-        return app(AnalyzeBasicSentimentAction::class)->execute($text);
+        return (new BasicSentimentAnalyzer)->analyze($text);
     }
 
     private function canUseTransformersPipeline(): bool

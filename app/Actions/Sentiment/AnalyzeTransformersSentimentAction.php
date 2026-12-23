@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Sentiment;
 
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Spatie\QueueableAction\QueueableAction;
-
-use function Safe\error_log;
 
 final class AnalyzeTransformersSentimentAction
 {
@@ -23,7 +22,7 @@ final class AnalyzeTransformersSentimentAction
     public function execute(string $text): array
     {
         if ($this->canUseTransformersPipeline()) {
-            error_log('Transformers sentiment pipeline disabled; using basic fallback.');
+            Log::info('Transformers sentiment pipeline disabled; using basic fallback.');
         }
 
         return $this->analyzeBasicSentimentAction->execute($text);
