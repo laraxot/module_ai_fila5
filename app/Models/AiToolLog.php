@@ -21,15 +21,9 @@ use Modules\Xot\Models\XotBaseModel;
  * @property-read AiThread|null $thread
  * @property-read ProfileContract|null $updater
  *
-<<<<<<< .merge_file_qKVrbY
  * @method static Builder<static>|AiToolLog newModelQuery()
  * @method static Builder<static>|AiToolLog newQuery()
  * @method static Builder<static>|AiToolLog query()
-=======
- * @method static Builder<static> newModelQuery()
- * @method static Builder<static> newQuery()
- * @method static Builder<static> query()
->>>>>>> .merge_file_zDjOQp
  */
 class AiToolLog extends XotBaseModel
 {

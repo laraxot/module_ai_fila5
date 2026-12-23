@@ -84,11 +84,6 @@ graphify-out/
 test-results/
 ai.code-workspace
 
-<<<<<<< .merge_file_ZoTgZK
-# screenshot di comparazione visiva (artefatti locali)
-docs/project/visual-comparison/
-docs/visual-comparison/
-=======
 # Laraxot — directory agenti/IDE e tool locali alla root del modulo (module-theme-root-hygiene)
 .agents/
 .codex/
@@ -113,4 +108,3 @@ bun.lockb
 
 # Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
 docs/graphify/
->>>>>>> .merge_file_SbrVO7

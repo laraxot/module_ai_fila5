@@ -15,11 +15,5 @@ return [
     'error_title' => 'Error!',
     'error_body' => 'An error occurred while starting the fine-tuning process.',
     'action_label' => 'Start Fine-Tuning',
-<<<<<<< .merge_file_8VQjDl
     'navigation' => ['group' => 'AI tools'],
-=======
-    'navigation' => [
-        'icon' => 'heroicon-o-cog',
-    ],
->>>>>>> .merge_file_0w7wF6
 ];

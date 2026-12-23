@@ -11,107 +11,17 @@ return [
     ],
     'title' => 'Impostazioni',
     'fields' => [
-<<<<<<< .merge_file_k7Ov4Q
         'chat_model' => [
             'label' => 'Modello chat',
             'placeholder' => 'gpt-4o-mini',
             'helper_text' => 'Nome del modello accettato dall\'endpoint qui sotto (es. gpt-4o-mini su OpenAI, openai/gpt-oss-120b su Groq). Usato da classificazione ticket, suggerimenti e compressione del contesto.',
-=======
-        'free_models_only' => [
-            'label' => 'Solo modelli gratuiti',
-            'placeholder' => '',
-            'helper_text' => 'Se attivo, i modelli a pagamento vengono scartati prima di ogni chiamata (OpenRouter: solo :free e openrouter/free).',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'vision_providers' => [
-            'label' => 'Fornitori per le immagini',
-            'placeholder' => '',
-            'helper_text' => 'In ordine: se il primo non risponde si prova il successivo (groq, openrouter).',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'vision_models' => [
-            'label' => 'Modelli per le immagini',
-            'placeholder' => '',
-            'helper_text' => 'Per fornitore; più modelli separati da virgola (OpenRouter li prova in ordine).',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'vision_timeout' => [
-            'label' => 'Timeout immagini (secondi)',
-            'placeholder' => '',
-            'helper_text' => 'Attesa massima per leggere una foto.',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'image_model' => [
-            'label' => 'Modello per modificare immagini',
-            'placeholder' => '',
-            'helper_text' => 'Solo OpenRouter. Nessun modello gratuito genera immagini.',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'assistant_providers' => [
-            'label' => 'Fornitori dell\'assistente',
-            'placeholder' => '',
-            'helper_text' => 'In ordine: se il primo non risponde si prova il successivo.',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'assistant_models' => [
-            'label' => 'Modelli dell\'assistente',
-            'placeholder' => '',
-            'helper_text' => 'Modello di testo per fornitore.',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'assistant_timeout' => [
-            'label' => 'Timeout assistente (secondi)',
-            'placeholder' => '',
-            'helper_text' => 'Attesa massima di una risposta in chat.',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'model' => [
-            'label' => 'Modello di completion',
-            'placeholder' => 'gpt-3.5-turbo-instruct',
-            'helper_text' => 'Modello usato per generare le previsioni (GeneratePredictionsAction).',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'chat_model' => [
-            'label' => 'Modello chat',
-            'placeholder' => 'gpt-4o-mini',
-            'helper_text' => 'Modello usato per le bozze di previsione (GeneratePredictionDraftsAction).',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'temperature' => [
-            'label' => 'Temperatura delle previsioni',
-            'placeholder' => '0.7',
-            'helper_text' => 'Casualità delle previsioni: da 0 (deterministico) a 2.',
->>>>>>> .merge_file_sz6sSR
             'tooltip' => '',
             'description' => '',
         ],
         'chat_temperature' => [
-<<<<<<< .merge_file_k7Ov4Q
             'label' => 'Temperatura',
             'placeholder' => '0.3',
             'helper_text' => 'Da 0 (risposte stabili) a 2 (più varie). Per risposte JSON conviene restare bassi.',
-=======
-            'label' => 'Temperatura delle bozze',
-            'placeholder' => '0.6',
-            'helper_text' => 'Casualità delle bozze di previsione: da 0 (deterministico) a 2.',
-            'tooltip' => '',
-            'description' => '',
-        ],
-        'max_tokens' => [
-            'label' => 'Token massimi per previsione',
-            'placeholder' => '1500',
-            'helper_text' => 'Lunghezza massima della risposta generata per le previsioni.',
->>>>>>> .merge_file_sz6sSR
             'tooltip' => '',
             'description' => '',
         ],
@@ -152,15 +62,6 @@ return [
             'label' => 'Esci',
             'icon' => 'heroicon-o-arrow-left-on-rectangle',
             'tooltip' => 'Esci',
-        ],
-        'add' => [
-            'label' => 'add',
-        ],
-        'delete' => [
-            'label' => 'delete',
-        ],
-        'reorder' => [
-            'label' => 'reorder',
         ],
     ],
 ];
