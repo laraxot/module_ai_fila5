@@ -11,7 +11,6 @@ return [
     ],
     'title' => 'Settings',
     'fields' => [
-<<<<<<< .merge_file_oyszyT
         'free_models_only' => [
             'label' => 'Free models only',
             'placeholder' => '',
@@ -75,8 +74,6 @@ return [
             'tooltip' => '',
             'description' => '',
         ],
-=======
->>>>>>> .merge_file_ig4Wiy
         'chat_model' => [
             'label' => 'Chat model',
             'placeholder' => 'gpt-4o-mini',

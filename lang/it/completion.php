@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 return [
-<<<<<<< .merge_file_41WpFv
     'navigation' => [
         'group' => 'Assistente AI',
     ],
@@ -20,7 +19,4 @@ return [
             'label' => 'Esci',
         ],
     ],
-=======
-    'navigation' => ['group' => 'Strumenti AI'],
->>>>>>> .merge_file_iQviu9
 ];

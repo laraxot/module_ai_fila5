@@ -84,12 +84,9 @@ graphify-out/
 test-results/
 ai.code-workspace
 
-<<<<<<< .merge_file_IDiFYD
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
-=======
->>>>>>> .merge_file_2AYpnM
 # Laraxot — directory agenti/IDE e tool locali alla root del modulo (module-theme-root-hygiene)
 .agents/
 .codex/

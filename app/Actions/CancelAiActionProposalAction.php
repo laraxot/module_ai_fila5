@@ -18,18 +18,6 @@ class CancelAiActionProposalAction
 
     public function execute(AiActionProposal $proposal): AiActionProposal
     {
-<<<<<<< .merge_file_3TM4CC
-        if (! $proposal->exists) {
-            if ($proposal->status !== AiActionProposalStatusEnum::PENDING) {
-                throw new RuntimeException('Cannot cancel proposal: only PENDING is allowed.');
-            }
-            $proposal->forceFill(['status' => AiActionProposalStatusEnum::CANCELLED])->save();
-
-            return $proposal;
-        }
-
-=======
->>>>>>> .merge_file_3OXMuq
         AiActionProposal::query()
             ->whereKey($proposal->getKey())
             ->where('status', AiActionProposalStatusEnum::PENDING->value)

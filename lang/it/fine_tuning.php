@@ -15,37 +15,5 @@ return [
     'error_title' => 'Errore!',
     'error_body' => 'Si è verificato un errore durante l\'avvio del fine-tuning.',
     'action_label' => 'Avvia Fine-Tuning',
-<<<<<<< .merge_file_mH28VI
-    'navigation' => [
-        'group' => 'Assistente AI',
-        'icon' => 'heroicon-o-cog',
-    ],
-    'actions' => [
-        'profile' => [
-            'label' => 'Profilo',
-        ],
-        'logout' => [
-            'label' => 'Esci',
-        ],
-    ],
-    'fields' => [
-        'learningRate' => [
-            'label' => 'learningRate',
-        ],
-        'batchSize' => [
-            'label' => 'batchSize',
-        ],
-        'epochs' => [
-            'label' => 'epochs',
-        ],
-        'dataset' => [
-            'label' => 'dataset',
-        ],
-        'datasetFile' => [
-            'label' => 'datasetFile',
-        ],
-    ],
-=======
     'navigation' => ['group' => 'Strumenti AI'],
->>>>>>> .merge_file_psF3zV
 ];
