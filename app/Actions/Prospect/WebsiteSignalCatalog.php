@@ -7,6 +7,7 @@ namespace Modules\AI\Actions\Prospect;
 use Illuminate\Container\Container;
 
 use function Safe\preg_match;
+
 /**
  * Default gap weights and categories for public-page signals.
  * Host apps override via config('ai.prospect.signals.weights').
@@ -19,7 +20,7 @@ use function Safe\preg_match;
  */
 final class WebsiteSignalCatalog
 {
-    public const SLOW_SECONDS = 4.0;
+    public const float SLOW_SECONDS = 4.0;
 
     /**
      * @return array<string, array{weight: int, category: string, why: string}>

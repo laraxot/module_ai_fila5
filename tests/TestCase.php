@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Tests;
 
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\ServiceProvider;
 use Modules\AI\Providers\AIServiceProvider;
 use Modules\Xot\Tests\XotBaseTestCase;
 use Modules\Xot\Tests\XotModuleSchema;
@@ -19,17 +17,6 @@ use Modules\Xot\Tests\XotModuleSchema;
  */
 abstract class TestCase extends XotBaseTestCase
 {
-    /**
-     * @return array<int, class-string<ServiceProvider>>
-     */
-    protected function getPackageProviders(Application $app): array
-    {
-        return [
-            ...parent::getPackageProviders($app),
-            AIServiceProvider::class,
-        ];
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -54,6 +41,7 @@ abstract class TestCase extends XotBaseTestCase
             DB::purge($connection);
         }
 
+        $this->app->register(AIServiceProvider::class);
         XotModuleSchema::isolate('ai');
         XotModuleSchema::ensure('AI');
     }
