@@ -37,7 +37,7 @@ function outreachNovember(string $timezone = 'UTC'): CarbonImmutable
 /** @param  list<DealSnapshotData>  $deals */
 function outreachForecast(array $deals, ?float $winRate = null, int $sample = 0): ForecastResultData
 {
-    return (new ForecastPipelineAction())->execute($deals, outreachNovember(), $winRate, $sample);
+    return (new ForecastPipelineAction)->execute($deals, outreachNovember(), $winRate, $sample);
 }
 
 function expectForecastError(callable $call, string $code): void
@@ -126,7 +126,7 @@ describe('month boundaries', function (): void {
         $monthStart = CarbonImmutable::parse('2026-11-01 00:00:00', 'Europe/Rome');
         $deal = outreachDeal(DealStageEnum::PROPOSAL, 100_000, $closeDateUtc, 'EUR', 'UTC');
 
-        $result = (new ForecastPipelineAction())->execute([$deal], $monthStart);
+        $result = (new ForecastPipelineAction)->execute([$deal], $monthStart);
 
         expect($result->dealCount)->toBe($included ? 1 : 0);
     })->with([
@@ -137,7 +137,7 @@ describe('month boundaries', function (): void {
     ]);
 
     test('a month start in the middle of the month still selects the whole month', function (): void {
-        $result = (new ForecastPipelineAction())->execute(
+        $result = (new ForecastPipelineAction)->execute(
             [
                 outreachDeal(DealStageEnum::PROPOSAL, 100_000, '2026-11-02 08:00:00'),
                 outreachDeal(DealStageEnum::PROPOSAL, 100_000, '2026-11-29 08:00:00'),
@@ -149,7 +149,7 @@ describe('month boundaries', function (): void {
     });
 
     test('handles a leap-year February', function (): void {
-        $result = (new ForecastPipelineAction())->execute(
+        $result = (new ForecastPipelineAction)->execute(
             [
                 outreachDeal(DealStageEnum::PROPOSAL, 100_000, '2028-02-29 23:59:59'),
                 outreachDeal(DealStageEnum::PROPOSAL, 100_000, '2028-03-01 00:00:00'),

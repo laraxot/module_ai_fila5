@@ -52,7 +52,7 @@ function perfectMessage(array $overrides = []): OutreachMessageData
  */
 function codesOf(OutreachMessageData $message, array $suppressed = [], ?OutreachGateLimitsData $limits = null): array
 {
-    $result = (new OutreachGateAction())->execute($message, $suppressed, $limits);
+    $result = (new OutreachGateAction)->execute($message, $suppressed, $limits);
 
     return array_values(array_unique(array_map(
         static fn (OutreachGateViolationData $v): string => $v->code->value,
@@ -63,7 +63,7 @@ function codesOf(OutreachMessageData $message, array $suppressed = [], ?Outreach
 /** @param list<string> $suppressed */
 function gate(OutreachMessageData $message, array $suppressed = [], ?OutreachGateLimitsData $limits = null): OutreachGateResultData
 {
-    return (new OutreachGateAction())->execute($message, $suppressed, $limits);
+    return (new OutreachGateAction)->execute($message, $suppressed, $limits);
 }
 
 // ---------------------------------------------------------------- baseline
@@ -192,7 +192,7 @@ it('always blocks without a human approval', function (?string $approver): void 
 })->with('missing-approvals');
 
 it('has no limit or option that can switch the approval requirement off', function (): void {
-    $limitProperties = array_keys(get_object_vars(new OutreachGateLimitsData()));
+    $limitProperties = array_keys(get_object_vars(new OutreachGateLimitsData));
 
     expect($limitProperties)->toBe(['maxSubjectChars', 'maxBodyWords', 'maxLinks'])
         ->and(codesOf(perfectMessage(['approvedByUserId' => null]), [], new OutreachGateLimitsData(1000, 1000, 1000)))

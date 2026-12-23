@@ -449,17 +449,17 @@ dataset('reply intent: quoted', [
     ],
     'Gmail Italian header on one line' => [
         "Mi interessa, chiamami.\n\nIl giorno gio 27 nov 2026 alle 10:00 Marco <marco@example.com> ha scritto:\n"
-            ."Non desideri più ricevere le nostre email? Rispondi STOP.",
+            .'Non desideri più ricevere le nostre email? Rispondi STOP.',
         ReplyIntentEnum::INTERESTED,
     ],
     'Gmail Italian header wrapped on two lines' => [
         "Mi interessa, chiamami.\n\nIl giorno gio 27 nov 2026 alle ore 10:00 Marco Rossi <marco.rossi@example.com>\nha scritto:\n"
-            ."Se non vuoi più ricevere nostre email rispondi con unsubscribe",
+            .'Se non vuoi più ricevere nostre email rispondi con unsubscribe',
         ReplyIntentEnum::INTERESTED,
     ],
     'Gmail English header' => [
         "Sounds good\n\nOn Thu, Nov 27, 2026 at 10:00 AM Marco <m@example.com> wrote:\n"
-            ."If you would like to unsubscribe, reply STOP",
+            .'If you would like to unsubscribe, reply STOP',
         ReplyIntentEnum::INTERESTED,
     ],
     'English header wrapped on three lines' => [
@@ -657,17 +657,17 @@ test('stays fast and never throws on pathological or very long input', function 
     $action = app(ClassifyReplyIntentAction::class);
     $input = $makeInput();
     if (! is_string($input)) {
-        throw new \RuntimeException('Dataset must return a string');
+        throw new RuntimeException('Dataset must return a string');
     }
 
     $start = hrtime(true);
     if (! is_int($start)) {
-        throw new \RuntimeException('High-resolution timer returned an unexpected value');
+        throw new RuntimeException('High-resolution timer returned an unexpected value');
     }
     $action->execute($input);
     $end = hrtime(true);
     if (! is_int($end)) {
-        throw new \RuntimeException('High-resolution timer returned an unexpected value');
+        throw new RuntimeException('High-resolution timer returned an unexpected value');
     }
     $elapsedMs = ($end - $start) / 1_000_000;
 
@@ -680,12 +680,12 @@ test('finds an opt-out at the end of a 20 KB message', function (): void {
 
     $start = hrtime(true);
     if (! is_int($start)) {
-        throw new \RuntimeException('High-resolution timer returned an unexpected value');
+        throw new RuntimeException('High-resolution timer returned an unexpected value');
     }
     $intent = app(ClassifyReplyIntentAction::class)->execute($prose."\n\nCancellami dalla lista, grazie.");
     $end = hrtime(true);
     if (! is_int($end)) {
-        throw new \RuntimeException('High-resolution timer returned an unexpected value');
+        throw new RuntimeException('High-resolution timer returned an unexpected value');
     }
     $elapsedMs = ($end - $start) / 1_000_000;
 
@@ -706,12 +706,12 @@ test('does not choke on a message far above the supported size', function (): vo
 
     $start = hrtime(true);
     if (! is_int($start)) {
-        throw new \RuntimeException('High-resolution timer returned an unexpected value');
+        throw new RuntimeException('High-resolution timer returned an unexpected value');
     }
     app(ClassifyReplyIntentAction::class)->execute($huge."\nCancellami");
     $end = hrtime(true);
     if (! is_int($end)) {
-        throw new \RuntimeException('High-resolution timer returned an unexpected value');
+        throw new RuntimeException('High-resolution timer returned an unexpected value');
     }
     $elapsedMs = ($end - $start) / 1_000_000;
 

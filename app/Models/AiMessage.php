@@ -16,11 +16,7 @@ use Modules\Xot\Models\XotBaseModel;
  * A single message (user|assistant|tool|system) within an AiThread.
  *
  * @property int $id
-<<<<<<< .merge_file_xSXRQP
  * @property int|null $ai_thread_id
-=======
- * @property int $ai_thread_id
->>>>>>> .merge_file_j0KI1d
  * @property string|null $user_id
  * @property AiMessageRoleEnum $role
  * @property string|null $content
@@ -29,15 +25,9 @@ use Modules\Xot\Models\XotBaseModel;
  * @property-read AiThread|null $thread
  * @property-read ProfileContract|null $updater
  *
-<<<<<<< .merge_file_xSXRQP
  * @method static Builder<static>|AiMessage newModelQuery()
  * @method static Builder<static>|AiMessage newQuery()
  * @method static Builder<static>|AiMessage query()
-=======
- * @method static Builder<static> newModelQuery()
- * @method static Builder<static> newQuery()
- * @method static Builder<static> query()
->>>>>>> .merge_file_j0KI1d
  */
 class AiMessage extends XotBaseModel
 {

@@ -18,7 +18,6 @@ class AiProspectResource extends XotBaseResource
 {
     protected static ?string $model = AiProspect::class;
 
-
     /** @return array<class-string<Widget>> */
     public static function getHeaderWidgets(): array
     {

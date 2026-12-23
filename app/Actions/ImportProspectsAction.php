@@ -58,7 +58,7 @@ class ImportProspectsAction
 
             $now = Carbon::now();
 
-            $prospect = $existing === null ? new AiProspect() : $existing;
+            $prospect = $existing === null ? new AiProspect : $existing;
 
             if ($existing === null) {
                 $prospect->fill([

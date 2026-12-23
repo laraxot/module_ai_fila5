@@ -136,7 +136,7 @@ describe('AdvanceDealStageAction', function (): void {
         bool $byHuman,
         string $expected,
     ): void {
-        $action = new AdvanceDealStageAction();
+        $action = new AdvanceDealStageAction;
         $reason = $to === DealStageEnum::LOST ? 'no_budget' : null;
 
         if ($expected === '=') {
@@ -162,7 +162,7 @@ describe('AdvanceDealStageAction', function (): void {
         bool $byHuman,
         ?string $reason,
     ): void {
-        expect(fn () => (new AdvanceDealStageAction())->execute($from, DealStageEnum::LOST, $byHuman, $reason))
+        expect(fn () => (new AdvanceDealStageAction)->execute($from, DealStageEnum::LOST, $byHuman, $reason))
             ->toThrow(fn (InvalidArgumentException $e) => expect($e->getMessage())->toBe('deal_stage_lost_reason_required'));
     })->with(function (): Generator {
         foreach (DealStageEnum::cases() as $from) {
@@ -179,18 +179,18 @@ describe('AdvanceDealStageAction', function (): void {
     });
 
     test('accepts any non-blank lost reason and returns lost', function (): void {
-        expect((new AdvanceDealStageAction())->execute(DealStageEnum::PROPOSAL, DealStageEnum::LOST, false, 'went_with_competitor'))
+        expect((new AdvanceDealStageAction)->execute(DealStageEnum::PROPOSAL, DealStageEnum::LOST, false, 'went_with_competitor'))
             ->toBe(DealStageEnum::LOST);
     });
 
     test('ignores the lost reason when the target is not lost', function (): void {
-        expect((new AdvanceDealStageAction())->execute(DealStageEnum::LEAD, DealStageEnum::CONTACTED, false, 'ignored'))
+        expect((new AdvanceDealStageAction)->execute(DealStageEnum::LEAD, DealStageEnum::CONTACTED, false, 'ignored'))
             ->toBe(DealStageEnum::CONTACTED);
     });
 
     test('same stage is a no-op even for terminal stages and without a reason', function (DealStageEnum $stage): void {
         foreach ([true, false] as $byHuman) {
-            expect((new AdvanceDealStageAction())->execute($stage, $stage, $byHuman))->toBe($stage);
+            expect((new AdvanceDealStageAction)->execute($stage, $stage, $byHuman))->toBe($stage);
         }
     })->with(function (): Generator {
         foreach (DealStageEnum::cases() as $stage) {
@@ -199,7 +199,7 @@ describe('AdvanceDealStageAction', function (): void {
     });
 
     test('win-back lost -> contacted is allowed only for a human', function (): void {
-        $action = new AdvanceDealStageAction();
+        $action = new AdvanceDealStageAction;
 
         expect($action->execute(DealStageEnum::LOST, DealStageEnum::CONTACTED, true))->toBe(DealStageEnum::CONTACTED)
             ->and(fn () => $action->execute(DealStageEnum::LOST, DealStageEnum::CONTACTED, false))
@@ -207,7 +207,7 @@ describe('AdvanceDealStageAction', function (): void {
     });
 
     test('win-back is the only exit from a terminal stage, even for a human', function (DealStageEnum $from, DealStageEnum $to): void {
-        expect(fn () => (new AdvanceDealStageAction())->execute($from, $to, true, 'reason'))
+        expect(fn () => (new AdvanceDealStageAction)->execute($from, $to, true, 'reason'))
             ->toThrow(fn (InvalidArgumentException $e) => expect($e->getMessage())->toBe('deal_stage_terminal'));
     })->with([
         'won -> contacted' => [DealStageEnum::WON, DealStageEnum::CONTACTED],
@@ -220,7 +220,7 @@ describe('AdvanceDealStageAction', function (): void {
 
     test('error messages are exactly the stable code, with no extra text', function (): void {
         try {
-            (new AdvanceDealStageAction())->execute(DealStageEnum::WON, DealStageEnum::LEAD, true);
+            (new AdvanceDealStageAction)->execute(DealStageEnum::WON, DealStageEnum::LEAD, true);
             $this->fail('expected InvalidArgumentException');
         } catch (InvalidArgumentException $e) {
             expect($e->getMessage())->toBe('deal_stage_terminal');

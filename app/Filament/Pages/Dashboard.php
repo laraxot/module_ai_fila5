@@ -6,18 +6,6 @@ namespace Modules\AI\Filament\Pages;
 
 use Modules\Xot\Filament\Pages\XotBaseDashboard;
 
-<<<<<<< .merge_file_HHSRSI
-class Dashboard extends XotBasePage
-{
-    protected string $view = 'ai::filament.pages.dashboard';
-
-    /** In cima al menu, senza gruppo (il gruppo dedotto dal nome era una chiave vuota: ".navigation"). */
-    public static function getNavigationGroup(): \UnitEnum|string|null
-    {
-        return null;
-    }
-}
-=======
 /**
  * Dashboard del pannello AI (Filament `ai/admin`).
  *
@@ -28,4 +16,3 @@ class Dashboard extends XotBasePage
  * @see Modules/AI/docs/manuals/manuale-utente.md
  */
 class Dashboard extends XotBaseDashboard {}
->>>>>>> .merge_file_3u3lID

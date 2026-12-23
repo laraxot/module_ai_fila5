@@ -21,7 +21,7 @@ final class ApplyProspectSuppressionAction
     }
 
     /**
-     * @param list<string> $suppressedEmails lowercased emails
+     * @param  list<string>  $suppressedEmails  lowercased emails
      */
     public function isSuppressed(ProspectLeadData $lead, array $suppressedEmails = []): bool
     {
@@ -40,8 +40,8 @@ final class ApplyProspectSuppressionAction
     }
 
     /**
-     * @param list<ProspectLeadData> $leads
-     * @param list<string> $suppressedEmails
+     * @param  list<ProspectLeadData>  $leads
+     * @param  list<string>  $suppressedEmails
      * @return list<ProspectLeadData>
      */
     public function filter(array $leads, array $suppressedEmails = []): array

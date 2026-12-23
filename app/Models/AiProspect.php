@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\AI\Enums\AiProspectStatusEnum;
@@ -65,8 +66,7 @@ use Modules\Xot\Models\XotBaseModel;
  * @property Carbon|null $last_contact_attempt_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- *
- * @property-read \Illuminate\Database\Eloquent\Collection<int, AiProspectActivity> $activities
+ * @property-read Collection<int, AiProspectActivity> $activities
  *
  * @method static Builder<static> newModelQuery()
  * @method static Builder<static> newQuery()
@@ -148,7 +148,6 @@ class AiProspect extends XotBaseModel
 
     /**
      * @param  Builder<static>  $query
-     * @param  string  $workspaceId
      * @return Builder<static>
      *
      * @see app/Actions/Prospect/BuildProspectBriefAction.php — filtra i prospect del workspace per generare il brief

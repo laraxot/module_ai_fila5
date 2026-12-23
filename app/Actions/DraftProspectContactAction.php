@@ -43,7 +43,7 @@ class DraftProspectContactAction
 
         $body = $this->buildDraftBody($prospect, $latestSignal);
 
-        $draft = new AiProspectDraft();
+        $draft = new AiProspectDraft;
         $draft->fill([
             'ai_prospect_id' => $prospect->getKey(),
             'subject' => $subject,

@@ -82,7 +82,7 @@ final class OutreachGateAction
         array $suppressedEmails = [],
         ?OutreachGateLimitsData $limits = null,
     ): OutreachGateResultData {
-        $limits ??= new OutreachGateLimitsData();
+        $limits ??= new OutreachGateLimitsData;
         // Bytes UTF-8 invalidi farebbero lanciare Safe\preg_*: li rendiamo '?' e si valuta comunque il resto.
         $subject = mb_scrub($message->subject);
         $body = mb_scrub($message->body);

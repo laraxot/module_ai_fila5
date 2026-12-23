@@ -60,7 +60,7 @@ test('_marks_the_proposal_failed_when_no_handler_is_registered_for_its_type', fu
 })->group('AI-CONFIRM-INV-3');
 
 test('_stores_the_handler_error_instead_of_throwing_it', function (): void {
-    $registry = (new AiActionHandlerRegistry)->register(confirmHandler('boom', new \RuntimeException('dominio non disponibile')));
+    $registry = (new AiActionHandlerRegistry)->register(confirmHandler('boom', new RuntimeException('dominio non disponibile')));
 
     $proposal = (new ConfirmAiActionProposalAction($registry))->execute(confirmableProposal('boom'), 'user-1');
 
@@ -69,7 +69,7 @@ test('_stores_the_handler_error_instead_of_throwing_it', function (): void {
 })->group('AI-CONFIRM-INV-3', 'AI-CONFIRM-INV-4');
 
 /**
- * @see \Modules\AI\Actions\ConfirmAiActionProposalAction::execute() — una proposta non PENDING non deve invocare l'handler
+ * @see ConfirmAiActionProposalAction::execute() — una proposta non PENDING non deve invocare l'handler
  */
 test('_rejects_confirm_when_proposal_is_not_pending_to_prevent_replay', function (): void {
     $handler = confirmHandler('noop');

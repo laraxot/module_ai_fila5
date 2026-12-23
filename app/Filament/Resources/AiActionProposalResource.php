@@ -19,7 +19,6 @@ class AiActionProposalResource extends XotBaseResource
 {
     protected static ?string $model = AiActionProposal::class;
 
-
     /** "Proposte dell'AI", non "Proposte Dell'AI": in italiano i titoli non vanno in maiuscolo parola per parola. */
     protected static bool $hasTitleCaseModelLabel = false;
 

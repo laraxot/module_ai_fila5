@@ -3,13 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
-<<<<<<< .merge_file_QQQb6S
 use Modules\AI\Models\AiThread;
 use Modules\AI\Tests\TestCase;
-=======
-use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
->>>>>>> .merge_file_BUY6Px
 
 uses(TestCase::class);
 
@@ -42,18 +38,12 @@ it('stores user ids as strings, not integers', function (): void {
     $schema = Schema::connection((new AiThread)->getConnectionName());
     $numeric = [];
     foreach ($columns as [$table, $column]) {
-<<<<<<< .merge_file_QQQb6S
-        expect($schema->hasColumn($table, $column))->toBeTrue("La colonna {$table}.{$column} non esiste");
-
-        if (! in_array($schema->getColumnType($table, $column), ['string', 'varchar', 'text'], true)) {
-=======
         Assert::assertTrue(
-            Schema::hasColumn($table, $column),
+            $schema->hasColumn($table, $column),
             "La colonna {$table}.{$column} non esiste",
         );
 
-        if (! in_array(Schema::getColumnType($table, $column), $stringTypes, true)) {
->>>>>>> .merge_file_BUY6Px
+        if (! in_array($schema->getColumnType($table, $column), $stringTypes, true)) {
             $numeric[] = $table.'.'.$column;
         }
     }

@@ -6,6 +6,7 @@ namespace Modules\AI\Tests\Unit\Actions\Prospect;
 
 use Modules\AI\Actions\ImportProspectsAction;
 use Modules\AI\Models\AiProspect;
+use Modules\AI\Models\AiSuppression;
 use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -56,7 +57,7 @@ describe('Import Prospects Action', function (): void {
         ]);
         $prospect->save();
 
-        \Modules\AI\Models\AiSuppression::query()->create([
+        AiSuppression::query()->create([
             'public_id' => hash('sha256', 'blocked.com'),
             'workspace_id' => 'workspace_1',
             'email_hash' => hash('sha256', 'info@blocked.com'),

@@ -39,7 +39,7 @@ class SuppressProspectAction
         Assert::notEmpty($workspaceId);
         Assert::notEmpty($publicId);
 
-        $suppression = new AiSuppression();
+        $suppression = new AiSuppression;
         $suppression->fill([
             'public_id' => $publicId,
             'workspace_id' => $workspaceId,

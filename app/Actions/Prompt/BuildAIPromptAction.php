@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prompt;
 
-use Modules\AI\Prompts\TicketPromptTemplates;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
@@ -36,20 +35,8 @@ final class BuildAIPromptAction
 
         // I testi dei prompt vivono in una sola Action per tipo: qui si sceglie solo quale.
         return match ($type) {
-<<<<<<< .merge_file_2bXZyz
-            'classification' => TicketPromptTemplates::classification(
-                $title,
-                $description,
-            ),
-            'solutions' => TicketPromptTemplates::solutions(
-                $title,
-                $description,
-                $category,
-            ),
-=======
             'classification' => app(BuildTicketClassificationPromptAction::class)->execute($title, $description),
             'solutions' => app(BuildTicketSolutionsPromptAction::class)->execute($title, $description, $category),
->>>>>>> .merge_file_JSkka1
             default => throw new \InvalidArgumentException("Unsupported AI prompt type: {$type}"),
         };
     }

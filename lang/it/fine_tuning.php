@@ -22,9 +22,6 @@ return [
     'error_title' => 'Errore!',
     'error_body' => 'Si è verificato un errore durante l\'avvio del fine-tuning.',
     'action_label' => 'Avvia Fine-Tuning',
-<<<<<<< .merge_file_BsIIFl
-    'navigation' => ['group' => 'Strumenti AI'],
-=======
     'navigation' => [
         'group' => 'Assistente AI',
         'icon' => 'heroicon-o-cog',
@@ -54,5 +51,4 @@ return [
             'label' => 'datasetFile',
         ],
     ],
->>>>>>> .merge_file_acdph9
 ];

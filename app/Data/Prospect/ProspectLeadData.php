@@ -17,8 +17,8 @@ use function Safe\preg_match;
 final readonly class ProspectLeadData
 {
     /**
-     * @param list<string> $signalKeys
-     * @param array<string, mixed> $meta
+     * @param  list<string>  $signalKeys
+     * @param  array<string, mixed>  $meta
      */
     public function __construct(
         public string $name,
@@ -107,6 +107,7 @@ final readonly class ProspectLeadData
             'do_not_contact' => $this->doNotContact,
         ];
     }
+
     private static function stringValue(mixed $value): ?string
     {
         return is_scalar($value) ? (string) $value : null;

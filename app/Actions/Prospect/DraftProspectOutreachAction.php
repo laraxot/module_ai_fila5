@@ -7,6 +7,7 @@ namespace Modules\AI\Actions\Prospect;
 use InvalidArgumentException;
 use Modules\AI\Data\Prospect\ProspectLeadData;
 use Spatie\QueueableAction\QueueableAction;
+
 use function Safe\preg_match_all;
 
 /**
@@ -26,8 +27,8 @@ final class DraftProspectOutreachAction
     ) {}
 
     /**
-     * @param array{name?: string, company?: string, address?: string, offer?: string} $sender
-     * @param list<string> $suppressedEmails
+     * @param  array{name?: string, company?: string, address?: string, offer?: string}  $sender
+     * @param  list<string>  $suppressedEmails
      * @return array{
      *   to: string|null,
      *   subject: string,

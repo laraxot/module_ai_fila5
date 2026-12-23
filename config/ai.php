@@ -70,7 +70,6 @@ return [
     'logging' => config('services.openai.logging', true),
 
     /*
-<<<<<<< .merge_file_RfUIJ0
     |--------------------------------------------------------------------------
     | Provider per le risposte strutturate (RequestStructuredChatAction)
     |--------------------------------------------------------------------------
@@ -127,7 +126,9 @@ return [
         'languages' => array_values(array_filter(array_map('trim', explode(',', is_string(config('services.ai.grounding_languages')) ? config('services.ai.grounding_languages') : 'it,en')))),
         // Wikimedia vuole nome/versione e un contatto: "Predict/1.0 (https://tuosito.it; email@tuosito.it)"
         'user_agent' => config('services.ai.grounding_user_agent'),
-=======
+    ],
+
+    /*
      |--------------------------------------------------------------------------
      | Assistant (base di conoscenza + passaggio a una persona)
      |--------------------------------------------------------------------------
@@ -215,7 +216,6 @@ return [
             'send_permitted' => false,
             'daily_cap_hint' => 50,
         ],
->>>>>>> .merge_file_NEAlf8
     ],
 
 ];

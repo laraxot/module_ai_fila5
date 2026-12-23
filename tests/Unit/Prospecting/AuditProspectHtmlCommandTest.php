@@ -6,12 +6,13 @@ namespace Modules\AI\Tests\Unit\Prospecting;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
+use Modules\AI\Console\Commands\AuditProspectHtmlCommand;
 use Modules\AI\Tests\TestCase;
 
 uses(TestCase::class);
 
 /**
- * @see \Modules\AI\Console\Commands\AuditProspectHtmlCommand::handle() — l'output JSON è il contratto dell'audit offline
+ * @see AuditProspectHtmlCommand::handle() — l'output JSON è il contratto dell'audit offline
  */
 test('offline HTML audit emits evidence and never touches the network', function (): void {
     Http::fake();

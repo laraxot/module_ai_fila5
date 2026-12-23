@@ -13,7 +13,7 @@ final class NormalizeProspectImportAction
     use QueueableAction;
 
     /**
-     * @param list<array<string, mixed>> $rows
+     * @param  list<array<string, mixed>>  $rows
      * @return list<ProspectLeadData>
      */
     public function execute(array $rows, ?string $defaultSourceUrl = null): array

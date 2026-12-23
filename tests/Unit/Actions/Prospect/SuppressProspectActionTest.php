@@ -25,7 +25,7 @@ describe('SuppressProspectAction', function (): void {
         ]);
         $prospect->save();
 
-        $action = new SuppressProspectAction();
+        $action = new SuppressProspectAction;
         $suppression = $action->execute('ws_test', 'prospect_supp1', AiSuppressionReasonEnum::DO_NOT_CONTACT);
 
         $prospect->refresh();
@@ -45,7 +45,7 @@ describe('SuppressProspectAction', function (): void {
         ]);
         $prospect->save();
 
-        $action = new SuppressProspectAction();
+        $action = new SuppressProspectAction;
         $action->execute('ws_test', 'prospect_supp2', AiSuppressionReasonEnum::DO_NOT_CONTACT);
 
         $prospect->refresh();

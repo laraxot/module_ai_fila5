@@ -11,8 +11,6 @@ return [
     ],
     'title' => 'Settings',
     'fields' => [
-<<<<<<< .merge_file_z3EE9n
-=======
         'free_models_only' => [
             'label' => 'Free models only',
             'placeholder' => '',
@@ -76,7 +74,6 @@ return [
             'tooltip' => '',
             'description' => '',
         ],
->>>>>>> .merge_file_ucdXCw
         'chat_model' => [
             'label' => 'Chat model',
             'placeholder' => 'gpt-4o-mini',

@@ -38,7 +38,7 @@ class ComputeProspectSignalsAction
         $score = $this->intOrNull($sourceData['score'] ?? null) ?? 0;
         $breakdown = $this->arrayOrEmpty($sourceData['breakdown'] ?? null);
 
-        $signal = new AiProspectSignal();
+        $signal = new AiProspectSignal;
         $signal->fill([
             'ai_prospect_id' => $prospect->getKey(),
             'source' => $source,

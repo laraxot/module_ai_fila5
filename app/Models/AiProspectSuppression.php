@@ -14,6 +14,7 @@ use Modules\Xot\Models\XotBaseModel;
  * @property string $workspace
  * @property string $fingerprint
  * @property string $reason
+ *
  * @method static Builder<static> query()
  */
 class AiProspectSuppression extends XotBaseModel

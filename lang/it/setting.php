@@ -11,12 +11,6 @@ return [
     ],
     'title' => 'Impostazioni',
     'fields' => [
-<<<<<<< .merge_file_k7Ov4Q
-        'chat_model' => [
-            'label' => 'Modello chat',
-            'placeholder' => 'gpt-4o-mini',
-            'helper_text' => 'Nome del modello accettato dall\'endpoint qui sotto (es. gpt-4o-mini su OpenAI, openai/gpt-oss-120b su Groq). Usato da classificazione ticket, suggerimenti e compressione del contesto.',
-=======
         'free_models_only' => [
             'label' => 'Solo modelli gratuiti',
             'placeholder' => '',
@@ -91,16 +85,10 @@ return [
             'label' => 'Temperatura delle previsioni',
             'placeholder' => '0.7',
             'helper_text' => 'Casualità delle previsioni: da 0 (deterministico) a 2.',
->>>>>>> .merge_file_sz6sSR
             'tooltip' => '',
             'description' => '',
         ],
         'chat_temperature' => [
-<<<<<<< .merge_file_k7Ov4Q
-            'label' => 'Temperatura',
-            'placeholder' => '0.3',
-            'helper_text' => 'Da 0 (risposte stabili) a 2 (più varie). Per risposte JSON conviene restare bassi.',
-=======
             'label' => 'Temperatura delle bozze',
             'placeholder' => '0.6',
             'helper_text' => 'Casualità delle bozze di previsione: da 0 (deterministico) a 2.',
@@ -111,7 +99,6 @@ return [
             'label' => 'Token massimi per previsione',
             'placeholder' => '1500',
             'helper_text' => 'Lunghezza massima della risposta generata per le previsioni.',
->>>>>>> .merge_file_sz6sSR
             'tooltip' => '',
             'description' => '',
         ],

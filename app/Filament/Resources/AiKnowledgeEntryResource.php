@@ -18,7 +18,6 @@ class AiKnowledgeEntryResource extends XotBaseResource
 {
     protected static ?string $model = AiKnowledgeEntry::class;
 
-
     /**
      * @return array<class-string<Widget>>
      */

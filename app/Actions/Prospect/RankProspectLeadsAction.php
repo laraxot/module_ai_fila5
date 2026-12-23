@@ -18,8 +18,8 @@ final class RankProspectLeadsAction
     ) {}
 
     /**
-     * @param list<ProspectLeadData> $leads
-     * @param list<string> $suppressedEmails
+     * @param  list<ProspectLeadData>  $leads
+     * @param  list<string>  $suppressedEmails
      * @return list<ProspectLeadData>
      */
     public function execute(array $leads, bool $auditWebsites = true, array $suppressedEmails = []): array

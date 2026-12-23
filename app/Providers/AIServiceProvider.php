@@ -8,15 +8,12 @@ namespace Modules\AI\Providers;
 use Modules\AI\Actions\Prospecting\Network\CurlHttpTransport;
 use Modules\AI\Actions\Prospecting\Network\DnsHostResolver;
 use Modules\AI\Adapters\AiActionHandlerRegistry;
-<<<<<<< .merge_file_cDnHeG
-use Modules\AI\Adapters\Handlers\McpToolProposalHandler;
-=======
 use Modules\AI\Adapters\AssistantHandoffHandler;
+use Modules\AI\Adapters\Handlers\McpToolProposalHandler;
 use Modules\AI\Contracts\HostResolverContract;
 use Modules\AI\Contracts\HttpTransportContract;
 use Modules\AI\Models\AiAgentMessage;
 use Modules\AI\Models\AiAgentRun;
->>>>>>> .merge_file_RGgs0B
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use NeuronAI\Chat\History\EloquentMessageStore;
 use NeuronAI\Chat\History\MessageStoreInterface;
@@ -27,23 +24,14 @@ class AIServiceProvider extends XotBaseServiceProvider
 {
     public string $name = 'AI'; // lower del nome
 
-<<<<<<< .merge_file_cDnHeG
     // Senza, module_dir restava la cartella di Xot: il modulo cercava comandi e migrazioni di Xot col proprio
     // namespace (classi inesistenti, migrazioni caricate due volte). Audit di rilascio 17/11/2026.
-=======
-    // Senza, vale la cartella della classe base (Xot): i comandi di questo modulo non verrebbero scoperti.
-    // `$module_ns` resta fuori di proposito: caricherebbe `routes/api.php`, che punta a un controller inesistente.
->>>>>>> .merge_file_RGgs0B
     protected string $module_dir = __DIR__;
 
     public function register(): void
     {
         parent::register();
 
-<<<<<<< .merge_file_cDnHeG
-        // L'agente in chat propone i tool MCP che cambiano dati: dopo la conferma li esegue questo handler
-        $this->app->singleton(AiActionHandlerRegistry::class, static fn (): AiActionHandlerRegistry => (new AiActionHandlerRegistry)->register(new McpToolProposalHandler));
-=======
         // Rete del prospecting: DNS e trasporto separati dalla policy, cosi' i test girano senza rete.
         $this->app->bind(HostResolverContract::class, DnsHostResolver::class);
         $this->app->bind(HttpTransportContract::class, CurlHttpTransport::class);
@@ -58,8 +46,8 @@ class AIServiceProvider extends XotBaseServiceProvider
         $this->app->singleton(
             AiActionHandlerRegistry::class,
             static fn (): AiActionHandlerRegistry => (new AiActionHandlerRegistry)
-                ->register(new AssistantHandoffHandler),
+                ->register(new AssistantHandoffHandler)
+                ->register(new McpToolProposalHandler),
         );
->>>>>>> .merge_file_RGgs0B
     }
 }
