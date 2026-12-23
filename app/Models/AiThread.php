@@ -17,6 +17,7 @@ use Modules\Xot\Models\XotBaseModel;
  * @property int $id
  * @property string $public_id
  * @property string|null $created_by_user_id
+<<<<<<< .merge_file_A9QZq7
  * @property string|null $panel_id
  * @property Carbon|null $last_message_at
  * @property array<string, mixed>|null $meta
@@ -24,6 +25,15 @@ use Modules\Xot\Models\XotBaseModel;
  * @property-read Collection<int, AiMessage> $messages
  * @property-read Collection<int, AiActionProposal> $proposals
  * @property-read Collection<int, AiToolLog> $toolLogs
+=======
+ * @property string $panel_id
+ * @property Carbon|null $last_message_at
+ * @property array<string, mixed>|null $meta
+ * @property-read ProfileContract|null $creator
+ * @property-read EloquentCollection<int, AiMessage> $messages
+ * @property-read EloquentCollection<int, AiActionProposal> $proposals
+ * @property-read EloquentCollection<int, AiToolLog> $toolLogs
+>>>>>>> .merge_file_yMyEI0
  *
  * @method static Builder<static> query()
  */

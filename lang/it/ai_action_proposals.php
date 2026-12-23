@@ -3,10 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'navigation' => [
-        'group' => 'Assistente AI',
-        'label' => 'Proposte di azione AI',
-    ],
     'fields' => [
         'id' => [
             'label' => 'N.',

@@ -33,10 +33,21 @@ final class BuildAIPromptAction
         Assert::string($description, 'Description must be a string');
         Assert::string($category, 'Category must be a string');
 
-        // I testi dei prompt vivono in una sola Action per tipo: qui si sceglie solo quale.
         return match ($type) {
+<<<<<<< .merge_file_cLdGiT
             'classification' => app(BuildTicketClassificationPromptAction::class)->execute($title, $description),
             'solutions' => app(BuildTicketSolutionsPromptAction::class)->execute($title, $description, $category),
+=======
+            'classification' => TicketPromptTemplates::classification(
+                $title,
+                $description,
+            ),
+            'solutions' => TicketPromptTemplates::solutions(
+                $title,
+                $description,
+                $category,
+            ),
+>>>>>>> .merge_file_VdXsGv
             default => throw new \InvalidArgumentException("Unsupported AI prompt type: {$type}"),
         };
     }

@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
+<<<<<<< .merge_file_vXZftB
 use Modules\AI\Models\AiThread;
+=======
+>>>>>>> .merge_file_5zMMTF
 use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -34,8 +37,6 @@ it('stores user ids as strings, not integers', function (): void {
     ];
     $stringTypes = ['string', 'varchar', 'char', 'uuid', 'text'];
 
-    // le tabelle AI stanno sulla connessione dei modelli del modulo, non per forza quella predefinita
-    $schema = Schema::connection((new AiThread)->getConnectionName());
     $numeric = [];
     foreach ($columns as [$table, $column]) {
         Assert::assertTrue(
@@ -43,7 +44,11 @@ it('stores user ids as strings, not integers', function (): void {
             "La colonna {$table}.{$column} non esiste",
         );
 
+<<<<<<< .merge_file_vXZftB
         if (! in_array($schema->getColumnType($table, $column), $stringTypes, true)) {
+=======
+        if (! in_array(Schema::getColumnType($table, $column), $stringTypes, true)) {
+>>>>>>> .merge_file_5zMMTF
             $numeric[] = $table.'.'.$column;
         }
     }

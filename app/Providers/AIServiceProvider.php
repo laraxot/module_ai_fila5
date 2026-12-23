@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\AI\Providers;
 
-// ---- bases --
 use Modules\AI\Actions\Prospecting\Network\CurlHttpTransport;
 use Modules\AI\Actions\Prospecting\Network\DnsHostResolver;
+use NeuronAI\Chat\History\EloquentMessageStore;
+use NeuronAI\Chat\History\MessageStoreInterface;
+use NeuronAI\Workflow\Persistence\EloquentPersistence;
+use NeuronAI\Workflow\Persistence\PersistenceInterface;
 use Modules\AI\Adapters\AiActionHandlerRegistry;
 use Modules\AI\Adapters\AssistantHandoffHandler;
 use Modules\AI\Adapters\Handlers\McpToolProposalHandler;
@@ -15,10 +18,6 @@ use Modules\AI\Contracts\HttpTransportContract;
 use Modules\AI\Models\AiAgentMessage;
 use Modules\AI\Models\AiAgentRun;
 use Modules\Xot\Providers\XotBaseServiceProvider;
-use NeuronAI\Chat\History\EloquentMessageStore;
-use NeuronAI\Chat\History\MessageStoreInterface;
-use NeuronAI\Workflow\Persistence\EloquentPersistence;
-use NeuronAI\Workflow\Persistence\PersistenceInterface;
 
 class AIServiceProvider extends XotBaseServiceProvider
 {
