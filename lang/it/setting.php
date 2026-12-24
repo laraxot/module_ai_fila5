@@ -140,5 +140,14 @@ return [
             'icon' => 'heroicon-o-arrow-left-on-rectangle',
             'tooltip' => 'Esci',
         ],
+        'add' => [
+            'label' => 'add',
+        ],
+        'delete' => [
+            'label' => 'delete',
+        ],
+        'reorder' => [
+            'label' => 'reorder',
+        ],
     ],
 ];

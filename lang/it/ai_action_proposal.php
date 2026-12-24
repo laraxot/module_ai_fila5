@@ -53,16 +53,38 @@ return [
         ],
     ],
     'actions' => [
-        'confirm' => ['label' => 'Conferma'],
-        'cancel' => ['label' => 'Annulla'],
-        'create' => ['label' => 'Nuovo'],
-        'applyTableColumnManager' => ['label' => 'Applica colonne'],
-        'openColumnManager' => ['label' => 'Scegli colonne'],
-        'resetColumnManager' => ['label' => 'Ripristina colonne'],
-        'createAnother' => ['label' => 'Crea ancora'],
-        'back' => ['label' => 'Indietro'],
-        'profile' => ['label' => 'Profilo'],
-        'logout' => ['label' => 'Esci'],
-        'reorderRecords' => ['label' => 'Riordina'],
+        'confirm' => [
+            'label' => 'Conferma',
+        ],
+        'cancel' => [
+            'label' => 'Annulla',
+        ],
+        'create' => [
+            'label' => 'Nuovo',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Scegli colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Ripristina colonne',
+        ],
+        'createAnother' => [
+            'label' => 'Crea ancora',
+        ],
+        'back' => [
+            'label' => 'Indietro',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
+        'reorderRecords' => [
+            'label' => 'Riordina',
+        ],
     ],
 ];

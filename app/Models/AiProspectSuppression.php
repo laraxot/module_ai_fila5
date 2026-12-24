@@ -10,7 +10,7 @@ use Modules\Xot\Models\XotBaseModel;
 /**
  * Durable do-not-contact tombstone. Re-import must never re-enable a suppressed prospect.
  *
- * @property int $id
+ * @property string $id
  * @property string $workspace
  * @property string $fingerprint
  * @property string $reason
