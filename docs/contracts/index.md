@@ -14,3 +14,7 @@ Indice operativo della cartella owner-local. Il formato e la governance condivis
 - [request-assistant-completion-action.md](request-assistant-completion-action.md)
 - [save-knowledge-entry-action.md](save-knowledge-entry-action.md)
 - [suggest-solutions-action.md](suggest-solutions-action.md)
+
+## Regola di dominio
+
+Prospecting fail-closed, consenso IT, nessun invio automatico. Assistant e Action locali hanno invarianti Pest dedicate.

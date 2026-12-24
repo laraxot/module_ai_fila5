@@ -26,7 +26,7 @@ Il modulo AI fornisce **integrazioni LLM, agenti, base di conoscenza e proposte 
 |---|---|
 | Visione e requisiti | [PRD agnostico](prd.md) |
 | Fasi, priorità e release gate | [Roadmap](roadmap/README.md) |
-| Contratti Actions / invarianti | [Contracts](contracts/INDEX.md) |
+| Contratti Actions / invarianti | [Contracts](contracts/index.md) |
 | Decisioni architetturali | [ADR index](adr/index.md) |
 | Agenti, protocollo e permessi tool | [AG-UI/Neuron agents](agents.md) |
 | MCP | [MCP](mcp.md) |

@@ -30,7 +30,7 @@ Ogni invariante ha un ID `AI-<OPERAZIONE>-INV-<N>` e, se esiste un test, un grou
 contiene `@see docs/contracts/<file>.md` e `@contract docs/contracts/<file>.md` (lo controlla
 `Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php`). Chi cambia il comportamento aggiorna il contratto nello stesso commit.
 
-`INDEX.md` e `index.md` sono i registri operativi previsti da `Modules/Xot/docs/adr/0012-behavioral-contract-governance.md`; questo README
+`index.md` è il registro operativo previsto da `Modules/Xot/docs/adr/0012-behavioral-contract-governance.md`; questo README
 resta l'indice richiesto dai test di pacchetto.
 
 ## Contratti
