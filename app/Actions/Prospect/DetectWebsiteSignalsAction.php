@@ -6,6 +6,7 @@ namespace Modules\AI\Actions\Prospect;
 
 use Modules\AI\Data\Prospect\WebsiteAuditResultData;
 use Modules\AI\Data\Prospect\WebsiteSignalData;
+use Safe\preg_match_all;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
@@ -324,7 +325,7 @@ final class DetectWebsiteSignalsAction
             $page,
             $blocks
         );
-        /** @see \Safe\preg_match_all() returns an int and throws on failure. */
+        /** @see preg_match_all() returns an int and throws on failure. */
         if ($result < 1) {
             return [];
         }

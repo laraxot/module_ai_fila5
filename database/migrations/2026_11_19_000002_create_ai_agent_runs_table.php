@@ -11,6 +11,9 @@ return new class extends XotBaseMigration
      * Run degli agenti in pausa (EloquentPersistence di neuron-ai): un'azione che chiede approvazione
      * ferma il run, la decisione lo riprende in una richiesta successiva.
      * partition/key: fino a 510 caratteri esadecimali, in ascii perche' l'indice unico stia nei limiti di MySQL.
+     * Charset e collation solo su MySQL/MariaDB: SQLite non conosce `ascii_bin` e la migrazione falliva.
+     *
+     * @see Modules/AI/docs/agents.md
      */
     public function up(): void
     {

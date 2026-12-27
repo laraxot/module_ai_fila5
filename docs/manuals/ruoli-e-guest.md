@@ -13,7 +13,7 @@ utente non loggato; ogni `docs/` massimo 10 sottocartelle e 100 file `.md` ricor
 - `CompanyRoleEnum` (condiviso, dominio ditta): `owner`, `foreman`, `worker` — non sono ruoli Trade.
 
 ## Copertura manuali in questo repo
-Manuali esistenti censiti: indice-audit-2026-12-25.md, manuale-audit-2026-12-25.md, manuale-utente.md, piano-screenshot-audit-2026-12-25.md, user-manual.md.
+Manuali esistenti censiti: manuale-utente.md, user-manual.md.
 - Utente non loggato (guest): superficie pubblica `/it` (tema Four); nessun dato personale,
   nessun ordine. Screenshot reali guest: da catturare su app vera, piano in manuals esistenti.
 - `user`: manuale utente esistente dove presente; funzioni fini da verificare su app.
