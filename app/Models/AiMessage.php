@@ -21,6 +21,8 @@ use Modules\Xot\Models\XotBaseModel;
  * @property AiMessageRoleEnum $role
  * @property string|null $content
  * @property array<string, mixed>|null $payload
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read ProfileContract|null $creator
  * @property-read AiThread|null $thread
  * @property-read ProfileContract|null $updater
