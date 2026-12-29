@@ -15,7 +15,7 @@ related:
 
 # CancelAiActionProposalAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/CancelAiActionProposalAction.php`. Una persona rifiuta ciò che l'AI proponeva: la proposta passa a
 `cancelled` e non viene eseguita ([ADR](../adr/0001-ai-proposes-human-confirms.md)). Chiamante di produzione: la tabella delle
 proposte (`Filament/Resources/AiActionProposalResource/Tables/AiActionProposalsTable.php`).

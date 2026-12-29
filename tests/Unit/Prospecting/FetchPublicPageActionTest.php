@@ -25,7 +25,9 @@ function ssrfFakeResolver(array $map): HostResolverContract
         public array $calls = [];
 
         /** @param array<string, list<string>> $map */
-        public function __construct(private readonly array $map) {}
+        public function __construct(private readonly array $map)
+        {
+        }
 
         public function resolve(string $host): array
         {
@@ -48,7 +50,9 @@ function ssrfFakeTransport(array $responses): HttpTransportContract
         public array $calls = [];
 
         /** @param list<array{status: int, headers: array<string, string>, body: string, seconds: float}> $responses */
-        public function __construct(private array $responses) {}
+        public function __construct(private array $responses)
+        {
+        }
 
         public function get(string $url, string $host, int $port, string $ip, int $maxBytes, int $timeout, string $userAgent): array
         {

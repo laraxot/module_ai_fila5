@@ -37,7 +37,8 @@ final class RunMcpAgentTurnAction
         private readonly RequestToolCompletionAction $completion,
         private readonly InvokeMcpToolAction $invoke,
         private readonly CreateAiActionProposalAction $propose,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  list<class-string<Tool>>  $tools

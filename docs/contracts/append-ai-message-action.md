@@ -14,7 +14,7 @@ related:
 
 # AppendAiMessageAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/AppendAiMessageAction.php`. Aggiunge un messaggio a una conversazione e ne aggiorna l'ultima attività. Lo usa
 `Actions/Assistant/AnswerQuestionAction` per i messaggi che non passano dal modello (domanda arrivata quando la conversazione è già
 in mano a una persona, risposta di un operatore).

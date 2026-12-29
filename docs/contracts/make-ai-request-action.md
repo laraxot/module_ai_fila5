@@ -15,7 +15,7 @@ related:
 
 # MakeAIRequestAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/MakeAIRequestAction.php`. Esegue la richiesta `chat/completions` verso un endpoint compatibile OpenAI, con
 tentativi e attesa crescente. È l'unico punto da cui `ClassifyTicketAction` e `SuggestSolutionsAction` parlano col provider e
 l'ultima spiaggia di `RequestAssistantCompletionAction`.

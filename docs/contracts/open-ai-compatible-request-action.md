@@ -14,7 +14,7 @@ related:
 
 # OpenAiCompatibleRequestAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/Vision/OpenAiCompatibleRequestAction.php`. Un `POST` JSON verso un fornitore compatibile OpenAI (OpenRouter,
 Groq, server locale) con la chiave del fornitore. Lo usano `RequestAssistantCompletionAction`, `Vision/EditImageAction` e
 `Vision/ExtractStructuredDataFromImagesAction`.

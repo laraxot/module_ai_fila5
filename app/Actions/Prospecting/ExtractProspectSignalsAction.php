@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospecting;
 
 use Modules\AI\Actions\Prospect\DetectWebsiteSignalsAction;
-use Modules\AI\Data\Prospect\WebsiteSignalData;
+use Modules\AI\Datas\Prospect\WebsiteSignalData;
 use Spatie\QueueableAction\QueueableAction;
 
 /** Compatibility adapter over the canonical website-audit DTO.
@@ -17,7 +17,9 @@ final class ExtractProspectSignalsAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly DetectWebsiteSignalsAction $detect) {}
+    public function __construct(private readonly DetectWebsiteSignalsAction $detect)
+    {
+    }
 
     /** @return list<array{code: string, status: string, evidence: string, source_url: string, confidence: float}> */
     public function execute(string $html, string $sourceUrl): array

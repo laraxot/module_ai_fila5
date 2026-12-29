@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\AI\Enums\AiProspectStatusEnum;
@@ -66,7 +66,7 @@ use Modules\Xot\Models\XotBaseModel;
  * @property Carbon|null $last_contact_attempt_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property-read Collection<int, AiProspectActivity> $activities
+ * @property-read EloquentCollection<int, AiProspectActivity> $activities
  *
  * @method static Builder<static> newModelQuery()
  * @method static Builder<static> newQuery()

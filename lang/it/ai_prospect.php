@@ -52,4 +52,13 @@ return [
             'label' => 'Raccolto il',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun cliente potenziale',
+        'empty_description' => 'Non ci sono clienti potenziali da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'status' => [
+            'label' => 'Stato',
+        ],
+    ],
 ];

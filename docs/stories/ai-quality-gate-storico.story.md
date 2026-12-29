@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-28
 title: "Quality gate closure - AI module (PHPMD + Pest + coverage + git)"
 status: done
 type: story

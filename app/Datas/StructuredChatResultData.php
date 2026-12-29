@@ -27,5 +27,6 @@ final class StructuredChatResultData extends Data
         public array $usage = [],
         public ?string $grounding = null,
         public array $evidence = [],
-    ) {}
+    ) {
+    }
 }

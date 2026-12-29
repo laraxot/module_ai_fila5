@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospect;
 
 use InvalidArgumentException;
-use Modules\AI\Data\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\preg_match_all;
@@ -24,7 +24,8 @@ final class DraftProspectOutreachAction
 
     public function __construct(
         private readonly ApplyProspectSuppressionAction $suppression,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array{name?: string, company?: string, address?: string, offer?: string}  $sender

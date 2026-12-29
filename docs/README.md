@@ -13,7 +13,7 @@ issues:
 related:
   - ../README.md
   - ./wiki/index.md
-  - ./github-ops/00-index.md
+  - ./integrazioni/github-ops/00-index.md
 ---
 
 # AI Module — Documentazione canonica
@@ -25,7 +25,7 @@ Il modulo AI fornisce **integrazioni LLM, agenti, base di conoscenza e proposte 
 | Scopo | Documento |
 |---|---|
 | Visione e requisiti | [PRD agnostico](prd.md) |
-| Fasi, priorità e release gate | [Roadmap](roadmap/README.md) |
+| Fasi, priorità e release gate | [Roadmap](bmad/roadmap/README.md) |
 | Contratti Actions / invarianti | [Contracts](contracts/index.md) |
 | Decisioni architetturali | [ADR index](adr/index.md) |
 | Agenti, protocollo e permessi tool | [AG-UI/Neuron agents](agents.md) |
@@ -35,7 +35,7 @@ Il modulo AI fornisce **integrazioni LLM, agenti, base di conoscenza e proposte 
 | Ricerca clienti e fonti | [Closer/Sellbird study](prompts/clients.md) |
 | Motore prospetti implementativo | [Prospecting](prospecting.md) |
 | BMAD story e DoD | [Prospecting epic](bmad/prospecting-story.md) |
-| GitHub issues/views/projects/etc | [GitHub operations](github-ops/00-index.md) |
+| GitHub issues/views/projects/etc | [GitHub operations](integrazioni/github-ops/00-index.md) |
 | Second Brain e QMD | [Wiki index](wiki/index.md) · [local discipline](wiki/concepts/second-brain-local-discipline.md) |
 | Manuale con catture reali archiviate | [Manuale utente](manuals/manuale-utente.md) |
 | Debito operativo | [Next steps](NEXT-STEPS.md) · [Stories](stories/) |

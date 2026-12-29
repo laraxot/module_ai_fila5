@@ -13,5 +13,6 @@ class OutreachGateViolationData extends Data
     public function __construct(
         public OutreachGateViolationEnum $code,
         public array $context = [],
-    ) {}
+    ) {
+    }
 }

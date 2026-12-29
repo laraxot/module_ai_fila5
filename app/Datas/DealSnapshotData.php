@@ -20,5 +20,6 @@ final class DealSnapshotData extends Data
         public int $valueCents,
         public ?CarbonImmutable $closeDate,
         public string $currency = 'EUR',
-    ) {}
+    ) {
+    }
 }

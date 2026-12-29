@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\AI\Data\Prospect;
+namespace Modules\AI\Datas\Prospect;
 
 final readonly class WebsiteAuditResultData
 {
@@ -15,7 +15,8 @@ final readonly class WebsiteAuditResultData
         public ?float $seconds = null,
         public ?string $error = null,
         public ?string $fetchedAt = null,
-    ) {}
+    ) {
+    }
 
     public function totalScore(): int
     {

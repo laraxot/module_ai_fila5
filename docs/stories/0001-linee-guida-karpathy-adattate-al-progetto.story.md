@@ -1,4 +1,6 @@
 ---
+created: 2026-12-16
+updated: 2026-12-28
 title: "Le linee guida Karpathy non si installano: si adattano, con un digest sempre acceso e un canone on-demand"
 status: review
 date: 2026-12-10

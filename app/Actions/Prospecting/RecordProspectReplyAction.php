@@ -28,7 +28,8 @@ final class RecordProspectReplyAction
         private readonly ClassifyProspectReplyAction $classify,
         private readonly MoveProspectStageAction $move,
         private readonly SuppressProspectAction $suppress,
-    ) {}
+    ) {
+    }
 
     public function execute(string $workspace, int $id, ProspectChannelEnum $channel, string $text, ?string $subject = null, ?Carbon $receivedAt = null): AiProspectActivity
     {

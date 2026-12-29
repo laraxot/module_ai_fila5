@@ -40,6 +40,22 @@
         "url": "http://trade.local/ai/admin/ai-knowledge-entries",
         "bytes": 26372,
         "sha256": "29adaf1165f7239357430bc5f7eb568804cad8e80d7995034b43c1f8782ee15a"
+      },
+      "status": "da-ricatturare",
+      "integrity": {
+        "status": "mismatch",
+        "checkedAt": "2026-12-27",
+        "revision": "8295eb65aa00610aa2e8f67fbc33a2c0ea87215d",
+        "expectedBytes": 26372,
+        "observedFiles": [
+          {
+            "path": "assets/ai-knowledge-list.webp",
+            "bytes": 26371,
+            "gitBlob": "eb798e86fddd049bc0c46c291131574c3f9f549c"
+          }
+        ],
+        "sha256Matches": false,
+        "note": "Metadati captured conservati come storico, non riferibili agli asset correnti; nessuna prova utilizzabile."
       }
     },
     {
@@ -71,20 +87,6 @@
       }
     },
     {
-      "name": "ai-proposals-create",
-      "path": "/ai/admin/ai-action-proposals/create",
-      "auth": true,
-      "fullPage": true,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-12-01T11:24:56.393Z",
-        "status": 200,
-        "url": "http://trade.local/ai/admin/ai-action-proposals/create",
-        "bytes": 24542,
-        "sha256": "465191116e73217269c6fab79b3e500e9f8f616e1b134eca0d068e6cec53cd5e"
-      }
-    },
-    {
       "name": "ai-setting",
       "path": "/ai/admin/setting",
       "auth": true,
@@ -96,6 +98,22 @@
         "url": "http://trade.local/ai/admin/setting",
         "bytes": 102998,
         "sha256": "19a80053e2ef50d6cd858372d022493bc2f8af02cd61230f725a283ebdaafda2"
+      },
+      "status": "da-ricatturare",
+      "integrity": {
+        "status": "mismatch",
+        "checkedAt": "2026-12-27",
+        "revision": "8295eb65aa00610aa2e8f67fbc33a2c0ea87215d",
+        "expectedBytes": 102998,
+        "observedFiles": [
+          {
+            "path": "assets/ai-setting.webp",
+            "bytes": 102996,
+            "gitBlob": "7071d4fff0b22c73868b346f2a00beb913c39a3e"
+          }
+        ],
+        "sha256Matches": false,
+        "note": "Metadati captured conservati come storico, non riferibili agli asset correnti; nessuna prova utilizzabile."
       }
     },
     {
@@ -126,5 +144,13 @@
         "sha256": "8cf4d9ce3e95d793c0c2b6e8bde4d60a79e1494d6b804902851edac38e1100da"
       }
     }
-  ]
+  ],
+  "integrityReview": {
+    "date": "2026-12-27",
+    "revision": "8295eb65aa00610aa2e8f67fbc33a2c0ea87215d",
+    "records": 8,
+    "matching": 6,
+    "mismatch": 2,
+    "note": "Confronto byte e SHA-256 effettuato dagli agenti; i record difformi non sono evidenza e richiedono ricattura. I record corrispondenti sono storici, non prova del nuovo HEAD."
+  }
 }

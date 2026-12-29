@@ -10,10 +10,16 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Modules\AI\Adapters\AiActionHandlerRegistry;
+use Modules\AI\Enums\AiActionProposalStatusEnum;
 use Modules\AI\Filament\Actions\AiActionProposalActions;
+use Modules\AI\Models\AiActionProposal;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 /**
  * Proposte dell'AI da confermare: si leggono (anteprima a capo, tipo leggibile) e si
@@ -69,6 +75,33 @@ class AiActionProposalsTable extends XotBaseResourceTable
             'thread.public_id' => TextColumn::make('thread.public_id')
                 ->limit(12)
                 ->toggleable(isToggledHiddenByDefault: true),
+        ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('ai::ai_action_proposals.table.empty_heading'))
+            ->emptyStateDescription(__('ai::ai_action_proposals.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    #[Override]
+    public function getTableFilters(): array
+    {
+        return [
+            'status' => SelectFilter::make('status')
+                ->label(__('ai::ai_action_proposals.filters.status.label'))
+                ->options(AiActionProposalStatusEnum::class)
+                ->multiple(),
+            'type' => SelectFilter::make('type')
+                ->label(__('ai::ai_action_proposals.filters.type.label'))
+                ->options(static fn (): array => AiActionProposal::query()->distinct()->whereNotNull('type')->orderBy('type')->pluck('type', 'type')->toArray())
+                ->multiple(),
         ];
     }
 }

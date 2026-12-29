@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Modules\AI\Actions\Prospect\DetectWebsiteSignalsAction;
 use Modules\AI\Actions\Prospect\WebsiteSignalCatalog;
-use Modules\AI\Data\Prospect\WebsiteSignalData;
+use Modules\AI\Datas\Prospect\WebsiteSignalData;
 use Modules\AI\Tests\TestCase;
 
 uses(TestCase::class);

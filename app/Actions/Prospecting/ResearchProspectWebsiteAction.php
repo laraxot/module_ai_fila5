@@ -6,7 +6,7 @@ namespace Modules\AI\Actions\Prospecting;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
-use Modules\AI\Data\Prospect\WebsiteSignalData;
+use Modules\AI\Datas\Prospect\WebsiteSignalData;
 use Modules\AI\Enums\ProspectStageEnum;
 use Modules\AI\Models\AiProspect;
 use Spatie\QueueableAction\QueueableAction;
@@ -27,7 +27,8 @@ final class ResearchProspectWebsiteAction
         private readonly FetchPublicPageAction $fetch,
         private readonly AuditWebsiteFromHtmlAction $audit,
         private readonly MoveProspectStageAction $move,
-    ) {}
+    ) {
+    }
 
     public function execute(string $workspaceId, int $id): AiProspect
     {

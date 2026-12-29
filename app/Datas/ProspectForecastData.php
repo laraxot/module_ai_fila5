@@ -24,5 +24,6 @@ final readonly class ProspectForecastData
         public bool $scaled,
         public array $rows,
         public array $health,
-    ) {}
+    ) {
+    }
 }

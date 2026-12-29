@@ -44,19 +44,19 @@ return [
             'label' => 'create',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Scegli colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
         'createAnother' => [
-            'label' => 'createAnother',
+            'label' => 'Crea ancora',
         ],
         'cancel' => [
-            'label' => 'cancel',
+            'label' => 'Annulla',
         ],
     ],
 ];

@@ -1,4 +1,5 @@
 ---
+created: 2026-11-27
 title: Website signal contract
 module: AI
 issue: 32

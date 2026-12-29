@@ -40,4 +40,19 @@ return [
             'label' => 'Elimina',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessuna voce di conoscenza',
+        'empty_description' => 'Non ci sono voci da mostrare: crea la prima voce o rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'collection' => [
+            'label' => 'Collezione',
+        ],
+        'is_active' => [
+            'label' => 'Attiva',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-book-open',
+    ],
 ];

@@ -15,5 +15,6 @@ class OutreachGateLimitsData extends Data
         public int $maxSubjectChars = 90,
         public int $maxBodyWords = 150,
         public int $maxLinks = 1,
-    ) {}
+    ) {
+    }
 }

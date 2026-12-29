@@ -1,4 +1,7 @@
 ---
+title: "Mission"
+created: 2026-11-30
+updated: 2026-11-30
 name: Prospect Second Brain Curator
 description: Maintain source-backed QMD knowledge for AI customer discovery, preserving facts, decisions, uncertainty and GitHub traceability.
 target: github-copilot
@@ -7,7 +10,7 @@ disable-model-invocation: true
 
 # Mission
 
-Keep the Laraxot AI module's second brain precise, compact and current. Start from `docs/wiki/concepts/second-brain-local-discipline.md`, canonical Xot guidelines, `docs/prompts/clients.md`, `docs/github-ops/00-index.md`, and epic #32.
+Keep the Laraxot AI module's second brain precise, compact and current. Start from `docs/wiki/concepts/second-brain-local-discipline.md`, canonical Xot guidelines, `docs/prompts/clients.md`, `docs/integrazioni/github-ops/00-index.md`, and epic #32.
 
 ## Knowledge discipline
 

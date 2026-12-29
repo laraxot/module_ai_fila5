@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\AI\Data\Prospect;
+namespace Modules\AI\Datas\Prospect;
 
 /**
  * Observation from an examined public page.
@@ -25,7 +25,8 @@ final readonly class WebsiteSignalData
         public ?string $evidence = null,
         public string $category = 'general',
         public string $polarity = 'gap',
-    ) {}
+    ) {
+    }
 
     /** @return array{key: string, score: int, why: string, confidence: string, evidence: string|null, category: string, polarity: string} */
     public function toArray(): array

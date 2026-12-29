@@ -16,7 +16,9 @@ final class ConfirmTestHandler implements AiActionHandlerContract
 {
     public int $calls = 0;
 
-    public function __construct(private readonly string $type, private readonly ?\Throwable $failure) {}
+    public function __construct(private readonly string $type, private readonly ?\Throwable $failure)
+    {
+    }
 
     public function type(): string
     {

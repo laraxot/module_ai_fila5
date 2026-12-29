@@ -7,9 +7,11 @@ namespace Modules\AI\Filament\Resources\AiProspectResource\Tables;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Modules\AI\Enums\AiProspectStatusEnum;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 class AiProspectsTable extends XotBaseResourceTable
 {
@@ -32,8 +34,18 @@ class AiProspectsTable extends XotBaseResourceTable
     {
         return [
             'status' => SelectFilter::make('status')
+                ->label(__('ai::ai_prospect.filters.status.label'))
                 ->options(AiProspectStatusEnum::class)
                 ->multiple(),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('ai::ai_prospect.table.empty_heading'))
+            ->emptyStateDescription(__('ai::ai_prospect.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

@@ -11,7 +11,8 @@ final readonly class OutreachPermissionData
         public bool $permitted,
         public string $reason,
         public ?string $basis = null,
-    ) {}
+    ) {
+    }
 
     public static function deny(string $reason): self
     {

@@ -1,4 +1,6 @@
 ---
+created: 2026-10-08
+updated: 2026-12-28
 title: SCOPO
 module: AI
 ---

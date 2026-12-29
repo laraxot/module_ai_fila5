@@ -16,7 +16,7 @@ related:
 
 # CreateAiActionProposalAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/CreateAiActionProposalAction.php`. Registra ciò che l'AI vorrebbe fare, in attesa che una persona lo confermi:
 perché è nell'[ADR](../adr/0001-ai-proposes-human-confirms.md). Chiamante di produzione: `Actions/Assistant/AnswerQuestionAction.php`.
 

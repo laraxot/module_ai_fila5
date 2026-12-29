@@ -18,7 +18,9 @@ final class DetectHandoffTriggerAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly TokenizeTextAction $tokenize) {}
+    public function __construct(private readonly TokenizeTextAction $tokenize)
+    {
+    }
 
     /** @param  list<string>|null  $keywords  null = parole della config */
     public function execute(string $question, ?array $keywords = null): ?string

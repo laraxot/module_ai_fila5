@@ -14,5 +14,6 @@ final readonly class PublicPageData
         public string $html,
         public float $seconds,
         public int $bytes,
-    ) {}
+    ) {
+    }
 }

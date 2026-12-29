@@ -12,6 +12,8 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Rejects (cancels) a pending `AiActionProposal` without executing it. A proposal that is
  * no longer pending (already executed, failed or rejected) is left unchanged.
+ *
+ * @contract docs/contracts/cancel-ai-action-proposal-action.md
  */
 class CancelAiActionProposalAction
 {

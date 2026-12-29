@@ -31,7 +31,8 @@ final class RequestAssistantCompletionAction
     public function __construct(
         private readonly OpenAiCompatibleRequestAction $request,
         private readonly MakeAIRequestAction $fallback,
-    ) {}
+    ) {
+    }
 
     /** Aggiunta al prompt di sistema quando nessun messaggio nomina JSON (vedi withJsonInstruction()). */
     public const string JSON_INSTRUCTION = 'Reply with a single valid JSON object.';

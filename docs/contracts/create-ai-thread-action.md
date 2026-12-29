@@ -14,7 +14,7 @@ related:
 
 # CreateAiThreadAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/CreateAiThreadAction.php`. Apre una conversazione con l'AI (un `AiThread`) a cui poi si aggiungono messaggi e
 proposte.
 

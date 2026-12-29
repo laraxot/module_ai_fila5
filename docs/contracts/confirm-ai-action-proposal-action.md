@@ -16,7 +16,7 @@ related:
 
 # ConfirmAiActionProposalAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/ConfirmAiActionProposalAction.php`. L'AI propone, una persona conferma, un handler di dominio esegue:
 perché è nell'[ADR](../adr/0001-ai-proposes-human-confirms.md).
 

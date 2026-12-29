@@ -53,4 +53,19 @@ return [
         'view' => ['label' => 'Apri'],
         'layout' => ['label' => 'Cambia vista'],
     ],
+    'table' => [
+        'empty_heading' => 'Nessuna proposta AI',
+        'empty_description' => 'Non ci sono proposte da confermare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'status' => [
+            'label' => 'Stato',
+        ],
+        'type' => [
+            'label' => 'Tipo',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-sparkles',
+    ],
 ];

@@ -13,7 +13,7 @@ related:
 
 # SaveKnowledgeEntryAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/Assistant/SaveKnowledgeEntryAction.php`. Crea o aggiorna una voce (domanda e risposta) della base di
 conoscenza di una `collection`, da cui l'assistente pesca le risposte.
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prospect;
 
-use Modules\AI\Data\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
 use Spatie\QueueableAction\QueueableAction;
 
 /** Idempotent import: normalize rows, drop empties, dedupe by identity. */

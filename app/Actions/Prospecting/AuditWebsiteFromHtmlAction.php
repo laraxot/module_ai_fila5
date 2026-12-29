@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospecting;
 
 use Modules\AI\Actions\Prospect\DetectWebsiteSignalsAction;
-use Modules\AI\Data\Prospect\WebsiteAuditResultData;
+use Modules\AI\Datas\Prospect\WebsiteAuditResultData;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -23,7 +23,8 @@ final class AuditWebsiteFromHtmlAction
 
     public function __construct(
         private readonly DetectWebsiteSignalsAction $detect,
-    ) {}
+    ) {
+    }
 
     public function execute(
         string $html,

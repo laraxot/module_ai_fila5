@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\AI\Data\Prospect;
+namespace Modules\AI\Datas\Prospect;
 
 use function Safe\parse_url;
 use function Safe\preg_match;
@@ -35,7 +35,8 @@ final readonly class ProspectLeadData
         public array $signalKeys = [],
         public array $meta = [],
         public bool $doNotContact = false,
-    ) {}
+    ) {
+    }
 
     /** @param array<string, mixed> $row */
     public static function fromArray(array $row): self

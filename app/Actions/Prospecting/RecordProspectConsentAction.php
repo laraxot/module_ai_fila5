@@ -20,7 +20,9 @@ final class RecordProspectConsentAction
 
     private const array BASES = ['consent', 'contract', 'existing_customer', 'documented_exception'];
 
-    public function __construct(private readonly FindActiveProspectAction $find) {}
+    public function __construct(private readonly FindActiveProspectAction $find)
+    {
+    }
 
     public function execute(
         string $workspace,

@@ -43,4 +43,4 @@ L'attività attiva del modulo è sul branch `dev`. Non vengono dichiarate in que
 
 Segnalazioni triagiate come P0/P1 sono coordinate in privato quando contengono dettagli sfruttabili; le issue pubbliche descrivono mitigazioni e criteri di test senza pubblicare exploit sensibili. Nessun risultato di PHPStan/Pest, test su host, vulnerability scan o remediation è garantito se non accompagnato da un link a esecuzione e commit verificabili.
 
-Documentazione: [BMAD/ECC operations](../docs/github-ops/00-index.md) · [PRD](../docs/prd.md) · [Prospecting](../docs/prospecting.md).
+Documentazione: [BMAD/ECC operations](../docs/integrazioni/github-ops/00-index.md) · [PRD](../docs/prd.md) · [Prospecting](../docs/prospecting.md).

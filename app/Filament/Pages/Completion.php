@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\AI\Actions\CompletionAction;
 use Modules\AI\Actions\SentimentAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use RuntimeException;
 use Webmozart\Assert\Assert;
 
@@ -24,6 +25,9 @@ use Webmozart\Assert\Assert;
  */
 class Completion extends XotBasePage implements HasForms
 {
+    // Ogni richiesta parte verso il servizio AI configurato: non basta entrare nel pannello.
+    use SuperAdminOnlyTrait;
+
     /**
      * @var array<string, mixed>|null
      */
@@ -51,7 +55,7 @@ class Completion extends XotBasePage implements HasForms
             $data = $this->completionForm->getState();
             Assert::string($prompt = $data['prompt']);
 
-            $action = new CompletionAction();
+            $action = new CompletionAction;
             $result = $action->execute($prompt);
 
             $this->dispatch('completion-completed', result: $result);
@@ -66,7 +70,7 @@ class Completion extends XotBasePage implements HasForms
             $data = $this->completionForm->getState();
             Assert::string($prompt = $data['prompt']);
 
-            $action = new SentimentAction();
+            $action = new SentimentAction;
             $result = $action->execute($prompt);
 
             $this->dispatch('sentiment-completed', result: $result);
@@ -97,14 +101,14 @@ class Completion extends XotBasePage implements HasForms
     {
         return [
             Action::make('completion')
-                ->label('Generate Completion')
+                ->label(__('ai::completion.actions.completion.label'))
                 ->action('completion')
                 ->color('primary'),
 
             Action::make('sentiment')
-                ->label('Analyze Sentiment')
+                ->label(__('ai::completion.actions.sentiment.label'))
                 ->action('sentiment')
-                ->color('secondary'),
+                ->color('gray'),
         ];
     }
 }

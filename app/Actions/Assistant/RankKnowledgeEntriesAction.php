@@ -20,7 +20,9 @@ final class RankKnowledgeEntriesAction
 
     private const int QUESTION_WEIGHT = 2;
 
-    public function __construct(private readonly TokenizeTextAction $tokenize) {}
+    public function __construct(private readonly TokenizeTextAction $tokenize)
+    {
+    }
 
     /**
      * @param  iterable<AiKnowledgeEntry>  $entries

@@ -1,4 +1,7 @@
 ---
+title: "Mission"
+created: 2026-11-30
+updated: 2026-12-28
 name: Prospect BMAD Architect
 description: Analyze cross-project B2B prospecting requirements, data flows, reusable Laravel contracts, and issue acceptance criteria before implementation.
 target: github-copilot

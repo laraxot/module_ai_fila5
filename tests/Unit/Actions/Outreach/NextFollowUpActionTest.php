@@ -10,6 +10,7 @@ use InvalidArgumentException;
 use Modules\AI\Actions\Outreach\NextFollowUpAction;
 use Modules\AI\Datas\FollowUpDecisionData;
 use Modules\AI\Enums\FollowUpStateEnum;
+use Modules\AI\Enums\FollowUpStopReasonEnum;
 use Modules\AI\Tests\TestCase;
 use Safe\DateTimeImmutable;
 
@@ -75,7 +76,7 @@ it('keeps a suppressed contact stopped even if nothing was sent yet', function (
     $decision = decide([], now: rome('2026-11-27 10:00'), suppressed: true);
 
     expect($decision->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($decision->stopReason)->toBe('suppressed');
+        ->and($decision->stopReason)->toBe(FollowUpStopReasonEnum::SUPPRESSED);
 });
 
 // ---------------------------------------------------------------------------
@@ -203,7 +204,7 @@ it('stops with max_attempts when more follow-ups were sent than the cadence allo
     $decision = decide($sent, now: rome('2026-11-09 10:00'), cadenceDays: [2]);
 
     expect($decision->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($decision->stopReason)->toBe('max_attempts')
+        ->and($decision->stopReason)->toBe(FollowUpStopReasonEnum::MAX_ATTEMPTS)
         ->and($decision->dueAt)->toBeNull()
         ->and($decision->step)->toBeNull();
 });
@@ -216,7 +217,7 @@ it('stops with max_age when the first email is older than the limit and a follow
     $decision = decide([rome('2026-10-01 10:00')], now: rome('2026-11-27 10:00'));
 
     expect($decision->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($decision->stopReason)->toBe('max_age')
+        ->and($decision->stopReason)->toBe(FollowUpStopReasonEnum::MAX_AGE)
         ->and($decision->dueAt)->toBeNull();
 });
 
@@ -227,7 +228,7 @@ it('applies max_age to the first email, not to the last one', function (): void 
         now: rome('2026-11-27 10:00'),
     );
 
-    expect($decision->stopReason)->toBe('max_age');
+    expect($decision->stopReason)->toBe(FollowUpStopReasonEnum::MAX_AGE);
 });
 
 it('treats max_age as strictly beyond the limit', function (): void {
@@ -238,7 +239,7 @@ it('treats max_age as strictly beyond the limit', function (): void {
 
     expect($atLimit->state)->toBe(FollowUpStateEnum::DUE)
         ->and($pastLimit->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($pastLimit->stopReason)->toBe('max_age');
+        ->and($pastLimit->stopReason)->toBe(FollowUpStopReasonEnum::MAX_AGE);
 });
 
 it('honours a custom max age', function (): void {
@@ -246,7 +247,7 @@ it('honours a custom max age', function (): void {
 
     $decision = decide([$opening], now: rome('2026-11-27 10:00'), maxAgeDays: 5);
 
-    expect($decision->stopReason)->toBe('max_age');
+    expect($decision->stopReason)->toBe(FollowUpStopReasonEnum::MAX_AGE);
 });
 
 // ---------------------------------------------------------------------------
@@ -264,7 +265,7 @@ it('stops for every explicit cause and never returns due', function (bool $suppr
     );
 
     expect($decision->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($decision->stopReason)->toBe($reason)
+        ->and($decision->stopReason?->value)->toBe($reason)
         ->and($decision->step)->toBeNull()
         ->and($decision->dueAt)->toBeNull();
 })->with([
@@ -281,8 +282,8 @@ it('stops with max_attempts and max_age as implicit causes', function (): void {
     );
     $tooOld = decide([rome('2026-09-01 10:00')], now: rome('2026-11-27 10:00'));
 
-    expect($overSent->stopReason)->toBe('max_attempts')
-        ->and($tooOld->stopReason)->toBe('max_age');
+    expect($overSent->stopReason)->toBe(FollowUpStopReasonEnum::MAX_ATTEMPTS)
+        ->and($tooOld->stopReason)->toBe(FollowUpStopReasonEnum::MAX_AGE);
 });
 
 it('applies the stop precedence suppressed > replied > meeting_booked > max_attempts > max_age', function (): void {
@@ -295,10 +296,10 @@ it('applies the stop precedence suppressed > replied > meeting_booked > max_atte
     $bookedAndAttempts = decide($sent, $now, meetingBooked: true, cadenceDays: [2]);
     $attemptsAndAge = decide($sent, $now, cadenceDays: [2]);
 
-    expect($all->stopReason)->toBe('suppressed')
-        ->and($repliedAndBooked->stopReason)->toBe('replied')
-        ->and($bookedAndAttempts->stopReason)->toBe('meeting_booked')
-        ->and($attemptsAndAge->stopReason)->toBe('max_attempts');
+    expect($all->stopReason)->toBe(FollowUpStopReasonEnum::SUPPRESSED)
+        ->and($repliedAndBooked->stopReason)->toBe(FollowUpStopReasonEnum::REPLIED)
+        ->and($bookedAndAttempts->stopReason)->toBe(FollowUpStopReasonEnum::MEETING_BOOKED)
+        ->and($attemptsAndAge->stopReason)->toBe(FollowUpStopReasonEnum::MAX_ATTEMPTS);
 });
 
 it('lets an explicit stop win over a completed sequence', function (): void {
@@ -312,7 +313,7 @@ it('lets an explicit stop win over a completed sequence', function (): void {
     $decision = decide($sent, now: rome('2026-11-11 10:00'), replied: true);
 
     expect($decision->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($decision->stopReason)->toBe('replied');
+        ->and($decision->stopReason)->toBe(FollowUpStopReasonEnum::REPLIED);
 });
 
 // ---------------------------------------------------------------------------
@@ -465,5 +466,5 @@ it('uses the real clock when now is omitted', function (): void {
     $decision = decide(['2020-01-01 10:00']);
 
     expect($decision->state)->toBe(FollowUpStateEnum::STOPPED)
-        ->and($decision->stopReason)->toBe('max_age');
+        ->and($decision->stopReason)->toBe(FollowUpStopReasonEnum::MAX_AGE);
 });

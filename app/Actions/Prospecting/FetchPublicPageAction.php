@@ -50,7 +50,8 @@ final class FetchPublicPageAction
     public function __construct(
         private readonly HostResolverContract $resolver,
         private readonly HttpTransportContract $transport,
-    ) {}
+    ) {
+    }
 
     public function execute(string $url): PublicPageData
     {

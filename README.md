@@ -39,8 +39,8 @@ Modulo Laravel per funzionalità di intelligenza artificiale: **thread e messagg
 | Panoramica del modulo | [docs/README.md](docs/README.md) |
 | Governance MCP | [docs/wiki/concepts/ai-mcp-governance.md](docs/wiki/concepts/ai-mcp-governance.md) |
 | Manuale utente | [docs/manuals/manuale-utente.md](docs/manuals/manuale-utente.md) |
-| Decisioni architetturali (ADR) | [docs/adr/](docs/adr/) |
-| Contratti | [docs/contracts/](docs/contracts/) |
+| Decisioni architetturali (ADR) | [docs/adr/](../../../docs/architettura/adr/) |
+| Contratti | [docs/contracts/](../../../docs/architettura/contracts/) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 | Leggi del repository | [.github/README.md](.github/README.md) |
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prospect;
 
-use Modules\AI\Data\Prospect\ProspectLeadData;
-use Modules\AI\Data\Prospect\WebsiteAuditResultData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\WebsiteAuditResultData;
 use Spatie\QueueableAction\QueueableAction;
 
 final class RankProspectLeadsAction
@@ -15,7 +15,8 @@ final class RankProspectLeadsAction
     public function __construct(
         private readonly DetectWebsiteSignalsAction $detect,
         private readonly ApplyProspectSuppressionAction $suppression,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  list<ProspectLeadData>  $leads

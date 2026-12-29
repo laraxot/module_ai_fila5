@@ -9,4 +9,7 @@ use RuntimeException;
 /**
  * URL rifiutato dalla policy anti-SSRF (schema, host, porta, indirizzo non pubblico, redirect, tipo contenuto).
  */
-final class UnsafeUrlException extends RuntimeException {}
+final class UnsafeUrlException extends RuntimeException
+{
+    // ...
+}

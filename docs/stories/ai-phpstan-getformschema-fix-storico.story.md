@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-28
 title: "PHPStan fix - AiActionProposal getFormSchema/getInfolistSchema override illegale + typo TestCase"
 status: done
 type: story

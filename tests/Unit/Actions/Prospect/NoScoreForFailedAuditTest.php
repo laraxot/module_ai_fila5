@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Http;
 use Modules\AI\Actions\Prospect\DetectWebsiteSignalsAction;
 use Modules\AI\Actions\Prospect\RankProspectLeadsAction;
-use Modules\AI\Data\Prospect\ProspectLeadData;
-use Modules\AI\Data\Prospect\WebsiteAuditResultData;
-use Modules\AI\Data\Prospect\WebsiteSignalData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\WebsiteAuditResultData;
+use Modules\AI\Datas\Prospect\WebsiteSignalData;
 use Modules\AI\Tests\TestCase;
 
 uses(TestCase::class);

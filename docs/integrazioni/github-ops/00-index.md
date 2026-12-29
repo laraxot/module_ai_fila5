@@ -10,7 +10,7 @@ qmd: "github issues views projects milestones labels pull requests agents discus
 issues:
   - "https://github.com/laraxot/module_ai_fila5/issues/32"
 related:
-  - ../prospecting.md
+  - ../../prospecting.md
   - ../prompts/clients.md
   - ../bmad/prospecting-story.md
 ---
@@ -39,7 +39,7 @@ qmd: "github issues views projects milestones labels pull requests agents discus
 issues:
   - "https://github.com/laraxot/module_ai_fila5/issues/32"
 related:
-  - ../prospecting.md
+  - ../../prospecting.md
   - ../prompts/clients.md
   - ../bmad/prospecting-story.md
 ---
@@ -133,9 +133,9 @@ Use a Discussion for genuine alternatives (e.g. **source adapters vs host adapte
 
 ## Related evidence
 
-- [Product and implementation study](../prompts/clients.md)
-- [Current feature/readiness](../prospecting.md)
-- [BMAD story](../bmad/prospecting-story.md)
+- [Product and implementation study](../../prompts/clients.md)
+- [Current feature/readiness](../../prospecting.md)
+- [BMAD story](../../bmad/prospecting-story.md)
 - [Garante — electronic marketing](https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10213792)
 - [Garante — public data reuse](https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10310279)
 - [Closer MIT](https://github.com/Jakeschincariol/closer-skill) · [Sellbird AGPL-3.0](https://github.com/ethanplusai/sellbird)

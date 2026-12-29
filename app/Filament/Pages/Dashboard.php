@@ -12,7 +12,9 @@ use Modules\Xot\Filament\Pages\XotBaseDashboard;
  * Estende XotBaseDashboard così non passa da GetTransKey su classe `Dashboard`
  * (chiave vuota `ai::` → file lang `.php` e gruppo `.navigation`).
  *
- * @see Modules/Xot/docs/contracts/get-trans-key-action.md
  * @see Modules/AI/docs/manuals/manuale-utente.md
  */
-class Dashboard extends XotBaseDashboard {}
+class Dashboard extends XotBaseDashboard
+{
+    // ...
+}

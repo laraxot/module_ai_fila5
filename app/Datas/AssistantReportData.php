@@ -27,7 +27,8 @@ class AssistantReportData extends Data
         public array $topSourceIds,
         public array $handoffReasons,
         public array $unansweredQuestions,
-    ) {}
+    ) {
+    }
 
     /**
      * Aggrega i payload dei messaggi assistente (vedi AnswerQuestionAction::PAYLOAD_KIND).

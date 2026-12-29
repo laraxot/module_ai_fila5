@@ -48,7 +48,7 @@ qmd search "Laravel 13 composer merge plugin nwidart laravel modules" -c module_
 qmd search "second brain qmd ingest docs modules themes" -c main_docs
 ```
 
-For this project, "second brain" means local markdown knowledge in `docs/raw`, `docs/wiki`, and `docs/outputs`, indexed by QMD and maintained close to the owning project/module/theme.
+For this project, "second brain" means local markdown knowledge in `docs/raw`, `docs/wiki`, and `docs/raw/outputs`, indexed by QMD and maintained close to the owning project/module/theme.
 
 ## References
 

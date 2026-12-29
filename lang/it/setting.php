@@ -144,7 +144,7 @@ return [
             'label' => 'add',
         ],
         'delete' => [
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'reorder' => [
             'label' => 'reorder',

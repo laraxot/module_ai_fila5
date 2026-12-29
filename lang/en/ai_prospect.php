@@ -52,4 +52,13 @@ return [
             'label' => 'Collected at',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'No prospects',
+        'empty_description' => 'There are no prospects to show: clear the active filters.',
+    ],
+    'filters' => [
+        'status' => [
+            'label' => 'Status',
+        ],
+    ],
 ];

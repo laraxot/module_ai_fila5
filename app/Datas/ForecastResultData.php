@@ -20,5 +20,6 @@ final class ForecastResultData extends Data
         public int $bestCents,
         public string $currency,
         public int $dealCount,
-    ) {}
+    ) {
+    }
 }

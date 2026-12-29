@@ -13,7 +13,8 @@ class OutreachGateResultData extends Data
     public function __construct(
         public bool $allowed,
         public array $violations = [],
-    ) {}
+    ) {
+    }
 
     /** @param list<OutreachGateViolationData> $violations */
     public static function fromViolations(array $violations): self

@@ -21,7 +21,8 @@ class AssistantAnswerData extends Data
         public bool $needsHuman,
         public ?string $handoffReason = null,
         public array $sourceIds = [],
-    ) {}
+    ) {
+    }
 
     public static function handoff(string $reason): self
     {

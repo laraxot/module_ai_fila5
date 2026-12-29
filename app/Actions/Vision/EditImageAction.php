@@ -23,7 +23,9 @@ class EditImageAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly ImageDataUriAction $dataUri) {}
+    public function __construct(private readonly ImageDataUriAction $dataUri)
+    {
+    }
 
     /**
      * @return array{mime: string, bytes: string}

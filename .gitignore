@@ -108,3 +108,6 @@ bun.lockb
 
 # Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
 docs/graphify/
+
+# Lock del modulo: build riproducibile da pulito (story 6224)
+!package-lock.json

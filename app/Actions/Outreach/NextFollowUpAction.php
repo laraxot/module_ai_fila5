@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use DateTimeInterface;
 use Modules\AI\Datas\FollowUpDecisionData;
 use Modules\AI\Enums\FollowUpStateEnum;
+use Modules\AI\Enums\FollowUpStopReasonEnum;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -69,7 +70,7 @@ final class NextFollowUpAction
         $followUpsSent = count($sends) - 1;
 
         if ($followUpsSent > count($gaps)) {
-            return FollowUpDecisionData::stopped(FollowUpDecisionData::STOP_MAX_ATTEMPTS);
+            return FollowUpDecisionData::stopped(FollowUpStopReasonEnum::MAX_ATTEMPTS);
         }
 
         if ($followUpsSent === count($gaps)) {
@@ -77,7 +78,7 @@ final class NextFollowUpAction
         }
 
         if ($now > $sends[0]->addDays(max(0, $maxAgeDays))) {
-            return FollowUpDecisionData::stopped(FollowUpDecisionData::STOP_MAX_AGE);
+            return FollowUpDecisionData::stopped(FollowUpStopReasonEnum::MAX_AGE);
         }
 
         $dueAt = $this->dueAt($sends[$followUpsSent], $gaps[$followUpsSent]);
@@ -89,12 +90,12 @@ final class NextFollowUpAction
         );
     }
 
-    private function explicitStop(bool $suppressed, bool $replied, bool $meetingBooked): ?string
+    private function explicitStop(bool $suppressed, bool $replied, bool $meetingBooked): ?FollowUpStopReasonEnum
     {
         return match (true) {
-            $suppressed => FollowUpDecisionData::STOP_SUPPRESSED,
-            $replied => FollowUpDecisionData::STOP_REPLIED,
-            $meetingBooked => FollowUpDecisionData::STOP_MEETING_BOOKED,
+            $suppressed => FollowUpStopReasonEnum::SUPPRESSED,
+            $replied => FollowUpStopReasonEnum::REPLIED,
+            $meetingBooked => FollowUpStopReasonEnum::MEETING_BOOKED,
             default => null,
         };
     }

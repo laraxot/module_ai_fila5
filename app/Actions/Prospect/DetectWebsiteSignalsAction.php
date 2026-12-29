@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prospect;
 
-use Modules\AI\Data\Prospect\WebsiteAuditResultData;
-use Modules\AI\Data\Prospect\WebsiteSignalData;
+use Modules\AI\Datas\Prospect\WebsiteAuditResultData;
+use Modules\AI\Datas\Prospect\WebsiteSignalData;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;

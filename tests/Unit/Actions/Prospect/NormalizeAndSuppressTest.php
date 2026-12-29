@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Modules\AI\Actions\Prospect\ApplyProspectSuppressionAction;
 use Modules\AI\Actions\Prospect\DraftProspectOutreachAction;
 use Modules\AI\Actions\Prospect\NormalizeProspectImportAction;
-use Modules\AI\Data\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
 use Modules\AI\Tests\TestCase;
 
 uses(TestCase::class);

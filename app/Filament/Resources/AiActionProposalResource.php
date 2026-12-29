@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Modules\AI\Filament\Resources;
 
 use Filament\Widgets\Widget;
+use Illuminate\Database\Eloquent\Builder;
 use Modules\AI\Enums\AiActionProposalStatusEnum;
 use Modules\AI\Filament\Resources\AiActionProposalResource\Pages;
 use Modules\AI\Models\AiActionProposal;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
@@ -42,6 +44,12 @@ class AiActionProposalResource extends XotBaseResource
         ];
     }
 
+    /** Ogni amministratore decide solo sulle proposte nate dagli utenti che puo' vedere; quelle di sistema restano alla piattaforma. */
+    public static function getEloquentQuery(): Builder
+    {
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), ['proposed_by_user_id']);
+    }
+
     public static function canCreate(): bool
     {
         return false;
@@ -50,7 +58,7 @@ class AiActionProposalResource extends XotBaseResource
     /** Badge nel menu: quante proposte aspettano una decisione. */
     public static function getNavigationBadge(): ?string
     {
-        $pending = AiActionProposal::query()->where('status', AiActionProposalStatusEnum::PENDING->value)->count();
+        $pending = static::getEloquentQuery()->where('status', AiActionProposalStatusEnum::PENDING->value)->count();
 
         return $pending > 0 ? (string) $pending : null;
     }

@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Webmozart\Assert\Assert;
 
 use function Safe\file_get_contents;
@@ -26,6 +27,9 @@ use function Safe\file_get_contents;
  */
 class FineTuning extends XotBasePage
 {
+    // Ogni richiesta parte verso il servizio AI configurato: non basta entrare nel pannello.
+    use SuperAdminOnlyTrait;
+
     public string $learningRate = '0.001';
 
     public int $batchSize = 32;
@@ -115,9 +119,13 @@ class FineTuning extends XotBasePage
                     'dataset2' => __('ai::fine_tuning.dataset2'),
                 ])
                 ->required(),
+            // Dataset testuale con tetto: il contenuto viene letto in memoria e inoltrato
+            // al backend, un file senza limite blocca la richiesta (audit BO 2026-12-26).
             FileUpload::make('datasetFile')
                 ->label(__('ai::fine_tuning.dataset_file'))
                 ->required()
+                ->acceptedFileTypes(['application/json', 'application/x-ndjson', 'text/csv', 'text/plain'])
+                ->maxSize(10240)
                 ->helperText(__('ai::fine_tuning.dataset_file_hint')),
         ];
     }
@@ -143,7 +151,7 @@ class FineTuning extends XotBasePage
     {
         return [
             Action::make('submit')
-                ->label('Start Fine-tuning')
+                ->label(__('ai::fine_tuning.action_label'))
                 ->action('startFineTuning')
                 ->color('primary'),
         ];

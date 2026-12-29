@@ -79,6 +79,6 @@ second dashboard class.
 
 - [Xot dashboard rule](../../../../Xot/docs/wiki/concepts/module-dashboard-page-mandatory.md)
 - [Theme/module dashboard contract](../../../../../Themes/docs/shared-components/module-dashboard-page-religion.md)
-- [BMAD docs hygiene story](../../../../../../docs/stories/2.4.module-theme-docs-hygiene.story.md)
+- [BMAD docs hygiene story](../../../../../../docs/progetto/stories/2.4.module-theme-docs-hygiene.story.md)
 - [Module/theme README standard](../../../../../../docs/wiki/standards/module-theme-readme-dual.md)
 - [Dashboard source](../../../app/Filament/Pages/Dashboard.php)

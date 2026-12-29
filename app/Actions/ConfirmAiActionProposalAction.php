@@ -20,12 +20,16 @@ use Spatie\QueueableAction\QueueableAction;
  * Only a `pending` proposal is executed, and the pending → confirmed step is a single
  * conditional UPDATE: two admins pressing "Confirm" together (or a double click) execute it
  * once. A proposal that is no longer pending is returned unchanged.
+ *
+ * @contract docs/contracts/confirm-ai-action-proposal-action.md
  */
 class ConfirmAiActionProposalAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly AiActionHandlerRegistry $registry) {}
+    public function __construct(private readonly AiActionHandlerRegistry $registry)
+    {
+    }
 
     public function execute(AiActionProposal $proposal, int|string $confirmedByUserId): AiActionProposal
     {

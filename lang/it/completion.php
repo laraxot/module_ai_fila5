@@ -12,6 +12,12 @@ return [
         ],
     ],
     'actions' => [
+        'completion' => [
+            'label' => 'Genera completamento',
+        ],
+        'sentiment' => [
+            'label' => 'Analizza il sentiment',
+        ],
         'profile' => [
             'label' => 'Profilo',
         ],

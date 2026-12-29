@@ -26,14 +26,14 @@ use function Safe\preg_replace;
  * successivo. Immagini come `image_url` con data URI, testo prima delle immagini, `response_format`
  * json_schema strict (o schema nel prompt, se il server non lo applica: vedi `AiProviderEnum::jsonMode()`);
  * su OpenRouter anche `provider.require_parameters`, perche' instradi solo verso chi rispetta lo schema.
- *
- * @see Modules/AI/docs/vision-openrouter.md
  */
 class ExtractStructuredDataFromImagesAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly ImageDataUriAction $dataUri) {}
+    public function __construct(private readonly ImageDataUriAction $dataUri)
+    {
+    }
 
     /**
      * @param  list<string>  $imagePaths  file su disco (png, jpeg, webp, gif)

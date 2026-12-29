@@ -14,7 +14,9 @@ final class SearchKnowledgeEntriesAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly RankKnowledgeEntriesAction $rank) {}
+    public function __construct(private readonly RankKnowledgeEntriesAction $rank)
+    {
+    }
 
     /** @return list<AiKnowledgeEntry> */
     public function execute(string $collection, string $question, int $limit = 5): array

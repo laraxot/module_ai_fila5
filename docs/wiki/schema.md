@@ -18,14 +18,14 @@ This schema governs the compiled wiki under `laravel/Modules/AI/docs/wiki/`.
 ## Layer Mapping
 
 - Source umbrella: `../`
-- Imported external sources: `../sources/`
+- Imported external sources: `../raw/sources/`
 - Compiled wiki: `./`
 
 ## Operations
 
 ### Ingest
 
-1. Read new material from `../` or `../sources/`.
+1. Read new material from `../` or `../raw/sources/`.
 2. Update or create the minimum number of wiki pages needed to preserve durable knowledge.
 3. Record the affected pages in `log.md`.
 4. Keep links relative.

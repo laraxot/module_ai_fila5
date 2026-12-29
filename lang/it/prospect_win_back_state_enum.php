@@ -11,7 +11,7 @@ return [
             'description' => 'È il momento del tentativo',
         ],
         'later' => [
-            'label' => 'Piu\' avanti',
+            'label' => 'Più avanti',
             'color' => 'gray',
             'icon' => 'heroicon-o-clock',
             'description' => 'Non ancora',

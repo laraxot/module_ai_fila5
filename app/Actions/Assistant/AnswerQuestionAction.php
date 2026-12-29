@@ -38,7 +38,8 @@ final class AnswerQuestionAction
         private readonly RequestAssistantCompletionAction $request,
         private readonly CreateAiActionProposalAction $createProposal,
         private readonly AppendAiMessageAction $appendMessage,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  int|string|null  $userId  null = visitatore anonimo; intero o UUID

@@ -48,7 +48,6 @@ Le Action che scrivono dati o chiamano fornitori esterni, in ordine di rischio.
 - [AppendAiMessageAction](append-ai-message-action.md) — aggiunge un messaggio a una conversazione e ne aggiorna l'ultima attivita'; 2 invarianti. Nessuna scadenza di conservazione.
 - [CreateAiThreadAction](create-ai-thread-action.md) — apre una conversazione (anche anonima); 3 invarianti.
 - [SaveKnowledgeEntryAction](save-knowledge-entry-action.md) — crea o aggiorna una voce della base di conoscenza di una collection; 4 invarianti.
-- [GeneratePredictionsAction](generate-predictions-action.md) — genera una previsione via OpenAI; legacy di un altro progetto, senza chiamanti; 4 invarianti.
 
 Nota (non è un contratto di Action, ma vive in questa cartella): [website-signals.md](website-signals.md) — descrive i
 point di ingresso per i segnali del sito web (`DetectWebsiteSignalsAction` fail-closed finché non esiste un adapter

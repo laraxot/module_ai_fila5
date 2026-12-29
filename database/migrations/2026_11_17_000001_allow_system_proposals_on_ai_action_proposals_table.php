@@ -17,8 +17,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  */
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_action_proposals';
-
     // il nome del file non segue create_<tabella>_table: modello dichiarato
     protected ?string $model_class = AiActionProposal::class;
 

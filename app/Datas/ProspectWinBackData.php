@@ -15,5 +15,6 @@ final readonly class ProspectWinBackData
         public string $reason,
         public ?string $kind = null,
         public ?Carbon $readyOn = null,
-    ) {}
+    ) {
+    }
 }

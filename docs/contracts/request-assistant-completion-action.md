@@ -15,7 +15,7 @@ related:
 
 # RequestAssistantCompletionAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/Assistant/RequestAssistantCompletionAction.php`. Chiede la risposta dell'assistente ai fornitori configurati,
 in cascata: perché è nell'[ADR](../adr/0002-assistant-provider-cascade.md). Chiamante di produzione:
 `Actions/Assistant/AnswerQuestionAction.php`.

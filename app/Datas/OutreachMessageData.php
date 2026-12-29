@@ -27,5 +27,6 @@ class OutreachMessageData extends Data
         public ?string $lawfulBasis = null,
         public ?string $approvedByUserId = null,
         public bool $isHtml = false,
-    ) {}
+    ) {
+    }
 }

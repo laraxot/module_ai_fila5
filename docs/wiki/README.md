@@ -20,7 +20,7 @@ Use it for:
 - archived answers worth preserving;
 - operational indexing and logs.
 
-Use the surrounding `../` directory as the source umbrella and `../sources/` for imported external material when needed.
+Use the surrounding `../` directory as the source umbrella and `../raw/sources/` for imported external material when needed.
 
 Start with:
 

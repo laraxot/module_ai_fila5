@@ -14,5 +14,6 @@ final readonly class ProspectFollowUpData
         public string $reason,
         public int $sent = 0,
         public ?Carbon $dueOn = null,
-    ) {}
+    ) {
+    }
 }

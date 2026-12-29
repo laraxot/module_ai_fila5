@@ -11,7 +11,7 @@ issues:
   - "https://github.com/laraxot/module_ai_fila5/issues/32"
 related:
   - ../prd.md
-  - ../github-ops/00-index.md
+  - ../../integrazioni/github-ops/00-index.md
   - ../bmad/prospecting-story.md
 ---
 
@@ -37,7 +37,7 @@ related:
 4. **M3 / Quality**: [#41 ECC](https://github.com/laraxot/module_ai_fila5/issues/41). Pest, PHPStan/Pint, migrations, browser access tests, security; runnable evidence.
 5. **M4 / Sales operations optional**: [#35 Closer 11 skills](https://github.com/laraxot/module_ai_fila5/issues/35), feature-by-feature after privacy/product pilot.
 
-Milestones M0–M3 sono **proposte in documentazione**; non esistono ancora come milestone GitHub create. Non assegnare date arbitrarie. [Configurazione GitHub](../github-ops/00-index.md).
+Milestones M0–M3 sono **proposte in documentazione**; non esistono ancora come milestone GitHub create. Non assegnare date arbitrarie. [Configurazione GitHub](../../integrazioni/github-ops/00-index.md).
 
 ## Definition of Done
 
@@ -45,7 +45,7 @@ Una story è completata solo quando: acceptance misurabili verificate, rischi P0
 
 ## Riferimenti
 
-- [PRD canonico](../prd.md)
-- [Prospecting study e requirements](../prompts/clients.md)
-- [Epic and story map](../bmad/prospecting-story.md)
-- [GitHub operation surfaces](../github-ops/00-index.md)
+- [PRD canonico](../../prd.md)
+- [Prospecting study e requirements](../../prompts/clients.md)
+- [Epic and story map](../prospecting-story.md)
+- [GitHub operation surfaces](../../integrazioni/github-ops/00-index.md)

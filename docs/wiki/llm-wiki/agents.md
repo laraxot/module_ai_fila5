@@ -7,4 +7,4 @@ updated: 2026-12-16
 
 # AGENTS.md — wiki AI
 
-Fonte canonica: [istruzioni per le wiki di moduli e temi](../../../Xot/docs/wiki/AGENTS.md).
+Fonte canonica: [istruzioni per le wiki di moduli e temi](../../../../Xot/docs/wiki/AGENTS.md).

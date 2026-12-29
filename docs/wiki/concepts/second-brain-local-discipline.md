@@ -16,7 +16,7 @@ issues:
 related:
   - ../../prompts/clients.md
   - ../../prospecting.md
-  - ../../github-ops/00-index.md
+  - ../../integrazioni/github-ops/00-index.md
   - ../../bmad/prospecting-story.md
   - ../../../../Xot/docs/wiki/concepts/second-brain-local-discipline.md
 ---
@@ -77,6 +77,6 @@ Questa pagina custodisce le **conoscenze riutilizzabili specifiche del modulo AI
 - [#38](https://github.com/laraxot/module_ai_fila5/issues/38) UI Filament con RBAC.
 - [#41](https://github.com/laraxot/module_ai_fila5/issues/41) runtime host e quality gates (solo `php -l` completato).
 - [#42](https://github.com/laraxot/module_ai_fila5/issues/42) compare-and-swap, idempotenza handler, autorizzazione delle conferme e cancellazioni.
-- [GitHub surfaces](../../github-ops/00-index.md): **4 milestone create** (P0/M1/M2/M3); GitHub Projects e Shared Views ancora vuoti alla verifica pubblica 2026-11-27, richiedono UI autenticata o tool con permessi specifici.
+- [GitHub surfaces](../../integrazioni/github-ops/00-index.md): **4 milestone create** (P0/M1/M2/M3); GitHub Projects e Shared Views ancora vuoti alla verifica pubblica 2026-11-27, richiedono UI autenticata o tool con permessi specifici.
 
 **Handoff:** la pagina descrive pratiche e stato statico; non dichiara agenti autonomi avviati, campagne reali lanciate, QMD eseguito o test host completati.

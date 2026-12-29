@@ -14,7 +14,7 @@ related:
 
 # SuggestSolutionsAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/SuggestSolutionsAction.php`. Chiede a un LLM soluzioni, misure preventive e azioni di follow-up per una
 segnalazione già classificata; non scrive la segnalazione.
 

@@ -17,4 +17,7 @@ use Modules\User\Models\Policies\UserBasePolicy;
  * massa/export sono negate dal trait della base, il CRUD lo dichiara ogni
  * policy concreta.
  */
-abstract class AiBasePolicy extends UserBasePolicy {}
+abstract class AiBasePolicy extends UserBasePolicy
+{
+    // ...
+}

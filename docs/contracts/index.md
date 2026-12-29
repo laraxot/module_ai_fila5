@@ -1,3 +1,10 @@
+---
+title: "Behavioral and surface contracts — AI"
+type: note
+created: 2026-11-30
+updated: 2026-12-28
+---
+
 # Behavioral and surface contracts — AI
 
 Indice operativo della cartella owner-local. Il formato e la governance condivisi sono in [Xot](../../../Xot/docs/contracts/README.md).
@@ -8,7 +15,6 @@ Indice operativo della cartella owner-local. Il formato e la governance condivis
 - [confirm-ai-action-proposal-action.md](confirm-ai-action-proposal-action.md)
 - [create-ai-action-proposal-action.md](create-ai-action-proposal-action.md)
 - [create-ai-thread-action.md](create-ai-thread-action.md)
-- [generate-predictions-action.md](generate-predictions-action.md)
 - [make-ai-request-action.md](make-ai-request-action.md)
 - [open-ai-compatible-request-action.md](open-ai-compatible-request-action.md)
 - [request-assistant-completion-action.md](request-assistant-completion-action.md)

@@ -1,4 +1,6 @@
 ---
+created: 2026-12-14
+updated: 2026-12-28
 title: Base agnostica per agenti neuron-ai con AG-UI
 status: done
 date: 2026-11-19

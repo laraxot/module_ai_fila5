@@ -17,11 +17,5 @@ return [
         'Modules\AI\Actions\SuggestSolutionsAction',
     ],
     // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle
-    'services' => [
-        'Modules\AI\Services\AIChatCompletionClient',
-        'Modules\AI\Services\AIService',
-        'Modules\AI\Services\AIServiceJsonDecoder',
-        'Modules\AI\Services\AIServicePromptBuilder',
-        'Modules\AI\Services\AIServicePromptTemplates',
-    ],
+    'services' => [],
 ];

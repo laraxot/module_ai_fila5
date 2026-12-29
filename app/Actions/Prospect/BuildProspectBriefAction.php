@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions\Prospect;
 
-use Modules\AI\Data\Prospect\ProspectLeadData;
-use Modules\AI\Data\Prospect\WebsiteAuditResultData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\WebsiteAuditResultData;
 use Spatie\QueueableAction\QueueableAction;
 
 /** Researcher-style one-page brief; facts only from audit + lead fields.
@@ -19,7 +19,8 @@ final class BuildProspectBriefAction
 
     public function __construct(
         private readonly DetectWebsiteSignalsAction $detect,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array{

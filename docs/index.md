@@ -33,7 +33,7 @@ Altri indici presenti nella cartella (`00-index.md`, `index-2.md`) sono tentativ
 |---|---|
 | [prd.md](./prd.md) | Product Requirements Document |
 | [roadmap.md](./roadmap.md) | Roadmap corrente (mission, milestone, stato PHPStan) |
-| [roadmap/README.md](./roadmap/README.md) | Visione roadmap AI toolkit (formulazione estesa) |
+| [roadmap/README.md](bmad/roadmap/README.md) | Visione roadmap AI toolkit (formulazione estesa) |
 | [roadmap-and-issues.md](./roadmap-and-issues.md) | Snapshot datato (ottobre 2025) di roadmap e problemi aperti |
 | [product-strategy.md](./product-strategy.md) | Strategia prodotto con stima di allineamento |
 | [strategy.md](./strategy.md) | Pilastri strategici sintetici (modularita', affidabilita', scalabilita') |
@@ -179,7 +179,7 @@ Layer di conoscenza compilata, separato dai doc sorgente sopra. Punti di ingress
 | [wiki/schema.md](./wiki/schema.md) | Schema del wiki |
 | [wiki/log.md](./wiki/log.md) | Log del wiki |
 | [llm-wiki.md](./llm-wiki.md) | Mapping del pattern Karpathy applicato a questo modulo |
-| [llm-wiki/agents.md](./llm-wiki/agents.md) | Istruzioni per gli agenti che alimentano il wiki (canonica) |
+| [llm-wiki/agents.md](wiki/llm-wiki/agents.md) | Istruzioni per gli agenti che alimentano il wiki (canonica) |
 
 ### Concetti (wiki/concepts/)
 
@@ -228,8 +228,8 @@ Le sottocartelle `wiki/decisions/`, `wiki/entities/`, `wiki/glossary/`, `wiki/ho
 | [raw/README.md](./raw/README.md) | Regole dell'area raw (append-only, pre-sintesi) |
 | [raw/index.md](./raw/index.md) | Cosa appartiene al layer raw |
 | [raw/root-import/changelog.md](./raw/root-import/changelog.md) | Changelog importato in raw |
-| [sources/README.md](./sources/README.md) | Materiale esterno importato per alimentare il wiki |
-| [outputs/README.md](./outputs/README.md) | Risposte persistenti e report generati dal wiki |
+| [sources/README.md](raw/sources/README.md) | Materiale esterno importato per alimentare il wiki |
+| [outputs/README.md](raw/outputs/README.md) | Risposte persistenti e report generati dal wiki |
 
 Le sottocartelle `raw/articles/`, `raw/comparisons/`, `raw/concepts/`, `raw/entities/`, `raw/notes/`, `raw/overviews/`, `raw/papers/`, `raw/summaries/` contengono solo `.gitkeep`: scaffold vuoto.
 
@@ -285,4 +285,4 @@ Cinque file condividono lo stesso template generico (`**Module:** AI`, `**Versio
 - [structure.md](./structure.md) - versione del 2025-04-23, superata da [project-structure.md](./project-structure.md) (2026-05-11).
 - [Storico PHPStan](./phpstan-remediation-storico.md) — evidenze storiche, da confrontare con il gate corrente.
 - [merge-conflict-files-list.md](./merge-conflict-files-list.md) e [merge-conflicts-list.md](./merge-conflicts-list.md) - due elenchi di file con marker di conflitto da una sessione di merge passata (vedi memoria `project_notify-conflict-remediation-2026-09-03`); presumibilmente risolti, da verificare prima di rimuovere.
-- [wiki/agents.md](./wiki/agents.md) - copia del template non compilato (placeholder `{{TYPE^}}`, `YYYY-MM-DD`), superata dalla versione reale in [llm-wiki/agents.md](./llm-wiki/agents.md).
+- [wiki/agents.md](./wiki/agents.md) - copia del template non compilato (placeholder `{{TYPE^}}`, `YYYY-MM-DD`), superata dalla versione reale in [llm-wiki/agents.md](wiki/llm-wiki/agents.md).

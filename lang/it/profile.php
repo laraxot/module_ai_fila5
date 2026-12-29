@@ -20,7 +20,7 @@ return [
         'permissions' => 'Permessi',
         'roles' => 'Ruoli',
         'updated_at' => 'Aggiornato il',
-        'user_name' => 'Nome Utente',
+        'user_name' => 'Nome utente',
         'first_name' => 'Nome',
         'last_name' => 'Cognome',
         'email' => 'email',

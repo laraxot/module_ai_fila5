@@ -23,7 +23,9 @@ final class CheckProspectOutreachPermissionAction
 {
     use QueueableAction;
 
-    public function __construct(private readonly FindActiveProspectAction $find) {}
+    public function __construct(private readonly FindActiveProspectAction $find)
+    {
+    }
 
     public function execute(AiProspect $prospect, ProspectChannelEnum $channel, string $purpose = 'marketing', ?Carbon $at = null): OutreachPermissionData
     {

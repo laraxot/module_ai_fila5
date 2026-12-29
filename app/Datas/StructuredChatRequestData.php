@@ -33,5 +33,6 @@ final class StructuredChatRequestData extends Data
         public ?string $provider = null,
         public bool $webSearchRequired = true,
         public ?array $searchQueries = null,
-    ) {}
+    ) {
+    }
 }

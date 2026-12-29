@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Actions\Prospecting;
 
 use Illuminate\Validation\ValidationException;
-use Modules\AI\Data\Prospect\ProspectLeadData;
+use Modules\AI\Datas\Prospect\ProspectLeadData;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\parse_url;

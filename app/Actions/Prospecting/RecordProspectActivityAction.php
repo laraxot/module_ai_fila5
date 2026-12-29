@@ -29,7 +29,8 @@ final class RecordProspectActivityAction
         private readonly ParseExplicitApprovalAction $approval,
         private readonly CheckProspectOutreachPermissionAction $permission,
         private readonly MoveProspectStageAction $move,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array<string, mixed>  $meta

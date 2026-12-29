@@ -21,4 +21,19 @@ return [
         'view' => ['label' => 'Open'],
         'layout' => ['label' => 'Change view'],
     ],
+    'table' => [
+        'empty_heading' => 'No AI proposals',
+        'empty_description' => 'There are no proposals to confirm: clear the active filters.',
+    ],
+    'filters' => [
+        'status' => [
+            'label' => 'Status',
+        ],
+        'type' => [
+            'label' => 'Type',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-sparkles',
+    ],
 ];

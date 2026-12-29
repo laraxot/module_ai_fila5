@@ -14,7 +14,7 @@ related:
 
 # ClassifyTicketAction
 
-Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
+Contratto di comportamento (regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/ClassifyTicketAction.php`. Suggerisce categoria e tag di una segnalazione chiedendoli a un LLM; non scrive la
 segnalazione.
 
